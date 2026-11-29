@@ -32,6 +32,8 @@ Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프
 | 공통: AI가 작성한 부분과 직접 확인한 부분 구분 | 15절 8번 규칙 추가. 커밋·PR·보고서에 `[AI 작성]`/`[직접 확인]`을 구분해 적음 |
 | 공통: README와 보고서를 같은 시점 기준으로 | 11.5절에 기준 커밋 규칙 추가. 보고서의 모든 결과는 같은 커밋 해시에서 만든 것만 씀 |
 
+**v1.5.1 정정.** 11.4절 C02의 바이트 위치를 64~83(H3 자리)에서 24~43(H1 자리)으로 고쳤다. A가 13주차 검증 중 발견했다.
+
 추가 사례는 고정 사례와 섞이지 않게 `scenarios/extra/`에 둔다. 11주차 고정 사례 3종과 12주차 필수 2종의 입력·기대값은 바꾸지 않았다.
 
 ## 1. 목표와 범위
@@ -766,7 +768,7 @@ attack.json의 각 요청에 대해 unpatched와 honeypatched를 비교한다.
 | ID | 방향 | 입력 (파일) | 기대 결과 (실행 전 작성) | 예상 분류 | 담당 |
 |---|---|---|---|---|---|
 | C01 | 알려진 한계 | `freed_session_nofreed.json` (12주차, 기존) | honeypatched: redacted=3, **leaked=2** (carol, 닫힌 B의 실제 토큰). 같은 요청이 redact=on이면 leaked=0 | 구현 선택 확인됨. `nofreed`는 반례 재현용 설정이며 기본값 `on`에서는 막힘 | A |
-| C02 | 알려진 한계 | `tests/test_cx_memory.py::test_fake_value_predictable` | 저장소에 공개된 `SEED`로 `fake_value("H1", ...)`를 계산하면 honeypatched 응답의 64~83 바이트와 같다. 공격자는 이 값으로 미끼임을 알아챌 수 있다 | SCOPE (결정적 가짜 값은 재현성을 위한 이 구현의 선택. 원논문 4.1절은 무작위 생성). 보완 메모: 배포마다 비공개 시드 사용 | A |
+| C02 | 알려진 한계 | `tests/test_cx_memory.py::test_fake_value_predictable` | 저장소에 공개된 `SEED`로 `fake_value("H1", ...)`를 계산하면 honeypatched 응답의 24~43 바이트(H1 자리)와 같다. 공격자는 이 값으로 미끼임을 알아챌 수 있다 | SCOPE (결정적 가짜 값은 재현성을 위한 이 구현의 선택. 원논문 4.1절은 무작위 생성). 보완 메모: 배포마다 비공개 시드 사용 | A |
 | C03 | 반복·동시 | `extra/repeat_attack_two_conns.json`: A, B 두 연결에서 같은 공격(`hi`, len=64) | honeypatched: 두 응답 본문이 바이트 단위로 같고 둘 다 decoy, leaked=0. unpatched: 둘 다 leaked=2 | 반례 아님 예상 (가짜 값이 일관되어 기만이 유지됨) | A |
 | C04 | 경계값 | `extra/own_token.json` (11.2) | 11.2절 표 그대로. 자기 토큰(108~127)은 보존 | 반례 아님 예상 | A |
 | C05 | 표기 변형 | `extra/unicode_payload.json`: `{"payload":"héllo","len":6}` (UTF-8 6바이트) | 세 mode 모두 200, 6바이트 `h\xc3\xa9llo`, target, forked=false. 문자 수(5)로 길이를 재면 honeypatched가 잘못 포크함 | 반례 아님 예상. 다르면 BUG | B |

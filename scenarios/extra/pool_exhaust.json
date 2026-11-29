@@ -1,0 +1,138 @@
+{
+  "name": "pool_exhaust",
+  "id": "C11",
+  "description": "pool=1. A\uac00 \ubbf8\ub07c\ub97c \uc954 \ub3d9\uc548 B \uacf5\uaca9\uc740 400, \ubc18\ub0a9\u00b7\uc7ac\uc0dd\uc131 \ub4a4 C\ub294 \ubbf8\ub07c (11.2)",
+  "options": {
+    "pool": 1,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "B",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    },
+    {
+      "op": "wait_pool"
+    },
+    {
+      "conn": "C",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "B",
+      "op": "close"
+    },
+    {
+      "conn": "C",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      }
+    ],
+    "patched": [
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 4,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "fork_result": "pool_exhausted",
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 6,
+        "leaked": 0
+      }
+    ]
+  }
+}

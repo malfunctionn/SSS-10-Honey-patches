@@ -1,0 +1,123 @@
+{
+  "name": "internal_path_variants",
+  "id": "C09",
+  "description": "\ub0b4\ubd80 \uacbd\ub85c\ub97c \ud45c\uae30\ub9cc \ubc14\uafd4 \uc694\uccad\ud574\ub3c4 404",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/_hp/state"
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/%5Fhp/state"
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/_HP/state"
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "//_hp/state"
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/_hp/state?x=1"
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      },
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ]
+  }
+}

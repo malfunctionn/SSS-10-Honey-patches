@@ -1,0 +1,43 @@
+{
+  "name": "internal_path",
+  "id": "C09",
+  "description": "GET /_hp/state\ub294 \uc138 mode \ubaa8\ub450 404 (11.2)",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/_hp/state"
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 404,
+        "body": "not found\n",
+        "leaked": 0
+      }
+    ]
+  }
+}

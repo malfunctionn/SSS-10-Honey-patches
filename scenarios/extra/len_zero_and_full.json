@@ -1,0 +1,89 @@
+{
+  "name": "len_zero_and_full",
+  "id": "C07",
+  "description": "len=0, \ubc84\ud37c\ub97c \uaf49 \ucc44\uc6b4 16\ubc14\uc774\ud2b8 payload",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hello",
+        "len": 0
+      }
+    },
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "0123456789abcdef",
+        "len": 16
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 0,
+        "body": "",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 16,
+        "body": "0123456789abcdef",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 200,
+        "body_len": 0,
+        "body": "",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 16,
+        "body": "0123456789abcdef",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 0,
+        "body": "",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 16,
+        "body": "0123456789abcdef",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ]
+  }
+}

@@ -3,8 +3,10 @@
   python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|honeypatched]
                                                 [--redact on|off|nofreed] [--pool N] [--json]
   python -m hpsim.cli compare results/demo.txt other/demo.txt
+  python -m hpsim.cli suite scenarios/extra [--out results/after]
 
-`bench` (spec 12) is planned for week 14 (M7).
+`suite` runs every *.json in a folder (spec 11.5) and writes <out>/suite.txt and
+<out>/suite.json. `bench` (spec 12) is planned separately.
 """
 import argparse
 import json
@@ -64,6 +66,36 @@ def cmd_run(args) -> int:
     return 0 if result["ok"] else 1
 
 
+def cmd_suite(args) -> int:
+    folder = runner.resolve_path(args.folder)
+    files = sorted(folder.glob("*.json"))
+    if not files:
+        print("no scenario files in %s" % folder)
+        return 2
+    lines: List[str] = []
+    data = []
+    failed = []
+    for path in files:
+        scenario = runner.load_scenario(path)
+        result = runner.run_scenario(scenario)
+        block = report.scenario_lines(result)
+        report.print_lines(block)
+        print(flush=True)
+        lines.extend(block)
+        lines.append("")
+        data.append(dict(result, file=path.name, id=scenario.get("id")))
+        if not result["ok"]:
+            failed.append(result["name"])
+    final = report.final_line(failed)
+    lines.append(final)
+    print(final, flush=True)
+    if args.out:
+        out = runner.resolve_path(args.out) if not Path(args.out).is_absolute() else Path(args.out)
+        report.write_text(out / "suite.txt", lines)
+        report.write_json(out / "suite.json", {"scenarios": data, "result": final})
+    return 0 if not failed else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m hpsim.cli")
     sub = p.add_subparsers(dest="command")
@@ -81,6 +113,11 @@ def build_parser() -> argparse.ArgumentParser:
     cmp_.add_argument("a")
     cmp_.add_argument("b")
     cmp_.set_defaults(func=cmd_compare)
+
+    suite = sub.add_parser("suite", help="run every scenario file in a folder")
+    suite.add_argument("folder")
+    suite.add_argument("--out", help="folder for suite.txt and suite.json, e.g. results/before")
+    suite.set_defaults(func=cmd_suite)
     return p
 
 

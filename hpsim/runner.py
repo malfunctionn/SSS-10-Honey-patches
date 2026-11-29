@@ -7,7 +7,8 @@ against scenario["expect"][mode].
 hpsim.config, hpsim.memory and hpsim.proc are imported inside the functions that
 need them, so `cli compare` and the table code work before those modules exist.
 
-12th-week scope: ops `sleep` and `wait_pool` are not implemented yet (M6).
+Ops (spec 10.1): `close` waits for the connection's close record, `sleep` waits
+`seconds`, `wait_pool` polls the proxy's GET /pool until every decoy is available.
 """
 import base64
 import http.client
@@ -145,6 +146,30 @@ def _new_request_event(port: int, conn_id: str, seen: set, wait: float) -> Optio
         time.sleep(POLL_INTERVAL)
 
 
+def fetch_pool(port: int) -> list:
+    """GET /pool on the control port: [{"name": ..., "state": ...}, ...] (spec 9.2)."""
+    status, data = control_call(port, "GET", "/pool")
+    if status != 200:
+        raise RuntimeError("GET /pool returned %d (needed by wait_pool)" % status)
+    obj = json.loads(data.decode("utf-8"))
+    if isinstance(obj, dict):
+        obj = obj.get("pool", [])
+    return obj
+
+
+def wait_pool(port: int, wait: float) -> None:
+    """Block until every decoy reports `available` (spec 10.1 op wait_pool)."""
+    deadline = time.monotonic() + wait
+    while True:
+        pool = fetch_pool(port)
+        if all(d.get("state") == "available" for d in pool):
+            return
+        if time.monotonic() >= deadline:
+            states = ", ".join("%s=%s" % (d.get("name"), d.get("state")) for d in pool)
+            raise RuntimeError("pool not available after %.0fs: %s" % (wait, states))
+        time.sleep(POLL_INTERVAL)
+
+
 def _wait_close_event(port: int, conn_id: str, wait: float) -> None:
     deadline = time.monotonic() + wait
     while True:
@@ -223,8 +248,14 @@ def run_mode(scenario: dict, mode: str, options: dict) -> dict:
                     c.close()
                     _wait_close_event(control_port, ids[label], ready_timeout)
                 continue
+            if op == "sleep":
+                time.sleep(float(step["seconds"]))
+                continue
+            if op == "wait_pool":
+                wait_pool(control_port, ready_timeout)
+                continue
             if op is not None:
-                raise NotImplementedError("op %r is planned for week 13 (M6)" % op)
+                raise ValueError("unknown op %r" % op)
 
             conn_id = ids[label]
             if label not in conns:

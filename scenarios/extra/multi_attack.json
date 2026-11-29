@@ -1,0 +1,92 @@
+{
+  "name": "multi_attack",
+  "id": "C17",
+  "description": "\uac19\uc740 \uc5f0\uacb0\uc5d0\uc11c \uacf5\uaca9 2\ud68c. \ub458 \ub2e4 \ubbf8\ub07c, \ud3ec\ud06c\ub294 \uccab \ubc88\uc9f8\ub9cc (11.2)",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      }
+    ],
+    "patched": [
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 4,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": false,
+        "fork_result": "none",
+        "leaked": 0
+      }
+    ]
+  }
+}

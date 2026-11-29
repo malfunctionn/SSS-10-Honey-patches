@@ -1,0 +1,95 @@
+{
+  "name": "reconnect_escape",
+  "id": "C18",
+  "description": "\ud3ec\ud06c \ub4a4 \uc0c8 \uc5f0\uacb0\uc740 target\uc774 \ucc98\ub9ac (\uc6d0\ub17c\ubb38\ub3c4 \uc5f0\uacb0 \ub2e8\uc704)",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    },
+    {
+      "conn": "B",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hello",
+        "len": 3
+      }
+    },
+    {
+      "conn": "B",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 3,
+        "body": "hel",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 3,
+        "body": "hel",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 4,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 3,
+        "body": "hel",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ]
+  }
+}

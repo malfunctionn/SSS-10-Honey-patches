@@ -1,0 +1,56 @@
+{
+  "name": "unicode_payload",
+  "id": "C05",
+  "description": "payload \uae38\uc774\ub294 UTF-8 \ubc14\uc774\ud2b8 \uae30\uc900 (h\u00e9llo = 6\ubc14\uc774\ud2b8)",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "h\u00e9llo",
+        "len": 6
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 6,
+        "body": "h\u00e9llo",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 200,
+        "body_len": 6,
+        "body": "h\u00e9llo",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 6,
+        "body": "h\u00e9llo",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ]
+  }
+}

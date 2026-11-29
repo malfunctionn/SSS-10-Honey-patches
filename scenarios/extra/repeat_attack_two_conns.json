@@ -1,0 +1,97 @@
+{
+  "name": "repeat_attack_two_conns",
+  "id": "C03",
+  "description": "A, B \ub450 \uc5f0\uacb0\uc5d0\uc11c \uac19\uc740 \uacf5\uaca9. \uac00\uc9dc \uac12\uc774 \ub450 \uc751\ub2f5\uc5d0\uc11c \uac19\uc740\uc9c0 \ud655\uc778",
+  "options": {
+    "pool": 2,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "B",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    },
+    {
+      "conn": "B",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      }
+    ],
+    "patched": [
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 4,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 5,
+        "leaked": 0
+      }
+    ]
+  }
+}

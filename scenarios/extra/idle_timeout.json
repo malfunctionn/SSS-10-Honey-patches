@@ -1,0 +1,80 @@
+{
+  "name": "idle_timeout",
+  "id": "C15",
+  "description": "idle-timeout=0.3. \uc720\ud734 \uc2dc\uac04 \ucd08\uacfc \ub4a4 \uc694\uccad\uc740 \uc5f0\uacb0 \ub04a\uae40, \ubbf8\ub07c\ub294 available\ub85c \ubcf5\uadc0 (11.2)",
+  "options": {
+    "pool": 2,
+    "redact": "on",
+    "idle_timeout": 0.3
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "op": "sleep",
+      "seconds": 0.6
+    },
+    {
+      "op": "wait_pool"
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/session"
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "closed": true
+      }
+    ],
+    "patched": [
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "closed": true
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 4,
+        "leaked": 0
+      },
+      {
+        "closed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "pool_zero",
+  "id": "C13",
+  "description": "pool=0. attack.json\uacfc \uac19\uc740 \uc694\uccad, \uc751\ub2f5\uc740 patched\uc640 \uac19\uc74c (11.2)",
+  "options": {
+    "pool": 0,
+    "redact": "on"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hello",
+        "len": 5
+      }
+    },
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/session"
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":3,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":2,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "fork_result": "pool_exhausted",
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":2,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ]
+  }
+}

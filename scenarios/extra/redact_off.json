@@ -1,0 +1,121 @@
+{
+  "name": "redact_off",
+  "id": "C21",
+  "description": "redact=off. \ubbf8\ub07c\uac00 \uc2e4\uc81c \ube44\ubc00\uc744 \ud758\ub9bc (11.2)",
+  "options": {
+    "pool": 2,
+    "redact": "off"
+  },
+  "steps": [
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hello",
+        "len": 5
+      }
+    },
+    {
+      "conn": "A",
+      "method": "POST",
+      "path": "/heartbeat",
+      "body": {
+        "payload": "hi",
+        "len": 64
+      }
+    },
+    {
+      "conn": "A",
+      "method": "GET",
+      "path": "/session"
+    },
+    {
+      "conn": "A",
+      "op": "close"
+    }
+  ],
+  "expect": {
+    "unpatched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":3,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "patched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 400,
+        "body_len": 19,
+        "body": "heartbeat rejected\n",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":2,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      }
+    ],
+    "honeypatched": [
+      {
+        "status": 200,
+        "body_len": 5,
+        "body": "hello",
+        "handled_by": "target",
+        "forked": false,
+        "leaked": 0
+      },
+      {
+        "status": 200,
+        "body_len": 64,
+        "body": "hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2",
+        "handled_by": "decoy",
+        "forked": true,
+        "fork_result": "ok",
+        "redacted": 0,
+        "leaked": 2
+      },
+      {
+        "status": 200,
+        "body_len": 45,
+        "body": "{\"requests\":3,\"token\":\"tok_8aa31bd77f104c99\"}",
+        "handled_by": "decoy",
+        "forked": false,
+        "fork_result": "none",
+        "leaked": 0
+      }
+    ]
+  }
+}
