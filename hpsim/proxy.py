@@ -5,11 +5,13 @@
 Two ThreadingHTTPServer instances on 127.0.0.1:
   - public port: one handler per client connection, forwards to the
     connection's current backend (target, or the decoy it was forked to).
-  - control port: /fork/acquire, /fork/restore, /events, /shutdown. The target
-    calls this port *while* a public request is still in flight, so it must be
-    a threading server too.
+  - control port: /fork/acquire, /fork/restore, /events, /pool, /shutdown. The
+    target calls this port *while* a public request is still in flight, so it
+    must be a threading server too.
 
-12th-week scope (M4): no SESSION_TIMEOUT check, no 502 path, no GET /pool.
+13th-week scope (M6): release conditions 2-4 of SPEC 8 (idle timeout, 502 when
+the decoy is dead or silent, SESSION_TIMEOUT checked on the next request),
+GET /pool, and a /shutdown that answers only after every child has exited.
 Only hpsim.config, hpsim.proc and hpsim.pool are imported (SPEC 3.1).
 """
 import argparse
@@ -28,10 +30,15 @@ HOST = "127.0.0.1"
 MODES = ("unpatched", "patched", "honeypatched")
 REDACT_POLICIES = ("on", "off", "nofreed")
 NOT_FOUND_BODY = b"not found\n"
+BAD_GATEWAY_BODY = b"bad gateway\n"
 
 
 class UpstreamError(Exception):
     """Backend unreachable, timed out or answered something unusable."""
+
+
+class DecoyError(UpstreamError):
+    """The connection's decoy is dead or did not answer (SPEC 8, condition 3)."""
 
 
 # ---------------------------------------------------------------- shared state
@@ -45,18 +52,23 @@ class ProxyState:
         self.mode = mode
         self.redact = redact
         self.idle_timeout = idle_timeout
-        self.session_timeout = session_timeout     # M6: not enforced in M4
+        self.session_timeout = session_timeout
         self.lock = threading.Lock()
         self.events = []
         self.seq = 0
         self.conn_count = 0
         # conn_id -> {"result": "acquired"|"ok"|"pool_exhausted"|"restore_failed",
-        #             "decoy": Decoy or None, "redacted": int}
+        #             "decoy": Decoy or None, "redacted": int, "acquired_at": float}
         self.attempts = {}
+        self.forked = {}                 # conn_id -> Decoy the connection now uses
         self.target_proc = None
         self.target_port = 0
         self.pool = None                 # type: Optional[Pool]
-        self._stopped = False
+        self.public = None               # type: Optional[ThreadingHTTPServer]
+        self.control = None              # type: Optional[ThreadingHTTPServer]
+        self._stopping = False
+        self._stopped = threading.Event()
+        self.exit_on_shutdown = False    # main() sets True; in-process tests keep False
 
     def next_conn_id(self) -> str:
         with self.lock:
@@ -90,17 +102,57 @@ class ProxyState:
         if decoy is not None and self.pool is not None:
             self.pool.release(decoy)
 
-    def stop_children(self) -> None:
-        """Stop target and every decoy. Safe to call more than once."""
+    def set_forked(self, conn_id: str, decoy) -> None:
         with self.lock:
-            if self._stopped:
-                return
-            self._stopped = True
-            target, pool = self.target_proc, self.pool
-        if pool is not None:
-            pool.close()
-        if target is not None:
-            proc.stop(target)
+            if decoy is None:
+                self.forked.pop(conn_id, None)
+            else:
+                self.forked[conn_id] = decoy
+
+    def decoy_of(self, conn_id: str):
+        """The decoy a forked connection is routed to, or None."""
+        with self.lock:
+            return self.forked.get(conn_id)
+
+    def stop_children(self) -> None:
+        """Stop accepting clients, then stop target and every decoy and wait until
+        they have exited (SPEC 6.1, 9.2). Safe to call more than once and from
+        several threads: every caller returns only after the children are gone."""
+        with self.lock:
+            first = not self._stopping
+            self._stopping = True
+            target, pool, public = self.target_proc, self.pool, self.public
+        if not first:
+            self._stopped.wait()
+            return
+        try:
+            if public is not None:
+                # No new client connections while children go down. The public
+                # server never runs serve_forever on this thread, so this cannot block.
+                public.shutdown()
+                public.server_close()
+            # Stop target and the pool side by side: the caller (runner) waits
+            # for our reply with its own timeout, so the stops must not add up.
+            workers = []
+            if pool is not None:
+                workers.append(threading.Thread(target=pool.close, daemon=True))
+            if target is not None:
+                workers.append(threading.Thread(target=proc.stop, args=(target,),
+                                                daemon=True))
+            for worker in workers:
+                worker.start()
+            for worker in workers:
+                worker.join()
+        finally:
+            self._stopped.set()
+
+    def shutdown(self) -> None:
+        """In-process stop (tests): children first, then the control server."""
+        self.stop_children()
+        control = self.control
+        if control is not None:
+            control.shutdown()
+            control.server_close()
 
 
 # ---------------------------------------------------------------- HTTP helpers
@@ -184,6 +236,8 @@ class PublicHandler(QuietHandler):
         self.timeout = self.proxy.idle_timeout  # read by StreamRequestHandler.setup
         self.conn_id = self.proxy.next_conn_id()
         self.decoy = None                       # set once this connection is forked
+        self.decoy_since = 0.0                  # time.monotonic() at acquire
+        self.decoy_released = False
         super().setup()
 
     def finish(self):
@@ -201,7 +255,7 @@ class PublicHandler(QuietHandler):
         if leftover is not None and leftover.get("decoy") is not self.decoy:
             self.proxy.release(leftover.get("decoy"))
         if self.decoy is not None:
-            self.proxy.release(self.decoy)
+            self.release_decoy()
         else:
             try:
                 post_json(self.proxy.target_port, "/_hp/close", {"conn_id": self.conn_id})
@@ -228,11 +282,38 @@ class PublicHandler(QuietHandler):
     def do_POST(self):
         self.handle_request()
 
+    def release_decoy(self) -> None:
+        """Hand this connection's decoy back exactly once. A regenerated decoy may
+        already belong to another connection, so a second release must not happen."""
+        if self.decoy is None or self.decoy_released:
+            return
+        self.decoy_released = True
+        self.proxy.set_forked(self.conn_id, None)
+        self.proxy.release(self.decoy)
+
+    def session_expired(self) -> bool:
+        return (self.decoy is not None and
+                time.monotonic() - self.decoy_since > self.proxy.session_timeout)
+
+    def drop(self, event: dict, start: float) -> None:
+        """Close the connection without a response; the request is still logged."""
+        self.close_connection = True
+        event.update(status=None, body_len=0,
+                     elapsed_ms=round((time.perf_counter() - start) * 1000.0, 1))
+        self.proxy.add_event(event)
+
     def handle_request(self) -> None:
         start = time.perf_counter()
         event = {"type": "request", "conn_id": self.conn_id, "method": self.command,
                  "path": self.path, "handled_by": "proxy", "backend": "proxy",
                  "forked": False, "fork_result": "none", "redacted": 0}
+
+        if self.session_expired():
+            # SPEC 8 condition 4: checked when the next request arrives; no response.
+            event.update(handled_by="decoy", backend=self.decoy.name)
+            self.release_decoy()
+            self.drop(event, start)
+            return
 
         length = parse_content_length(self)
         if length is None or length > config.MAX_BODY:
@@ -252,12 +333,16 @@ class PublicHandler(QuietHandler):
 
         try:
             status, ctype, data = self.route(body, event)
-        except UpstreamError:
-            # M4: no 502 yet (SPEC 8 condition 3 is week 13). Drop the connection.
+        except DecoyError:
+            # SPEC 8 condition 3: 502, release the decoy, close the connection.
             self.close_connection = True
-            event.update(status=None, body_len=0,
-                         elapsed_ms=round((time.perf_counter() - start) * 1000.0, 1))
-            self.proxy.add_event(event)
+            self.release_decoy()
+            self.reply(event, start, 502, BAD_GATEWAY_BODY, "text/plain")
+            return
+        except UpstreamError:
+            # Target failure is not a release condition in SPEC 8; keep the M4
+            # behavior and drop the connection.
+            self.drop(event, start)
             return
         self.reply(event, start, status, data, ctype)
 
@@ -265,7 +350,7 @@ class PublicHandler(QuietHandler):
         """Forward to the current backend; follow a fork marker to the reserved decoy."""
         if self.decoy is not None:
             event.update(handled_by="decoy", backend=self.decoy.name)
-            status, resp, data = self.forward(self.decoy.port, body)
+            status, resp, data = self.forward_decoy(body)
             return status, resp.getheader("Content-Type"), data
 
         event.update(handled_by="target", backend="target")
@@ -282,9 +367,11 @@ class PublicHandler(QuietHandler):
         forked = resp.getheader("X-HP-Forked") == "1"
         if attempt is not None and attempt["result"] == "ok" and forked:
             self.decoy = attempt["decoy"]
+            self.decoy_since = attempt.get("acquired_at", time.monotonic())
+            self.proxy.set_forked(self.conn_id, self.decoy)
             event.update(handled_by="decoy", backend=self.decoy.name, forked=True,
                          fork_result="ok", redacted=attempt["redacted"])
-            status, resp, data = self.forward(self.decoy.port, body)
+            status, resp, data = self.forward_decoy(body)
             return status, resp.getheader("Content-Type"), data
 
         if attempt is not None:
@@ -297,6 +384,12 @@ class PublicHandler(QuietHandler):
         if forked:
             raise UpstreamError("fork marker without a restored decoy")
         return status, resp.getheader("Content-Type"), data
+
+    def forward_decoy(self, body: bytes) -> tuple:
+        try:
+            return self.forward(self.decoy.port, body)
+        except UpstreamError as exc:
+            raise DecoyError(str(exc)) from exc
 
     def forward(self, port: int, body: bytes) -> tuple:
         headers = {"X-HP-Conn": self.conn_id, "Content-Length": str(len(body))}
@@ -347,6 +440,8 @@ class ControlHandler(QuietHandler):
         proxy = self.server.proxy
         if self.path == "/events":
             self.send_json(200, proxy.events_snapshot())
+        elif self.path == "/pool":
+            self.send_json(200, proxy.pool.status() if proxy.pool is not None else [])
         else:
             self.send_plain(404, NOT_FOUND_BODY, "text/plain")
 
@@ -358,10 +453,16 @@ class ControlHandler(QuietHandler):
             self.send_json(400, {"ok": False})
             return
         if self.path == "/shutdown":
+            # Order (SPEC 6.1, 9.2): stop every child and wait for it, answer,
+            # then exit. The answer therefore means "no child is left".
             proxy.stop_children()
-            self.send_json(200, {"ok": True})
             self.close_connection = True
-            threading.Thread(target=os._exit, args=(0,), daemon=True).start()
+            try:
+                self.send_json(200, {"ok": True})
+            except OSError:
+                pass
+            if proxy.exit_on_shutdown:
+                os._exit(0)
             return
         if self.path not in ("/fork/acquire", "/fork/restore"):
             self.close_connection = True
@@ -383,7 +484,8 @@ class ControlHandler(QuietHandler):
                                               "redacted": 0})
         else:
             old = proxy.set_attempt(conn_id, {"result": "acquired", "decoy": decoy,
-                                              "redacted": 0})
+                                              "redacted": 0,
+                                              "acquired_at": time.monotonic()})
         if old is not None:
             proxy.release(old.get("decoy"))
         if decoy is None:
@@ -409,7 +511,9 @@ class ControlHandler(QuietHandler):
             except (UpstreamError, ValueError, UnicodeError):
                 ok = False
         if ok:
-            proxy.set_attempt(conn_id, {"result": "ok", "decoy": decoy, "redacted": redacted})
+            proxy.set_attempt(conn_id, {"result": "ok", "decoy": decoy, "redacted": redacted,
+                                        "acquired_at": attempt.get("acquired_at",
+                                                                   time.monotonic())})
             return {"ok": True}
         proxy.set_attempt(conn_id, {"result": "restore_failed", "decoy": None, "redacted": 0})
         proxy.release(decoy)
@@ -425,6 +529,34 @@ def make_server(handler, proxy: ProxyState) -> ThreadingHTTPServer:
     return server
 
 
+def start(mode: str, redact: str, pool_size: int, idle_timeout: float,
+          session_timeout: float) -> ProxyState:
+    """Open the control port, spawn target and pool, open the public port.
+    Both servers run on daemon threads. Raises if a child does not come up
+    (children already started are stopped first)."""
+    if mode != "honeypatched":
+        pool_size = 0
+    proxy = ProxyState(mode, redact, idle_timeout, session_timeout)
+    # Control port first: target and decoys need its number (SPEC 8.1).
+    control = make_server(ControlHandler, proxy)
+    proxy.control = control
+    threading.Thread(target=control.serve_forever, daemon=True).start()
+    server_args = ["--mode", mode, "--redact", redact,
+                   "--proxy-control", str(control.server_port)]
+    try:
+        target, info = proc.spawn("hpsim.server", server_args +
+                                  ["--context", "target", "--name", "target"])
+        proxy.target_proc, proxy.target_port = target, int(info["port"])
+        proxy.pool = Pool(pool_size, server_args)
+        public = make_server(PublicHandler, proxy)
+        threading.Thread(target=public.serve_forever, daemon=True).start()
+        proxy.public = public       # only once serve_forever runs: shutdown() waits on it
+    except BaseException:
+        proxy.shutdown()
+        raise
+    return proxy
+
+
 def main() -> None:
     proc.exit_when_parent_dies()
     parser = argparse.ArgumentParser(prog="hpsim.proxy")
@@ -436,23 +568,16 @@ def main() -> None:
     args = parser.parse_args()
     if args.pool < 0:
         parser.error("--pool must be >= 0")
-    pool_size = args.pool if args.mode == "honeypatched" else 0
 
-    proxy = ProxyState(args.mode, args.redact, args.idle_timeout, args.session_timeout)
-    # Control port first: target and decoys need its number (SPEC 8.1).
-    control = make_server(ControlHandler, proxy)
-    threading.Thread(target=control.serve_forever, daemon=True).start()
-    server_args = ["--mode", args.mode, "--redact", args.redact,
-                   "--proxy-control", str(control.server_port)]
+    proxy = start(args.mode, args.redact, args.pool, args.idle_timeout,
+                  args.session_timeout)
+    proxy.exit_on_shutdown = True
     try:
-        target, info = proc.spawn("hpsim.server", server_args +
-                                  ["--context", "target", "--name", "target"])
-        proxy.target_proc, proxy.target_port = target, int(info["port"])
-        proxy.pool = Pool(pool_size, server_args)
-        public = make_server(PublicHandler, proxy)
-        proc.announce_ready({"public_port": public.server_port,
-                             "control_port": control.server_port})
-        public.serve_forever()
+        proc.announce_ready({"public_port": proxy.public.server_port,
+                             "control_port": proxy.control.server_port})
+        # POST /shutdown ends the process with os._exit after the children are
+        # gone; a closed stdin ends it through proc.exit_when_parent_dies.
+        threading.Event().wait()
     finally:
         proxy.stop_children()
 
