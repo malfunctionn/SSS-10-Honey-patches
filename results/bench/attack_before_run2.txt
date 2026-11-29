@@ -1,0 +1,7 @@
+== bench attack, request step 2, n=30 ==
+mode          n    median_ms  stdev_ms  min_ms    max_ms
+unpatched     30   1.50       6.93      1.19      23.03
+patched       30   1.67       6.61      1.17      17.73
+honeypatched  30   20.65      20.62     5.35      68.04
+
+조건: Microsoft Windows 11 Home build 26200, Python 3.14.3, 기준 커밋 e31c3d9, 명령 `py -m hpsim.cli bench scenarios/attack.json --n 30 --out results/bench/attack_before_run2.txt`. 매 회 새 프록시를 띄움. 1차 측정 재현 확인용.

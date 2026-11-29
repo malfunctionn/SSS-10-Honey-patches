@@ -35,9 +35,24 @@
 | C16 | `extra/session_timeout.json` | 점유 시간 초과 뒤 honeypatched 요청은 끊김 | **불일치** (5/6). 끊기지 않고 응답함 | BUG (미구현) | C의 점유 시간 검사 후 재실행 | C |
 | C17 | `extra/multi_attack.json`, `extra/concurrent.json` | 명세 11.2 표 그대로 | 일치 (6/6, 12/12) | 반례 없음 | | D |
 | C18 | `extra/reconnect_escape.json` | 포크 뒤 새 연결은 target이 처리 | 일치 (6/6) | PAPER | 기대대로 동작하지만 공격자가 새 연결로 미끼를 벗어날 수 있음. 원논문도 연결 단위로 처리(3절), 13주차 조교 답변과 같은 분류 | D |
-| C19 | `py -m hpsim.cli bench scenarios/attack.json --n 30` | honeypatched ② 중앙값이 unpatched보다 큼 | 일치. 중앙값 unpatched 1.77ms, patched 1.93ms, honeypatched 16.49ms (30회, `results/bench/attack_before.txt`) | PAPER | 포크 경로의 추가 왕복(제어 호출 2회, 재전송 1회)이 응답 시간 차로 드러나 미끼 탐지 단서가 됨. 원논문 해당 절 인용 `[확인 필요]` | D |
+| C19 | `py -m hpsim.cli bench scenarios/attack.json --n 30` | honeypatched ② 중앙값이 unpatched보다 큼 | 일치. 30회씩 2번 측정. 중앙값 unpatched 1.77/1.50ms, patched 1.93/1.67ms, honeypatched 16.49/20.65ms. 최솟값 unpatched 1.20/1.19ms, honeypatched 5.59/5.35ms (`results/bench/attack_before*.txt`). 아래 "C19 측정 메모" 참고 | PAPER | 포크 경로의 추가 왕복(제어 호출 2회, 재전송 1회)이 응답 시간 차로 드러나 미끼 탐지 단서가 됨. 원논문 해당 절 인용 `[확인 필요]` | D |
 | C20 | Windows에서 suite·demo 종료 직후 hpsim 프로세스 수 | 0개 | **불일치**. 종료 직후 4개, 1~2초 안에 스스로 종료 | BUG | 프록시 `/shutdown`이 자식 종료를 기다리게 수정 후 재측정 | C |
 | C21 | `extra/redact_off.json`, `extra/leak_freed.json` | 명세 11.2 표 그대로 | 일치 (9/9, 3/3) | 반례 없음 | 설정에 따른 의도된 노출 | A |
+
+## C19 측정 메모
+
+같은 조건(Windows 11, Python 3.14.3, 기준 커밋 `e31c3d9`)으로 30회씩 두 번 쟀다.
+
+| mode | 중앙값 (1차/2차) | 최솟값 (1차/2차) | 10ms 초과 횟수 (1차/2차) |
+|---|---|---|---|
+| unpatched | 1.77 / 1.50ms | 1.20 / 1.19ms | 9 / 11 |
+| patched | 1.93 / 1.67ms | 1.21 / 1.17ms | 14 / 11 |
+| honeypatched | 16.49 / 20.65ms | 5.59 / 5.35ms | 17 / 19 |
+
+- 세 mode 모두 측정값이 약 1.5ms 근처와 12~17ms 근처의 두 덩어리로 갈린다. 표준편차가 크고 honeypatched 중앙값이 흔들리는 이유다.
+- 원인은 확인하지 않았다. Windows 타이머 해상도(약 15.6ms)로 스레드가 늦게 깨어나는 현상을 의심하지만 추정이다.
+- 최솟값은 두 번 모두 거의 같다. honeypatched가 unpatched보다 약 4.5배 느리다는 결론은 두 측정에서 모두 유지된다.
+- 14주차 E3에서는 중앙값과 함께 최솟값·사분위 범위를 같이 적고, macOS에서도 따로 측정한다.
 
 ## 수정 전·후 비교
 
