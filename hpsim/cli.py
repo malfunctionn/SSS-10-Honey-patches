@@ -5,8 +5,12 @@
   python -m hpsim.cli compare results/demo.txt other/demo.txt
   python -m hpsim.cli suite scenarios/extra [--out results/after]
 
+  python -m hpsim.cli bench scenarios/attack.json [--n 30] [--step 2] [--out results/bench/attack.txt]
+
 `suite` runs every *.json in a folder (spec 11.5) and writes <out>/suite.txt and
-<out>/suite.json. `bench` (spec 12) is planned separately.
+<out>/suite.json. `bench` (spec 12, E3) runs the scenario n times per mode, each
+time on a fresh proxy, and reports the response time of one request step
+(1-based, default 2 = attack.json's second request). It does not judge results.
 """
 import argparse
 import json
@@ -96,6 +100,45 @@ def cmd_suite(args) -> int:
     return 0 if not failed else 1
 
 
+def _median(xs: List[float]) -> float:
+    s = sorted(xs)
+    mid = len(s) // 2
+    return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2.0
+
+
+def _stdev(xs: List[float]) -> float:
+    if len(xs) < 2:
+        return 0.0
+    mean = sum(xs) / len(xs)
+    return (sum((x - mean) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
+
+
+def cmd_bench(args) -> int:
+    scenario = runner.load_scenario(args.scenario)
+    modes = runner.MODES if args.mode == "all" else (args.mode,)
+    options = dict(scenario.get("options", {}))
+    lines = ["== bench %s, request step %d, n=%d ==" % (scenario["name"], args.step, args.n),
+             "mode          n    median_ms  stdev_ms  min_ms    max_ms"]
+    data = {"scenario": scenario["name"], "step": args.step, "n": args.n, "modes": {}}
+    for mode in modes:
+        samples: List[float] = []
+        for _ in range(args.n):
+            out = runner.run_mode(scenario, mode, options)
+            row = next((r for r in out["rows"] if r["step"] == args.step), None)
+            if row is None or row["ms"] is None:
+                raise SystemExit("step %d not found in %s" % (args.step, scenario["name"]))
+            samples.append(row["ms"])
+        data["modes"][mode] = samples
+        lines.append("%-13s %-4d %-10.2f %-9.2f %-9.2f %.2f" % (
+            mode, len(samples), _median(samples), _stdev(samples), min(samples), max(samples)))
+        print(lines[-1] if len(lines) > 3 else "\n".join(lines), flush=True)
+    if args.out:
+        out = runner.resolve_path(args.out)
+        report.write_text(out, lines)
+        report.write_json(out.with_suffix(".json"), data)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m hpsim.cli")
     sub = p.add_subparsers(dest="command")
@@ -118,6 +161,14 @@ def build_parser() -> argparse.ArgumentParser:
     suite.add_argument("folder")
     suite.add_argument("--out", help="folder for suite.txt and suite.json, e.g. results/before")
     suite.set_defaults(func=cmd_suite)
+
+    bench = sub.add_parser("bench", help="response time of one request, n runs per mode")
+    bench.add_argument("scenario")
+    bench.add_argument("--n", type=int, default=30)
+    bench.add_argument("--step", type=int, default=2, help="1-based request step to time")
+    bench.add_argument("--mode", default="all", choices=["all"] + list(runner.MODES))
+    bench.add_argument("--out", help="text file for the table; raw samples go next to it as .json")
+    bench.set_defaults(func=cmd_bench)
     return p
 
 

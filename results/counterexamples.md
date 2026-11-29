@@ -1,0 +1,53 @@
+# 13주차 반례 기록
+
+명세 11.4(반례 목록), 11.5(기록·분류 절차)에 따른 기록이다. 기대 결과는 실행 전에 `scenarios/extra/`로 커밋했다(`bfba290`).
+
+| 항목 | 값 |
+|---|---|
+| 수정 전 기준 커밋 | `bfba290` (B·C의 13주차 동작 코드 머지 전) |
+| 수정 후 기준 커밋 | (B·C 머지 후 D가 기록) |
+| 수정 전 결과 | `results/before/` (Windows 11, Python 3.14.3, 20개 중 16개 PASS) |
+| 수정 후 결과 | `results/after/` (예정) |
+| 실행 명령 | `py -m hpsim.cli suite scenarios/extra --out results/before` (수정 후는 `--out results/after`) |
+| 비교 명령 | `py -m hpsim.cli compare results/before/suite.txt results/after/suite.txt` |
+
+분류: **BUG** 명세대로 동작하지 않음 / **SCOPE** 명세가 다루지 않거나 이 구현의 선택에서 생긴 한계 / **PAPER** 원논문도 막지 못함 / **반례 없음** 기대와 같음.
+
+## 반례 표
+
+| 번호 | 입력 | 기대 결과 | 실제 결과 (수정 전) | 분류 | 처리 | 담당 |
+|---|---|---|---|---|---|---|
+| C01 | `scenarios/freed_session_nofreed.json` | honeypatched 3건 치환, 노출 2 | 일치 (`demo.py` ALL PASS, A 단위 테스트 통과) | 반례 없음 | `nofreed`는 해제 메모리를 보호하지 않는 설정이라 노출이 의도된 결과. 기본값 `on`에서는 노출 0 | A |
+| C02 | `tests/test_cx_memory.py::test_fake_value_predictable` | 공개 시드로 계산한 H1 가짜 값이 응답 24~43바이트와 같음 | 일치 (A 단위 테스트 통과) | SCOPE | 결정적 가짜 값은 재현성을 위한 이 구현의 선택(원논문 4.1절은 무작위). 보완: 배포마다 비공개 시드. 공격자의 실제 판별 성공률은 측정하지 않음 | A |
+| C03 | `extra/repeat_attack_two_conns.json` | 두 연결의 honeypatched 응답이 같고 노출 0 | 일치 (6/6) | 반례 없음 | | A |
+| C04 | `extra/own_token.json` | 128바이트, 4건 치환, 노출 0, 자기 토큰 보존 | 일치 (3/3) | 반례 없음 | | A |
+| C05 | `extra/unicode_payload.json` | 6바이트, 포크 없음 | 일치 (3/3) | 반례 없음 | | B |
+| C06 | `extra/boundary_plus1.json` | honeypatched 포크, unpatched `hello.`, patched 400 | 일치 (3/3) | 반례 없음 | | B |
+| C07 | `extra/len_zero_and_full.json` | 0바이트·16바이트, 포크 없음 | 일치 (6/6) | 반례 없음 | | B |
+| C08 | `extra/bad_input.json` | 8개 입력 모두 400 | 일치 (24/24) | 반례 없음 | | B |
+| C09 | `extra/internal_path.json`, `extra/internal_path_variants.json` | 표기를 바꾼 내부 경로도 모두 404 | 일치 (3/3, 15/15) | 반례 없음 | | C |
+| C10 | `extra/attack_then_normal.json` | 공격 뒤 정상 요청도 decoy, 본문이 unpatched와 같음 | 일치 (6/6) | 반례 없음 | | C |
+| C11 | `extra/pool_exhaust.json` | B는 400 `pool_exhausted`, 재생성 뒤 C는 decoy | **불일치** (0/9). `GET /pool`이 404라 `wait_pool` 단계에서 중단 | BUG (미구현) | C의 `/pool`, B의 재생성 후 재실행. 풀이 차면 패치 사실이 드러나는 점은 SCOPE로 따로 기록 예정 | B |
+| C12 | `extra/pool_regen.json` | 반납된 미끼가 재생성되어 다음 공격을 받음 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | B 재생성, C `/pool` 후 재실행 | B |
+| C13 | `extra/pool_zero.json` | 응답이 patched와 같음, `pool_exhausted` | 일치 (9/9) | 반례 없음 | | B |
+| C14 | `tests/test_cx_proxy.py` (C 작성 예정) | 미끼가 죽으면 502 후 연결 종료 | 미실행 | BUG 예상 (502 미구현) | C 수정 후 실행 | C |
+| C15 | `extra/idle_timeout.json` | 유휴 시간 초과 뒤 요청은 끊김, 미끼 복귀 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | C `/pool` 후 재실행 | C |
+| C16 | `extra/session_timeout.json` | 점유 시간 초과 뒤 honeypatched 요청은 끊김 | **불일치** (5/6). 끊기지 않고 응답함 | BUG (미구현) | C의 점유 시간 검사 후 재실행 | C |
+| C17 | `extra/multi_attack.json`, `extra/concurrent.json` | 명세 11.2 표 그대로 | 일치 (6/6, 12/12) | 반례 없음 | | D |
+| C18 | `extra/reconnect_escape.json` | 포크 뒤 새 연결은 target이 처리 | 일치 (6/6) | PAPER | 기대대로 동작하지만 공격자가 새 연결로 미끼를 벗어날 수 있음. 원논문도 연결 단위로 처리(3절), 13주차 조교 답변과 같은 분류 | D |
+| C19 | `py -m hpsim.cli bench scenarios/attack.json --n 30` | honeypatched ② 중앙값이 unpatched보다 큼 | 일치. 중앙값 unpatched 1.77ms, patched 1.93ms, honeypatched 16.49ms (30회, `results/bench/attack_before.txt`) | PAPER | 포크 경로의 추가 왕복(제어 호출 2회, 재전송 1회)이 응답 시간 차로 드러나 미끼 탐지 단서가 됨. 원논문 해당 절 인용 `[확인 필요]` | D |
+| C20 | Windows에서 suite·demo 종료 직후 hpsim 프로세스 수 | 0개 | **불일치**. 종료 직후 4개, 1~2초 안에 스스로 종료 | BUG | 프록시 `/shutdown`이 자식 종료를 기다리게 수정 후 재측정 | C |
+| C21 | `extra/redact_off.json`, `extra/leak_freed.json` | 명세 11.2 표 그대로 | 일치 (9/9, 3/3) | 반례 없음 | 설정에 따른 의도된 노출 | A |
+
+## 수정 전·후 비교
+
+B·C 머지 후 `results/after/`를 만들고 채운다.
+
+| 번호 | 수정 전 | 수정 후 | 수정한 사람·커밋 |
+|---|---|---|---|
+| C11 | 0/9 | | |
+| C12 | 0/6 | | |
+| C14 | 미실행 | | |
+| C15 | 0/6 | | |
+| C16 | 5/6 | | |
+| C20 | 종료 직후 4개 | | |

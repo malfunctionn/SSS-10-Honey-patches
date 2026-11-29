@@ -77,6 +77,23 @@ python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|hone
 
 세 고정 사례에는 각 연결의 마지막에 연결을 닫는 `close` 단계를 넣었습니다. runner가 연결 정리가 끝났는지 확인하기 위한 단계이며, 요청 입력과 기대 결과는 11주차와 같습니다. 13주차 조교 답변에 따라 고정 사례 유지 기준에 맞는 것으로 확인했습니다.
 
+## 추가 사례와 반례 (13주차)
+
+고정 사례와 섞이지 않도록 추가 사례는 `scenarios/extra/`에 따로 둡니다. 파일마다 반례 번호(`"id": "C03"` 등)가 있고, 기대 결과는 실행 전에 커밋했습니다(명세 11.4절).
+
+```
+python -m hpsim.cli suite scenarios/extra --out results/after      # 폴더 안 시나리오 전부 실행
+python -m hpsim.cli compare results/before/suite.txt results/after/suite.txt
+python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 ②의 응답 시간, mode별 30회
+```
+
+| 파일 | 내용 |
+|---|---|
+| `results/before/` | B·C의 13주차 수정 전 실행 결과 (`NOTES.md`에 기준 커밋과 환경) |
+| `results/after/` | 수정 후 실행 결과 |
+| `results/counterexamples.md` | 반례 목록, 분류(BUG / SCOPE / PAPER), 수정 전·후 비교 |
+| `results/bench/` | `bench` 측정 결과 (표와 원자료) |
+
 ## 저장소 구조
 
 ```
