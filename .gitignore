@@ -1,3 +1,33 @@
+# Keep this ignore configuration local
+/.gitignore
+/SPEC.md
+
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.test-deps/
+
+# Local review tools and Windows shortcuts
+/.hpsim-review-tools/
+*.url
+*.lnk
+
+# Local Python environments and tooling caches
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local credentials (keep example templates shareable)
+.env
+.env.*
+!.env.example
+!.env.sample

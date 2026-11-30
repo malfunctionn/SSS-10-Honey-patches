@@ -14,6 +14,8 @@ import sys
 import tempfile
 
 
+# 임시 패키지에 A 모듈 대역 준비 -> 실제 자식 프로세스로 서버 응답과 풀 반납·종료 확인.
+# 입력: 없음. 출력: 검사별 통과 결과를 출력하고, 기대와 다르면 예외로 중단.
 def main():
     root = Path(__file__).resolve().parents[1]
     sources = {}
@@ -117,7 +119,7 @@ def main():
             pool.release(first)
             pool.release(first)
             first.proc.wait(timeout=5)
-            assert pool.status()[0]["state"] == "recycling"
+            assert first.state == "recycling"
         finally:
             pool.close()
             pool.close()
