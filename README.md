@@ -110,8 +110,18 @@ python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 �
 [results/counterexamples.md](results/counterexamples.md)에 기록했다.
 `results/demo.*`는 12주차 기록을 유지하며 이번 실행 결과는 `results/after/demo.*`에 따로 저장했다.
 
-macOS의 최신 커밋 재검증은 아직 남아 있다. 위 12주차 macOS 결과를 이번 통합 검증 결과로 사용하지 않는다.
-Mac 담당자는 같은 기준 커밋에서 demo, pytest, 추가 suite를 실행하고 OS·Python 버전과 결과를 기록한다.
+같은 날 macOS에서도 새 폴더에 clone해 실행했다. 실행 커밋은 `ee42d56`이며 `638e4e4`와 코드·시나리오·테스트가 같다.
+환경은 macOS 26.6.2 (빌드 25G83), Apple M4 Pro, Python 3.9.6(`/usr/bin/python3`)과 3.13.13이다.
+
+| 검증 | 결과 |
+|---|---|
+| `python3 demo.py` | ALL PASS, 27/27 (두 Python 버전 모두, 약 10초) |
+| `python3 -m hpsim.cli suite scenarios/extra --out ...` | ALL PASS, 20개 시나리오, 144/144 (두 Python 버전 모두) |
+| `python3 -m pytest -q -p no:cacheprovider` | 105개 통과, 27.58초 (Python 3.13.13. 3.9.6에는 pytest 미설치) |
+| 종료 직후 hpsim 프로세스 | 0개 |
+| Windows 결과와 비교 | `demo.txt`, `suite.txt` 모두 SAME |
+
+macOS 결과와 환경은 [results/after/macos/NOTES.md](results/after/macos/NOTES.md)에 기록했다.
 13주차 보고서는 별도로 작성할 예정이다.
 
 ## 저장소 구조

@@ -1,0 +1,225 @@
+== attack_then_normal ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      2.8   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      2.9   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    3    target  no     0        0      0.5   abc
+2    patched       200    3    target  no     0        0      0.6   abc
+2    honeypatched  200    3    decoy   no     0        0      0.5   abc
+RESULT attack_then_normal: PASS (6/6)
+
+== bad_input ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     400    12   target  no     0        0      1.4   bad request\n
+1    patched       400    12   target  no     0        0      1.6   bad request\n
+1    honeypatched  400    12   target  no     0        0      1.5   bad request\n
+2    unpatched     400    12   target  no     0        0      0.5   bad request\n
+2    patched       400    12   target  no     0        0      0.5   bad request\n
+2    honeypatched  400    12   target  no     0        0      0.5   bad request\n
+3    unpatched     400    12   target  no     0        0      0.5   bad request\n
+3    patched       400    12   target  no     0        0      0.5   bad request\n
+3    honeypatched  400    12   target  no     0        0      0.5   bad request\n
+4    unpatched     400    12   target  no     0        0      0.4   bad request\n
+4    patched       400    12   target  no     0        0      0.4   bad request\n
+4    honeypatched  400    12   target  no     0        0      0.4   bad request\n
+5    unpatched     400    12   target  no     0        0      0.4   bad request\n
+5    patched       400    12   target  no     0        0      0.5   bad request\n
+5    honeypatched  400    12   target  no     0        0      0.4   bad request\n
+6    unpatched     400    12   target  no     0        0      0.4   bad request\n
+6    patched       400    12   target  no     0        0      0.4   bad request\n
+6    honeypatched  400    12   target  no     0        0      0.4   bad request\n
+7    unpatched     400    12   target  no     0        0      0.4   bad request\n
+7    patched       400    12   target  no     0        0      0.5   bad request\n
+7    honeypatched  400    12   target  no     0        0      0.4   bad request\n
+8    unpatched     400    12   target  no     0        0      0.4   bad request\n
+8    patched       400    12   target  no     0        0      0.4   bad request\n
+8    honeypatched  400    12   target  no     0        0      0.3   bad request\n
+RESULT bad_input: PASS (24/24)
+
+== boundary_plus1 ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    6    target  no     0        0      1.4   hello.
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    6    decoy   yes    4        0      3.1   hello.
+RESULT boundary_plus1: PASS (3/3)
+
+== concurrent ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.3   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    3    target  no     0        0      0.7   hel
+2    patched       200    3    target  no     0        0      0.6   hel
+2    honeypatched  200    3    target  no     0        0      0.6   hel
+3    unpatched     200    45   target  no     0        0      0.4   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+3    patched       200    45   target  no     0        0      0.4   {"requests":1,"token":"tok_8aa31bd77f104c99"}
+3    honeypatched  200    45   decoy   no     0        0      0.4   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+4    unpatched     200    45   target  no     0        0      0.4   {"requests":2,"token":"tok_e2276907212c22f0"}
+4    patched       200    45   target  no     0        0      0.4   {"requests":2,"token":"tok_e2276907212c22f0"}
+4    honeypatched  200    45   target  no     0        0      0.3   {"requests":2,"token":"tok_e2276907212c22f0"}
+RESULT concurrent: PASS (12/12)
+
+== idle_timeout ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.1   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     closed 0    -       -      -        0      0.3
+2    patched       closed 0    -       -      -        0      0.4
+2    honeypatched  closed 0    -       -      -        0      0.2
+RESULT idle_timeout: PASS (6/6)
+
+== internal_path ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     404    10   proxy   no     0        0      0.7   not found\n
+1    patched       404    10   proxy   no     0        0      0.7   not found\n
+1    honeypatched  404    10   proxy   no     0        0      0.8   not found\n
+RESULT internal_path: PASS (3/3)
+
+== internal_path_variants ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     404    10   proxy   no     0        0      0.7   not found\n
+1    patched       404    10   proxy   no     0        0      0.7   not found\n
+1    honeypatched  404    10   proxy   no     0        0      0.7   not found\n
+2    unpatched     404    10   target  no     0        0      0.7   not found\n
+2    patched       404    10   target  no     0        0      0.7   not found\n
+2    honeypatched  404    10   target  no     0        0      0.7   not found\n
+3    unpatched     404    10   target  no     0        0      0.4   not found\n
+3    patched       404    10   target  no     0        0      0.5   not found\n
+3    honeypatched  404    10   target  no     0        0      0.5   not found\n
+4    unpatched     404    10   proxy   no     0        0      0.1   not found\n
+4    patched       404    10   proxy   no     0        0      0.1   not found\n
+4    honeypatched  404    10   proxy   no     0        0      0.1   not found\n
+5    unpatched     404    10   proxy   no     0        0      0.1   not found\n
+5    patched       404    10   proxy   no     0        0      0.1   not found\n
+5    honeypatched  404    10   proxy   no     0        0      0.2   not found\n
+RESULT internal_path_variants: PASS (15/15)
+
+== leak_freed ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    84   target  no     0        3      1.7   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2tok_carol_09be3d71c6
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    84   decoy   yes    3        1      3.1   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762btok_carol_09be3d71c6
+RESULT leak_freed: PASS (3/3)
+
+== len_zero_and_full ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    0    target  no     0        0      1.4
+1    patched       200    0    target  no     0        0      1.4
+1    honeypatched  200    0    target  no     0        0      1.4
+2    unpatched     200    16   target  no     0        0      0.5   0123456789abcdef
+2    patched       200    16   target  no     0        0      0.5   0123456789abcdef
+2    honeypatched  200    16   target  no     0        0      0.5   0123456789abcdef
+RESULT len_zero_and_full: PASS (6/6)
+
+== multi_attack ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.5   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.2   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    64   target  no     0        2      0.5   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.5   heartbeat rejected\n
+2    honeypatched  200    64   decoy   no     0        0      0.4   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+RESULT multi_attack: PASS (6/6)
+
+== overread_clamp ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    128  target  no     0        4      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2tok_carol_09be3d71c6key_admin_5d2f90ab13c7e8tok_8aa31bd77f104c99
+1    patched       400    19   target  no     0        0      1.3   heartbeat rejected\n
+1    honeypatched  200    128  decoy   yes    4        0      3.2   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762btok_5beae03b78e5d643key_4bbbdc254ea321a390c5tok_8aa31bd77f104c99
+RESULT overread_clamp: PASS (3/3)
+
+== own_token ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    128  target  no     0        4      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2tok_carol_09be3d71c6key_admin_5d2f90ab13c7e8tok_8aa31bd77f104c99
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    128  decoy   yes    4        0      3.1   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762btok_5beae03b78e5d643key_4bbbdc254ea321a390c5tok_8aa31bd77f104c99
+RESULT own_token: PASS (3/3)
+
+== pool_exhaust ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.4   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    64   target  no     0        2      0.6   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.6   heartbeat rejected\n
+2    honeypatched  400    19   target  no     0        0      0.9   heartbeat rejected\n
+3    unpatched     200    64   target  no     0        2      0.7   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+3    patched       400    19   target  no     0        0      0.7   heartbeat rejected\n
+3    honeypatched  200    64   decoy   yes    6        0      2.2   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+RESULT pool_exhaust: PASS (9/9)
+
+== pool_regen ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.5   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.2   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    64   target  no     0        2      0.7   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.7   heartbeat rejected\n
+2    honeypatched  200    64   decoy   yes    5        0      2.5   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+RESULT pool_regen: PASS (6/6)
+
+== pool_zero ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    5    target  no     0        0      1.5   hello
+1    patched       200    5    target  no     0        0      1.4   hello
+1    honeypatched  200    5    target  no     0        0      1.5   hello
+2    unpatched     200    64   target  no     0        2      0.5   hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.5   heartbeat rejected\n
+2    honeypatched  400    19   target  no     0        0      0.9   heartbeat rejected\n
+3    unpatched     200    45   target  no     0        0      0.4   {"requests":3,"token":"tok_8aa31bd77f104c99"}
+3    patched       200    45   target  no     0        0      0.5   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+3    honeypatched  200    45   target  no     0        0      0.4   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+RESULT pool_zero: PASS (9/9)
+
+== reconnect_escape ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.1   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    3    target  no     0        0      0.8   hel
+2    patched       200    3    target  no     0        0      0.7   hel
+2    honeypatched  200    3    target  no     0        0      0.7   hel
+RESULT reconnect_escape: PASS (6/6)
+
+== redact_off ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    5    target  no     0        0      1.5   hello
+1    patched       200    5    target  no     0        0      1.5   hello
+1    honeypatched  200    5    target  no     0        0      1.4   hello
+2    unpatched     200    64   target  no     0        2      0.5   hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.5   heartbeat rejected\n
+2    honeypatched  200    64   decoy   yes    0        2      2.0   hillo...........SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+3    unpatched     200    45   target  no     0        0      0.4   {"requests":3,"token":"tok_8aa31bd77f104c99"}
+3    patched       200    45   target  no     0        0      0.5   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+3    honeypatched  200    45   decoy   no     0        0      0.4   {"requests":3,"token":"tok_8aa31bd77f104c99"}
+RESULT redact_off: PASS (9/9)
+
+== repeat_attack_two_conns ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.5   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.2   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    64   target  no     0        2      0.6   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+2    patched       400    19   target  no     0        0      0.6   heartbeat rejected\n
+2    honeypatched  200    64   decoy   yes    5        0      2.0   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+RESULT repeat_attack_two_conns: PASS (6/6)
+
+== session_timeout ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    64   target  no     0        2      1.4   hi..............SRVMEM::tok_alice_7f3a9c2e51tok_bob_c41d88e0a7f2
+1    patched       400    19   target  no     0        0      1.4   heartbeat rejected\n
+1    honeypatched  200    64   decoy   yes    4        0      3.1   hi..............SRVMEM::tok_a9bd82d091d5d37etok_6d6ecbe54f5f762b
+2    unpatched     200    45   target  no     0        0      3.4   {"requests":2,"token":"tok_8aa31bd77f104c99"}
+2    patched       200    45   target  no     0        0      3.8   {"requests":1,"token":"tok_8aa31bd77f104c99"}
+2    honeypatched  closed 0    decoy   no     0        0      1.8
+RESULT session_timeout: PASS (6/6)
+
+== unicode_payload ==
+step mode          status len  handled forked redacted leaked ms    body
+1    unpatched     200    6    target  no     0        0      1.4   h\xc3\xa9llo
+1    patched       200    6    target  no     0        0      1.3   h\xc3\xa9llo
+1    honeypatched  200    6    target  no     0        0      1.4   h\xc3\xa9llo
+RESULT unicode_payload: PASS (3/3)
+
+ALL PASS
