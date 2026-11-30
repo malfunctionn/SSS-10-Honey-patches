@@ -23,7 +23,7 @@ Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프
 
 확인한 환경: Windows 11 / Python 3.14.3, macOS 26.6 (Apple Silicon) / Python 3.9.6, 3.15.2
 
-## 재현 확인 (Windows, macOS)
+## 12주차 재현 확인 (Windows, macOS)
 
 명세 2.3절 절차대로, 작성자의 작업 폴더가 아닌 새 폴더에 clone한 뒤 README의 명령 한 줄만 실행했습니다.
 
@@ -94,6 +94,26 @@ python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 �
 | `results/counterexamples.md` | 반례 목록, 분류(BUG / SCOPE / PAPER), 수정 전·후 비교 |
 | `results/bench/` | `bench` 측정 결과 (표와 원자료) |
 
+## 13주차 최종 통합 검증
+
+2026-11-30에 기준 커밋 `638e4e4`를 별도 clone하여 Windows 11 Home 빌드 26200, Python 3.14.3으로 실행했다.
+
+| 검증 | 결과 |
+|---|---|
+| `py demo.py` | ALL PASS, 27/27 |
+| `py -m hpsim.cli suite scenarios/extra --out results/after` | ALL PASS, 20개 시나리오, 144/144 |
+| `py -m pytest -q -p no:cacheprovider` | 105개 통과, 56.48초 |
+| 종료 직후 hpsim 프로세스 | 0개, C20 테스트도 통과 |
+| 수정 전후 suite 비교 | DIFF. idle_timeout, pool_exhaust, pool_regen, session_timeout의 실패가 해결됨 |
+
+수정 후 결과와 환경은 [results/after/NOTES.md](results/after/NOTES.md), 분류와 수정 전후 표는
+[results/counterexamples.md](results/counterexamples.md)에 기록했다.
+`results/demo.*`는 12주차 기록을 유지하며 이번 실행 결과는 `results/after/demo.*`에 따로 저장했다.
+
+macOS의 최신 커밋 재검증은 아직 남아 있다. 위 12주차 macOS 결과를 이번 통합 검증 결과로 사용하지 않는다.
+Mac 담당자는 같은 기준 커밋에서 demo, pytest, 추가 suite를 실행하고 OS·Python 버전과 결과를 기록한다.
+13주차 보고서는 별도로 작성할 예정이다.
+
 ## 저장소 구조
 
 ```
@@ -108,7 +128,7 @@ hpsim/
   proxy.py         리버스 프록시 + 포크 조율
   runner.py        시나리오 실행, 기대값 대조
   report.py        표·JSON 출력
-  cli.py           run, compare
+  cli.py           run, compare, suite, bench
 scenarios/         검증 사례 JSON
 tests/             pytest 테스트
 results/           demo.py 실행 결과

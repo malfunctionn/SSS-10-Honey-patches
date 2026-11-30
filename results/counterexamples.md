@@ -5,9 +5,9 @@
 | 항목 | 값 |
 |---|---|
 | 수정 전 기준 커밋 | `bfba290` (B·C의 13주차 동작 코드 머지 전) |
-| 수정 후 기준 커밋 | (B·C 머지 후 D가 기록) |
+| 수정 후 기준 커밋 | `638e4e4` (PR #8까지 반영) |
 | 수정 전 결과 | `results/before/` (Windows 11, Python 3.14.3, 20개 중 16개 PASS) |
-| 수정 후 결과 | `results/after/` (예정) |
+| 수정 후 결과 | `results/after/` (Windows 11, Python 3.14.3, 20개 PASS, 144/144) |
 | 실행 명령 | `py -m hpsim.cli suite scenarios/extra --out results/before` (수정 후는 `--out results/after`) |
 | 비교 명령 | `py -m hpsim.cli compare results/before/suite.txt results/after/suite.txt` |
 
@@ -27,16 +27,16 @@
 | C08 | `extra/bad_input.json` | 8개 입력 모두 400 | 일치 (24/24) | 반례 없음 | | B |
 | C09 | `extra/internal_path.json`, `extra/internal_path_variants.json` | 표기를 바꾼 내부 경로도 모두 404 | 일치 (3/3, 15/15) | 반례 없음 | | C |
 | C10 | `extra/attack_then_normal.json` | 공격 뒤 정상 요청도 decoy, 본문이 unpatched와 같음 | 일치 (6/6) | 반례 없음 | | C |
-| C11 | `extra/pool_exhaust.json` | B는 400 `pool_exhausted`, 재생성 뒤 C는 decoy | **불일치** (0/9). `GET /pool`이 404라 `wait_pool` 단계에서 중단 | BUG (미구현) | C의 `/pool`, B의 재생성 후 재실행. 풀이 차면 패치 사실이 드러나는 점은 SCOPE로 따로 기록 예정 | B |
-| C12 | `extra/pool_regen.json` | 반납된 미끼가 재생성되어 다음 공격을 받음 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | B 재생성, C `/pool` 후 재실행 | B |
+| C11 | `extra/pool_exhaust.json` | B는 400 `pool_exhausted`, 재생성 뒤 C는 decoy | **불일치** (0/9). `GET /pool`이 404라 `wait_pool` 단계에서 중단 | BUG (미구현) | 수정 후 9/9. C의 `/pool`과 B의 재생성으로 해결. 점유 중 400을 받는 동작은 용량 한계(SCOPE)로 유지 | B |
+| C12 | `extra/pool_regen.json` | 반납된 미끼가 재생성되어 다음 공격을 받음 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | 수정 후 6/6. B 재생성과 C `/pool` 반영 | B |
 | C13 | `extra/pool_zero.json` | 응답이 patched와 같음, `pool_exhausted` | 일치 (9/9) | 반례 없음 | | B |
-| C14 | `tests/test_cx_proxy.py` (C 작성 예정) | 미끼가 죽으면 502 후 연결 종료 | 미실행 | BUG 예상 (502 미구현) | C 수정 후 실행 | C |
-| C15 | `extra/idle_timeout.json` | 유휴 시간 초과 뒤 요청은 끊김, 미끼 복귀 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | C `/pool` 후 재실행 | C |
-| C16 | `extra/session_timeout.json` | 점유 시간 초과 뒤 honeypatched 요청은 끊김 | **불일치** (5/6). 끊기지 않고 응답함 | BUG (미구현) | C의 점유 시간 검사 후 재실행 | C |
+| C14 | `tests/test_cx_proxy.py::test_c14_decoy_dies_gives_502_and_closes` | 미끼가 죽으면 502 후 연결 종료 | 미실행 | 수정 전 미확인, 수정 후 명세 충족 | 수정 후 해당 테스트 통과. 수정 전 재현 로그가 없어 수정 전후 실측 비교로는 주장하지 않음 | C |
+| C15 | `extra/idle_timeout.json` | 유휴 시간 초과 뒤 요청은 끊김, 미끼 복귀 | **불일치** (0/6). `GET /pool` 404 | BUG (미구현) | 수정 후 6/6. C의 `/pool`과 B의 재생성 반영 | C |
+| C16 | `extra/session_timeout.json` | 점유 시간 초과 뒤 honeypatched 요청은 끊김 | **불일치** (5/6). 끊기지 않고 응답함 | BUG (미구현) | 수정 후 6/6. C의 점유 시간 검사 반영 | C |
 | C17 | `extra/multi_attack.json`, `extra/concurrent.json` | 명세 11.2 표 그대로 | 일치 (6/6, 12/12) | 반례 없음 | | D |
 | C18 | `extra/reconnect_escape.json` | 포크 뒤 새 연결은 target이 처리 | 일치 (6/6) | PAPER | 기대대로 동작하지만 공격자가 새 연결로 미끼를 벗어날 수 있음. 원논문도 연결 단위로 처리(3절), 13주차 조교 답변과 같은 분류 | D |
 | C19 | `py -m hpsim.cli bench scenarios/attack.json --n 30` | honeypatched ② 중앙값이 unpatched보다 큼 | 일치. 30회씩 2번 측정. 중앙값 unpatched 1.77/1.50ms, patched 1.93/1.67ms, honeypatched 16.49/20.65ms. 최솟값 unpatched 1.20/1.19ms, honeypatched 5.59/5.35ms (`results/bench/attack_before*.txt`). 아래 "C19 측정 메모" 참고 | PAPER | 포크 경로의 추가 왕복(제어 호출 2회, 재전송 1회)이 응답 시간 차로 드러나 미끼 탐지 단서가 됨. 원논문 해당 절 인용 `[확인 필요]` | D |
-| C20 | Windows에서 suite·demo 종료 직후 hpsim 프로세스 수 | 0개 | **불일치**. 종료 직후 4개, 1~2초 안에 스스로 종료 | BUG | 프록시 `/shutdown`이 자식 종료를 기다리게 수정 후 재측정 | C |
+| C20 | Windows에서 suite·demo 종료 직후 hpsim 프로세스 수 | 0개 | **불일치**. 종료 직후 4개, 1~2초 안에 스스로 종료 | BUG | C 수정 후 C20 테스트 통과. demo 종료 직후 별도 프로세스 조회도 0개 | C |
 | C21 | `extra/redact_off.json`, `extra/leak_freed.json` | 명세 11.2 표 그대로 | 일치 (9/9, 3/3) | 반례 없음 | 설정에 따른 의도된 노출 | A |
 
 ## C19 측정 메모
@@ -56,13 +56,20 @@
 
 ## 수정 전·후 비교
 
-B·C 머지 후 `results/after/`를 만들고 채운다.
+기준 커밋 `638e4e4`에서 실행했다. 전체 pytest 105개와 추가 사례 144개 판정이 통과했다. 상세 환경과 명령은 `after/NOTES.md`에 기록했다.
 
 | 번호 | 수정 전 | 수정 후 | 수정한 사람·커밋 |
 |---|---|---|---|
-| C11 | 0/9 | | |
-| C12 | 0/6 | | |
-| C14 | 미실행 | | |
-| C15 | 0/6 | | |
-| C16 | 5/6 | | |
-| C20 | 종료 직후 4개 | | |
+| C11 | 0/9 | 9/9 | B `f9d20df`, C `4636477` |
+| C12 | 0/6 | 6/6 | B `f9d20df`, C `4636477` |
+| C14 | 미실행 | 테스트 통과 (수정 전 비교 없음) | C `4636477` |
+| C15 | 0/6 | 6/6 | B `f9d20df`, C `4636477` |
+| C16 | 5/6 | 6/6 | C `4636477` |
+| C20 | 종료 직후 4개 | 종료 직후 0개, C20 테스트 통과 | C `4636477`, B `f9d20df` |
+
+## 검증 범위와 남은 확인
+
+Windows의 최신 코드에서는 추가 사례 전부와 전체 테스트가 통과했다. macOS는 `638e4e4` 기준 재검증을 기다린다.
+C14는 수정 후 테스트 결과만 있으며 수정 전 실행 증거는 없다.
+C19는 응답 시간 차를 관찰한 결과다. 공격자의 실제 미끼 판별 성공률은 측정하지 않았으며, 원논문 해당 절을 확인하기 전에는 PAPER 분류를 잠정으로 둔다.
+기존 C19 측정은 B·C 수정 전 코드의 사전 측정이다. 14주차 최종 실험값과 구분한다.
