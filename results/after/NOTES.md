@@ -20,5 +20,5 @@ demo 종료 직후 Python의 `-m hpsim.*` 프로세스 수를 별도로 조회�
 idle_timeout, pool_exhaust, pool_regen, session_timeout 네 개다.
 고정 사례의 입력과 기대값은 변경하지 않았다.
 
-macOS의 이번 커밋 재검증은 미실시다. README의 2026-11-23 macOS 기록은 12주차 코드에 대한 기록이다.
+macOS 재검증은 같은 날 수행했다. 결과는 `macos/NOTES.md`에 있으며 demo·suite 모두 이 Windows 결과와 SAME이다.
 AI가 명령 실행과 이 기록 작성을 수행했다. 사람의 별도 검토 여부는 기록하지 않았다.
