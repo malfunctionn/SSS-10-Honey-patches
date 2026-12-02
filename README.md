@@ -61,7 +61,7 @@ python -m hpsim.cli compare results/demo.txt other/demo.txt
 ## 시나리오 하나만 실행
 
 ```
-python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|honeypatched]
+python -m hpsim.cli run cases/fixed/attack.json [--mode all|unpatched|patched|honeypatched]
                                               [--redact on|off|nofreed] [--pool N] [--json]
 ```
 
@@ -79,12 +79,12 @@ python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|hone
 
 ## 추가 사례와 반례 (13주차)
 
-고정 사례와 섞이지 않도록 추가 사례는 `scenarios/extra/`에 따로 둡니다. 파일마다 반례 번호(`"id": "C03"` 등)가 있고, 기대 결과는 실행 전에 커밋했습니다(명세 11.4절).
+고정 사례와 섞이지 않도록 추가 사례는 `cases/extra/`에 따로 둡니다. 파일마다 반례 번호(`"id": "C03"` 등)가 있고, 기대 결과는 실행 전에 커밋했습니다(명세 11.4절).
 
 ```
-python -m hpsim.cli suite scenarios/extra --out results/after      # 폴더 안 시나리오 전부 실행
+python -m hpsim.cli suite cases/extra --out results/week14/windows/regression/extra      # 폴더 안 시나리오 전부 실행
 python -m hpsim.cli compare results/before/suite.txt results/after/suite.txt
-python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 ②의 응답 시간, mode별 30회
+python -m hpsim.cli bench cases/fixed/attack.json --n 30               # 요청 ②의 응답 시간, mode별 30회
 ```
 
 | 파일 | 내용 |
@@ -101,7 +101,7 @@ python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 �
 | 검증 | 결과 |
 |---|---|
 | `py demo.py` | ALL PASS, 27/27 |
-| `py -m hpsim.cli suite scenarios/extra --out results/after` | ALL PASS, 20개 시나리오, 144/144 |
+| `py -m hpsim.cli suite cases/extra --out results/after` | ALL PASS, 20개 시나리오, 144/144 |
 | `py -m pytest -q -p no:cacheprovider` | 105개 통과, 56.48초 |
 | 종료 직후 hpsim 프로세스 | 0개, C20 테스트도 통과 |
 | 수정 전후 suite 비교 | DIFF. idle_timeout, pool_exhaust, pool_regen, session_timeout의 실패가 해결됨 |
@@ -116,7 +116,7 @@ python -m hpsim.cli bench scenarios/attack.json --n 30               # 요청 �
 | 검증 | 결과 |
 |---|---|
 | `python3 demo.py` | ALL PASS, 27/27 (두 Python 버전 모두, 약 10초) |
-| `python3 -m hpsim.cli suite scenarios/extra --out ...` | ALL PASS, 20개 시나리오, 144/144 (두 Python 버전 모두) |
+| `python3 -m hpsim.cli suite cases/extra --out ...` | ALL PASS, 20개 시나리오, 144/144 (두 Python 버전 모두) |
 | `python3 -m pytest -q -p no:cacheprovider` | 105개 통과, 27.58초 (Python 3.13.13. 3.9.6에는 pytest 미설치) |
 | 종료 직후 hpsim 프로세스 | 0개 |
 | Windows 결과와 비교 | `demo.txt`, `suite.txt` 모두 SAME |
@@ -126,23 +126,18 @@ macOS 결과와 환경은 [results/after/macos/NOTES.md](results/after/macos/NOT
 
 ## 저장소 구조
 
-```
-demo.py            기본 3종 + 12주차 필수 사례 x mode 3개 실행, 비교표 출력·저장
-hpsim/
-  config.py        상수
-  proc.py          자식 프로세스 기동·종료 공용 함수
-  memory.py        힙 레코드, 세션, redaction, 스냅샷 변환
-  honeypatch.py    hp_init, hp_fork, hp_skip, checkpoint, restore
-  server.py        백엔드 서버(target/decoy)
-  pool.py          미끼 풀
-  proxy.py         리버스 프록시 + 포크 조율
-  runner.py        시나리오 실행, 기대값 대조
-  report.py        표·JSON 출력
-  cli.py           run, compare, suite, bench
-scenarios/         검증 사례 JSON
-tests/             pytest 테스트
-results/           demo.py 실행 결과
-docs/SPEC.md       구현 명세
+```text
+demo.py                 설치 없이 실행하는 기본 demo
+src/hpsim/              실제 시뮬레이터 모듈
+hpsim/__init__.py       루트 -m 실행 호환용 경로 연결
+cases/fixed/            normal, attack, boundary 3종
+cases/extra/            freed_session 2종과 기존 extra 20종
+experiments/            E1~E4 도구
+tests/                  단위·통합 테스트
+results/                과거 기록과 새 실험 결과
+docs/week14/            계획·프로토콜·역할별 지시문
+docs/report_context/    역할별 보고서 근거
+report/                 사용자가 작성할 final_report.pdf
 ```
 
 ## 알려진 한계
@@ -166,3 +161,17 @@ docs/SPEC.md       구현 명세
 각 역할의 [LLM 지시문](docs/week14/prompts/)으로 실험 도구와 보고서 근거를 준비한다.
 팀원은 [docs/report_context/](docs/report_context/)에 자기 역할의 근거를 올리고, 사용자가 마지막에 최종보고서를 작성한다.
 본측정은 [FREEZE.md](docs/week14/FREEZE.md)가 READY가 된 뒤 시작한다. 현재 계획 파일은 본측정 완료 기록이 아니다.
+
+## 14주차 구조 전환 안내
+
+실제 모듈은 src/hpsim, 고정 3종은 cases/fixed, 나머지 22종은 cases/extra에 있다. 루트 hpsim은 기존 python -m hpsim.cli 명령을 설치 없이 유지하는 경로 연결 파일이다. 변경 전 scenarios 경로는 사용하지 않는다.
+
+```text
+py demo.py
+py -m pytest -q
+py -m hpsim.cli suite cases/fixed --out results/week14/windows/regression/fixed
+py -m hpsim.cli suite cases/extra --out results/week14/windows/regression/extra
+```
+
+Mac에서는 py 대신 python3를 쓴다. 13주차 20개 추가 시나리오 144/144 기록은 그대로다. 새 cases/extra에는 12주차 필수 두 파일도 합쳐 총 22개·156개 판정이 있다. demo는 기존 5개·27개 판정을 유지한다.
+현재 경로표와 JSON 바이트 동일성은 docs/week14/MIGRATION.json에 있다. 역사적 results 로그는 다시 쓰지 않는다.

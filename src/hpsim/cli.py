@@ -1,11 +1,11 @@
 """Command line (spec 10.3). Owner: D.
 
-  python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|honeypatched]
+  python -m hpsim.cli run cases/fixed/attack.json [--mode all|unpatched|patched|honeypatched]
                                                 [--redact on|off|nofreed] [--pool N] [--json]
   python -m hpsim.cli compare results/demo.txt other/demo.txt
-  python -m hpsim.cli suite scenarios/extra [--out results/after]
+  python -m hpsim.cli suite cases/extra [--out results/after]
 
-  python -m hpsim.cli bench scenarios/attack.json [--n 30] [--step 2] [--out results/bench/attack.txt]
+  python -m hpsim.cli bench cases/fixed/attack.json [--n 30] [--step 2] [--out results/bench/attack.txt]
 
 `suite` runs every *.json in a folder (spec 11.5) and writes <out>/suite.txt and
 <out>/suite.json. `bench` (spec 12, E3) runs the scenario n times per mode, each

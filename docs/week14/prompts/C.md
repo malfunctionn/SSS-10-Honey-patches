@@ -19,13 +19,13 @@ AI가 작성한 부분, 에이전트 도구로 실행한 부분, 사람이 직�
 실행 환경이 없어 못 한 일은 미실행 사유로 남긴다. 출력 파일을 빈 값이나 성공으로 꾸미지 마라.
 
 내 역할은 C다. 브랜치는 week14-c-macos로 한다.
-소유 파일: results/week14/macos/, docs/report_context/C.md. hpsim/proxy.py는 새 버그 근거가 없는 한 수정하지 않는다.
+소유 파일: results/week14/macos/, docs/report_context/C.md. src/hpsim/proxy.py는 새 버그 근거가 없는 한 수정하지 않는다.
 도구 대기 중에는 C18 연결 단위 처리와 C19 타이밍 차 분류의 원논문 근거를 먼저 검토한다.
 로컬 재전송·로그·복원 때문에 생긴 시간을 원논문 한계로 단정하지 마라. 원문을 확인하지 못하면 출처 확인 필요 또는 잠정으로 둔다.
 docs/week14/FREEZE.md의 상태가 READY이고 COMMIT이 기입된 뒤 해당 커밋으로 새 clone/worktree를 만든다.
 도구·핵심코드·시나리오가 동결 커밋과 같은지 확인하고 기록한다. 결과용 브랜치 HEAD가 아니라 실제 실행 커밋을 metadata에 적는다.
 Mac에서 실제 사용할 Python 버전 하나를 먼저 정하고 전체 실험을 그 버전으로 실행한다. Windows 결과를 Mac 결과로 복사하지 마라.
-python3 demo.py, python3 -m pytest -q, python3 -m hpsim.cli suite scenarios/extra --out results/week14/macos/regression을 실행해 로그를 남긴다.
+python3 demo.py, python3 -m pytest -q, python3 -m hpsim.cli suite cases/extra --out results/week14/macos/regression을 실행해 로그를 남긴다.
 순차 실행 명령:
 python3 experiments/e1_redaction.py --repeat 3 --out results/week14/macos/e1
 python3 experiments/e2_pool.py --repeat 3 --out results/week14/macos/e2

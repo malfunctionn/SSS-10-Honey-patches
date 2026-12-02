@@ -1,4 +1,4 @@
-# honeypatch-sim 구현 명세 (v1.5)
+# honeypatch-sim 구현 명세 (v1.6)
 
 Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프로세스로 모사하는 시뮬레이터의 구현 명세다. 이 문서 하나만 보고 LLM이 처음부터 끝까지 구현할 수 있도록, 선택지가 있는 곳은 모두 하나로 정해 두었다. 구현자는 이 문서에 없는 동작을 임의로 추가하지 않는다. 문서가 모호하면 15절의 우선순위를 따른다.
 
@@ -34,7 +34,9 @@ Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프
 
 **v1.5.1 정정.** 11.4절 C02의 바이트 위치를 64~83(H3 자리)에서 24~43(H1 자리)으로 고쳤다. A가 13주차 검증 중 발견했다.
 
-추가 사례는 고정 사례와 섞이지 않게 `scenarios/extra/`에 둔다. 11주차 고정 사례 3종과 12주차 필수 2종의 입력·기대값은 바꾸지 않았다.
+추가 사례는 고정 사례와 섞이지 않게 `cases/extra/`에 둔다. 11주차 고정 사례 3종과 12주차 필수 2종의 입력·기대값은 바꾸지 않았다.
+
+**v1.6 변경 사항 (14주차 구조 정리).** 실제 모듈을 src/hpsim으로 옮겼다. 루트 hpsim은 설치 없는 -m 실행을 위한 경로 연결만 한다. 고정 3종은 cases/fixed, 나머지 22종은 cases/extra로 옮겼으며 JSON 바이트는 그대로다. 13주차 결과·기록은 당시 경로와 수치를 보존한다. 실험 규칙은 docs/week14/PROTOCOL.md를 따른다.
 
 ## 1. 목표와 범위
 
@@ -137,7 +139,7 @@ honeypatch-sim/
   README.md            # 설치 없음, OS별 명령 한 줄 (2.2절)
   .gitattributes       # * text=auto eol=lf (2.1절)
   demo.py              # 기본 3종 + 12주차 필수 사례 × mode 3개 실행, 비교표 출력·저장
-  hpsim/
+  src/hpsim/
     __init__.py
     config.py          # 4절 상수
     proc.py            # 자식 프로세스 기동·종료 공용 함수 (6.1절)
@@ -149,7 +151,11 @@ honeypatch-sim/
     runner.py          # 시나리오 실행, 기대값 대조
     report.py          # 표·JSON 출력
     cli.py             # `python -m hpsim.cli run ...`
-  scenarios/           # 11절의 JSON 파일
+  hpsim/__init__.py    # 설치 없는 -m 실행을 위한 src 경로 연결
+  cases/fixed/        # 고정 사례 3종
+  cases/extra/        # 12주차 추가 2종 + 13주차 추가 20종
+  experiments/        # 14주차 실험 스크립트
+  report/             # 사용자가 작성할 최종보고서
   tests/
     test_memory.py  test_proc.py  test_modes.py  test_fork.py  test_pool.py  test_indistinguishable.py
   results/             # demo.py가 쓰는 실행 결과 (10.3절). 저장소에 커밋한다
@@ -673,7 +679,7 @@ runner는 실제 비밀 목록을 스스로 계산한다: H1~H4의 값, 그리�
 
 ```
 python demo.py                                   # 기본 3종 + 12주차 필수 사례, 3 mode
-python -m hpsim.cli run scenarios/attack.json [--mode all|unpatched|patched|honeypatched]
+python -m hpsim.cli run cases/fixed/attack.json [--mode all|unpatched|patched|honeypatched]
                                               [--redact on|off|nofreed] [--pool N] [--json]
 python -m hpsim.cli compare results/demo.txt other/demo.txt   # ms 열 제외 비교, SAME 또는 DIFF
 ```
@@ -730,9 +736,9 @@ ALL PASS
 
 **고정 규칙.** 이 세 파일의 `steps`와 `expect`는 11주차 보고서에 적어 낸 값이다. 과제 규칙상 14주차까지 수정할 수 없으므로, 구현이 기대값과 어긋나면 시나리오가 아니라 구현을 고친다.
 
-### 11.2 추가 사례 (`tests/`와 `scenarios/`)
+### 11.2 추가 사례 (`tests/`와 `cases/extra/`)
 
-**12주차 필수**로 표시한 사례는 M4 완료 기준에 포함되며 `scenarios/`에 둔다. 나머지는 13주차(M6)에 다루며 `scenarios/extra/`에 둔다. 기대값은 아래 표 그대로 쓰고, 실행 전에 파일로 커밋한다.
+**12주차 필수**로 표시한 사례는 M4 완료 기준에 포함되며 `cases/extra/`에 둔다. 나머지는 13주차(M6)에 다루며 `cases/extra/`에 둔다. 기대값은 아래 표 그대로 쓰고, 실행 전에 파일로 커밋한다.
 
 | 파일 | 설정 | 내용 | honeypatched 기대 |
 |---|---|---|---|
@@ -785,7 +791,7 @@ attack.json의 각 요청에 대해 unpatched와 honeypatched를 비교한다.
 | C16 | 자원 고갈 | `extra/session_timeout.json`: session-timeout=0.3, A 공격 → sleep 0.6 → A 요청 | 마지막 요청은 closed=true, 미끼 반납 | **수정 전: 그대로 응답 예상** (M4는 점유 시간 미검사). BUG → C 수정 후 PASS | C |
 | C17 | 반복·동시 | `extra/multi_attack.json`, `extra/concurrent.json` (11.2) | 11.2절 표 그대로 | 반례 아님 예상 | D |
 | C18 | 알려진 한계 | `extra/reconnect_escape.json`: A 공격으로 포크 → A close → 새 연결 B로 정상 요청 | B는 target, 실제 세션 | PAPER (원논문도 연결 단위 처리, 3절. 13주차 조교 답변과 같은 분류) | D |
-| C19 | 알려진 한계 | `python -m hpsim.cli bench scenarios/attack.json --n 30` | honeypatched의 ② 응답 시간 중앙값이 unpatched보다 큼 (제어 호출 2회와 재전송 1회) | PAPER (응답 시간 차로 미끼 탐지). 원논문의 해당 절은 보고서에 인용 `[확인 필요]` | D |
+| C19 | 알려진 한계 | `python -m hpsim.cli bench cases/fixed/attack.json --n 30` | honeypatched의 ② 응답 시간 중앙값이 unpatched보다 큼 (제어 호출 2회와 재전송 1회) | PAPER (응답 시간 차로 미끼 탐지). 원논문의 해당 절은 보고서에 인용 `[확인 필요]` | D |
 | C20 | 상태 전이 | Windows에서 `demo.py` 종료 직후 hpsim 프로세스 수 (12주차 관찰) | 종료 직후 0개 | **수정 전: 0.6~2초 이상 남음**. BUG (프록시가 `/shutdown`에서 자식 종료를 기다리지 않음) → C 수정 후 재측정 | C |
 | C21 | 표기 변형 | `extra/redact_off.json`, `extra/leak_freed.json` (11.2) | 11.2절 표 그대로 | 반례 아님 예상 (설정에 따른 의도된 노출) | A |
 
@@ -806,7 +812,7 @@ attack.json의 각 요청에 대해 unpatched와 honeypatched를 비교한다.
 
 구분이 어려우면 원논문에서 같은 상황을 다루는지 먼저 확인하고 판단 근거를 적는다.
 
-**수정 전·후.** 반례를 고치기 전에 현재 main으로 `python -m hpsim.cli suite scenarios/extra --out results/before`를 한 번 실행해 저장한다. 고친 뒤 같은 명령으로 `results/after`를 만든다. 두 결과를 `compare`로 비교한다.
+**수정 전·후.** 반례를 고치기 전에 현재 main으로 `python -m hpsim.cli suite cases/extra --out results/before`를 한 번 실행해 저장한다. 고친 뒤 같은 명령으로 `results/after`를 만든다. 두 결과를 `compare`로 비교한다.
 
 **기준 시점.** README, `results/`, 보고서에 쓰는 모든 결과는 같은 커밋에서 만든 것이어야 한다. 보고서와 `results/counterexamples.md` 맨 위에 기준 커밋 해시를 적는다.
 
@@ -862,7 +868,7 @@ attack.json의 각 요청에 대해 unpatched와 honeypatched를 비교한다.
 1. 이 문서의 상수, 경로, 필드 이름, 응답 본문을 그대로 쓴다. 더 낫다고 생각되는 대안이 있어도 바꾸지 말고 README의 "제안" 항목에 적는다.
 2. 충돌이 있으면 우선순위는 **11절 기대값 > 7~9절 동작 규칙 > 나머지** 순이다.
 3. 한 단계(M1~M7)를 끝낼 때마다 그 단계의 테스트를 실제로 실행하고, 실패한 채로 다음 단계로 가지 않는다.
-4. 기대값을 통과시키려고 시나리오 이름이나 입력값에 따라 분기하는 코드를 넣지 않는다. `scenarios/normal.json`, `attack.json`, `boundary.json`의 기대값은 어떤 경우에도 고치지 않는다(11.1절 고정 규칙).
+4. 기대값을 통과시키려고 시나리오 이름이나 입력값에 따라 분기하는 코드를 넣지 않는다. `cases/fixed/normal.json`, `attack.json`, `boundary.json`의 기대값은 어떤 경우에도 고치지 않는다(11.1절 고정 규칙).
 5. 금지: 고정 포트, `time.sleep`에 의존한 동기화(시나리오의 `sleep` op 제외), 난수, 외부 패키지, 전역 락을 쥔 HTTP 호출, 클라이언트 응답에 내부 정보 노출, 2.1절 표의 규칙 위반.
 6. 작성자 OS에서만 실행해 보고 완료로 판단하지 않는다. 2.1절 규칙을 코드 리뷰 체크리스트로 쓴다.
 7. 모든 서버 스레드는 데몬으로 두고, 테스트가 끝난 뒤 남은 `python -m hpsim.*` 프로세스가 없어야 한다.
@@ -894,13 +900,13 @@ attack.json의 각 요청에 대해 unpatched와 honeypatched를 비교한다.
 | **A. 메모리·복원** | `tests/test_cx_memory.py` (신규) | 약 150줄 · 하 | 11.4 (C01~C04, C21), 11.5 분류 근거, 12절 E1 설계 | C01, C02, C03, C04, C21 |
 | **B. 서버·프로세스** | `pool.py`, `tests/test_pool.py` (신규), `server.py` (필요 시) | 약 250줄 · 중 | 8절 재생성(`recycling → available`), 8.1 `release`, 11.4 (C05~C08, C11~C13), 12절 E2·E4 설계 | C05, C06, C07, C08, C11, C12, C13 |
 | **C. 프록시** | `proxy.py`, `tests/test_cx_proxy.py` (신규) | 약 300줄 · 상 | 8절 반납 조건 2~4번, 9.1 502, 9.2 `GET /pool`, `/shutdown` 종료 순서, 11.4 (C09, C10, C14~C16, C20) | C09, C10, C14, C15, C16, C20 |
-| **D. 실행·문서** | `runner.py`, `report.py`, `cli.py`, `scenarios/extra/`, `results/counterexamples.md`, README | 약 250줄 + JSON·문서 · 중 | 10.1 `sleep`·`wait_pool`, `cli suite`·`bench`, 11.2 나머지 시나리오 파일, 11.4 기대값 파일화, 11.5 기록, 12절 계획 문서 | C17, C18, C19 |
+| **D. 실행·문서** | `runner.py`, `report.py`, `cli.py`, `cases/extra/`, `results/counterexamples.md`, README | 약 250줄 + JSON·문서 · 중 | 10.1 `sleep`·`wait_pool`, `cli suite`·`bench`, 11.2 나머지 시나리오 파일, 11.4 기대값 파일화, 11.5 기록, 12절 계획 문서 | C17, C18, C19 |
 
 **전원이 읽을 절:** 1, 2.1, 3.1, 11.4, 11.5, 15. LLM에는 명세 전체를 주고 "이 중 N절만 구현"이라고 지시한다.
 
 **순서.**
 
-1. **11/27 (금)** D가 11.4절 기대값으로 `scenarios/extra/*.json`을 만들어 먼저 머지한다(실행 전 기대값 고정). 각자 자기 반례의 기대값을 이 표와 대조해 확인한다.
+1. **11/27 (금)** D가 11.4절 기대값으로 `cases/extra/*.json`을 만들어 먼저 머지한다(실행 전 기대값 고정). 각자 자기 반례의 기대값을 이 표와 대조해 확인한다.
 2. **11/28 (토) 오전** D가 현재 main으로 `suite`를 돌려 `results/before/`에 저장한다(수정 전 기록). 이 시점까지 아무도 동작 코드를 머지하지 않는다.
 3. **11/28~29** B는 재생성, C는 502·시간 초과·`/pool`·종료 순서, D는 `sleep`·`wait_pool`·`suite`·`bench`를 구현한다. A는 C02 테스트와 분류 근거를 쓴다.
 4. **11/29 (일) 저녁** 전원 머지 후 D가 `results/after/`를 만들고 `compare`로 수정 전·후를 정리한다. 남은 반례는 SCOPE 또는 PAPER로 분류한다.

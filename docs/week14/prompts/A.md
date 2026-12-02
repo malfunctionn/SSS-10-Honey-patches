@@ -20,7 +20,7 @@ AI가 작성한 부분, 에이전트 도구로 실행한 부분, 사람이 직�
 
 내 역할은 A다. 브랜치는 week14-a-e1로 한다.
 소유 파일: experiments/e1_redaction.py, experiments/expected/e1.json, docs/report_context/A.md.
-E1: honeypatched, pool=2를 고정하고 attack.json, freed_session.json, scenarios/extra/leak_freed.json을 각각 on/off/nofreed로 실행한다.
+E1: honeypatched, pool=2를 고정하고 attack.json, freed_session.json, cases/extra/leak_freed.json을 각각 on/off/nofreed로 실행한다.
 기대값은 실행 전에 명세의 바이트 배치·치환 규칙으로 계산해 expected/e1.json으로 저장한다. 설정을 바꿀 때 기존 시나리오 expect를 수정하지 않는다.
 기존 runner.run_mode 등의 공개 API로 관찰하고, 매 실행의 leaked·redacted·status·처리 주체를 사전 기대값과 대조한다.
 9개 조건을 각 3회, 총 27회 실행한다. 모든 mode를 실행하는 실험이 아니며 3 mode 비교로 바꾸지 마라.

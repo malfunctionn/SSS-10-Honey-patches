@@ -31,7 +31,7 @@ def main() -> int:
     data = []
     failed = []
     for name in SCENARIOS:
-        scenario = runner.load_scenario(ROOT / "scenarios" / (name + ".json"))
+        scenario = runner.load_scenario(ROOT / "cases" / ("fixed" if name in ("normal", "attack", "boundary") else "extra") / (name + ".json"))
         result = runner.run_scenario(scenario)
         block = report.scenario_lines(result)
         report.print_lines(block)

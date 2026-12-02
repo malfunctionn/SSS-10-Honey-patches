@@ -83,7 +83,7 @@ def wait_until(predicate, wait=float(config.READY_TIMEOUT)):
 
 
 def run_file(name):
-    scenario = runner.load_scenario("scenarios/extra/%s.json" % name)
+    scenario = runner.load_scenario("cases/extra/%s.json" % name)
     result = runner.run_scenario(scenario)
     bad = ["%s step %s: %s" % (r["mode"], r["step"], r["mismatches"])
            for r in result["rows"] if not r["pass"]]

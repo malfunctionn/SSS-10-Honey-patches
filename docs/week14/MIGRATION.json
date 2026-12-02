@@ -1,0 +1,131 @@
+{
+  "from_commit": "ffa6005",
+  "case_files": [
+    {
+      "old": "scenarios/attack.json",
+      "new": "cases/fixed/attack.json",
+      "sha256": "c5091694b0cc2ce65b432826f5277c1972b5c8d9096e9c9a4fffa2c861c47cfe"
+    },
+    {
+      "old": "scenarios/boundary.json",
+      "new": "cases/fixed/boundary.json",
+      "sha256": "0cff9d8394b5ae941646bf041eb5c59df07adfb17ded031c7567d41462b15ad3"
+    },
+    {
+      "old": "scenarios/extra/attack_then_normal.json",
+      "new": "cases/extra/attack_then_normal.json",
+      "sha256": "82cf4bcf1db7b93303ccab31c8a3651228bda53615d50ddfc06ac4a588c5876e"
+    },
+    {
+      "old": "scenarios/extra/bad_input.json",
+      "new": "cases/extra/bad_input.json",
+      "sha256": "610970bafbf225c946722992f74aa68c1c5125753dd0d23c89e3b8744a73133a"
+    },
+    {
+      "old": "scenarios/extra/boundary_plus1.json",
+      "new": "cases/extra/boundary_plus1.json",
+      "sha256": "62f260ab11b549cfd32efc69fa43ce9d51f689eadf5353af94ae1a39a56145c6"
+    },
+    {
+      "old": "scenarios/extra/concurrent.json",
+      "new": "cases/extra/concurrent.json",
+      "sha256": "d1d1099f4d1a44eff09f3393a47c6c98f897c03ba75cc1abdf5d06bccfe35b8b"
+    },
+    {
+      "old": "scenarios/extra/idle_timeout.json",
+      "new": "cases/extra/idle_timeout.json",
+      "sha256": "f37e32261fe6f61198e207fc61548c367251ad4d623892dc069bbb58eef448ea"
+    },
+    {
+      "old": "scenarios/extra/internal_path.json",
+      "new": "cases/extra/internal_path.json",
+      "sha256": "440f2a93a0af3c4e2215d7eeccb9443c9510e3428db529d9afe3259dc54e2895"
+    },
+    {
+      "old": "scenarios/extra/internal_path_variants.json",
+      "new": "cases/extra/internal_path_variants.json",
+      "sha256": "91b401cc89f1e3c13e009f978c4dec517a6949839bcbf95ce91c1b3644833aae"
+    },
+    {
+      "old": "scenarios/extra/leak_freed.json",
+      "new": "cases/extra/leak_freed.json",
+      "sha256": "eb945119a70a7193910d0546755c411b6bf6f3ceb1c3f19a79d76e29825bf844"
+    },
+    {
+      "old": "scenarios/extra/len_zero_and_full.json",
+      "new": "cases/extra/len_zero_and_full.json",
+      "sha256": "f2c9e25479483a68fac2c5899d1f1c10b83f20ee9c9701fa98399781650efe16"
+    },
+    {
+      "old": "scenarios/extra/multi_attack.json",
+      "new": "cases/extra/multi_attack.json",
+      "sha256": "d5197edd69a060fa1a1a885eea6f584b8aa55beaf0095c26cc922e64fe60f206"
+    },
+    {
+      "old": "scenarios/extra/overread_clamp.json",
+      "new": "cases/extra/overread_clamp.json",
+      "sha256": "7133e492231147e3921f6b91e46d55adae3a35f5571f1a3c6a0f21cb6e73b44b"
+    },
+    {
+      "old": "scenarios/extra/own_token.json",
+      "new": "cases/extra/own_token.json",
+      "sha256": "db8ee77ac6269c30cec0bc37d451298c030ceab8f5b9162fd5299112032d93fa"
+    },
+    {
+      "old": "scenarios/extra/pool_exhaust.json",
+      "new": "cases/extra/pool_exhaust.json",
+      "sha256": "72b0e23c1ef17e2b1023a4881f847ed9b1c281ec551a7616c693b7839cc10993"
+    },
+    {
+      "old": "scenarios/extra/pool_regen.json",
+      "new": "cases/extra/pool_regen.json",
+      "sha256": "70e180da789ec010c98648cdefe12570b3b15ab5c216bd2cd8ad7ac2eea4286c"
+    },
+    {
+      "old": "scenarios/extra/pool_zero.json",
+      "new": "cases/extra/pool_zero.json",
+      "sha256": "53f179640c02379015cc0ada795088e78be5da3cd2020a133c742539fb7ee395"
+    },
+    {
+      "old": "scenarios/extra/reconnect_escape.json",
+      "new": "cases/extra/reconnect_escape.json",
+      "sha256": "6e1320c7d7a883b8c051e621e17e579e6c0df21fe8cb7db276d9fb452e6c1552"
+    },
+    {
+      "old": "scenarios/extra/redact_off.json",
+      "new": "cases/extra/redact_off.json",
+      "sha256": "c586cff565bbc4fe2ddbd629f8a43104c8cece5627237f71735b2e3ed5e4c24b"
+    },
+    {
+      "old": "scenarios/extra/repeat_attack_two_conns.json",
+      "new": "cases/extra/repeat_attack_two_conns.json",
+      "sha256": "3d5bed596709e8496ddabd51fb6bbdb31e7f62337e1485047d3a93f7d7b646d5"
+    },
+    {
+      "old": "scenarios/extra/session_timeout.json",
+      "new": "cases/extra/session_timeout.json",
+      "sha256": "b965af1087142ac82d49ae74c737c474bfda8c23d6f600bf69ebe940bccb22e3"
+    },
+    {
+      "old": "scenarios/extra/unicode_payload.json",
+      "new": "cases/extra/unicode_payload.json",
+      "sha256": "eaf3d31f0c3656407a698f6f358dbdd85d8d55a0b4c8172218a00c72983f411f"
+    },
+    {
+      "old": "scenarios/freed_session.json",
+      "new": "cases/extra/freed_session.json",
+      "sha256": "77cef7b3d9a32323871b3a8ee20736e2c74156f12fe7fb6d23b5121c4fb2c04a"
+    },
+    {
+      "old": "scenarios/freed_session_nofreed.json",
+      "new": "cases/extra/freed_session_nofreed.json",
+      "sha256": "1133cc94790e3926df1a566334aa9974a414bc0ea5405fb4f238d4d7018a9265"
+    },
+    {
+      "old": "scenarios/normal.json",
+      "new": "cases/fixed/normal.json",
+      "sha256": "6e22149cc16325752f1c34fe009c773ef5f22e6c3faee622fafe95b1bee1927e"
+    }
+  ],
+  "note": "Only paths changed. All case bytes and historical result files preserved."
+}

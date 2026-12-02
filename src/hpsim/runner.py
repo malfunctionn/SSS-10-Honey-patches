@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Union
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 HOST = "127.0.0.1"
 MODES = ("unpatched", "patched", "honeypatched")
 EVENT_FIELDS = ("handled_by", "forked", "fork_result", "redacted")

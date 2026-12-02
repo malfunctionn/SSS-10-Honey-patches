@@ -17,7 +17,9 @@ from . import config
 def spawn(module: str, args: list[str]) -> tuple[subprocess.Popen, dict]:
     proc = subprocess.Popen(
         [sys.executable, "-m", module, *args],
-        cwd=Path(__file__).resolve().parent.parent,
+        cwd=(Path(__file__).resolve().parents[2]
+             if Path(__file__).resolve().parent.parent.name == "src"
+             else Path(__file__).resolve().parent.parent),
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None,
     )
     result = []

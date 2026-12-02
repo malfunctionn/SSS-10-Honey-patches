@@ -28,7 +28,7 @@ def main():
         package = temporary / "hpsim"
         package.mkdir()
         for name in ("__init__.py", "proc.py", "server.py", "pool.py"):
-            shutil.copyfile(root / "hpsim" / name, package / name)
+            shutil.copyfile(root / "src" / "hpsim" / name, package / name)
         for filename, key in (("config.py", "CONFIG"), ("memory.py", "MEMORY"),
                               ("honeypatch.py", "HONEYPATCH")):
             with (package / filename).open("w", encoding="utf-8", newline="\n") as stream:
