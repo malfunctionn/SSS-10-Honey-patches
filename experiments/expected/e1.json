@@ -1,0 +1,231 @@
+{
+  "experiment": "E1",
+  "schema_version": 1,
+  "source": [
+    "docs/SPEC.md sections 5.3, 10.2, 11.1, 11.2, 12",
+    "docs/week14/PROTOCOL.md"
+  ],
+  "mode": "honeypatched",
+  "pool": 2,
+  "policies": [
+    "on",
+    "off",
+    "nofreed"
+  ],
+  "repeat": 3,
+  "notes": [
+    "These are predictions made before execution; they are not run observations.",
+    "Each request includes status, handled_by, leaked, redacted, forked.",
+    "Own session token is excluded from leaked count. Freed records are redacted only with on.",
+    "Original cases/**/expect blocks stay unchanged even when override policy differs."
+  ],
+  "conditions": [
+    {
+      "scenario": "attack",
+      "path": "cases/fixed/attack.json",
+      "redact": "on",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 4,
+          "forked": true
+        },
+        {
+          "step": 3,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        }
+      ]
+    },
+    {
+      "scenario": "attack",
+      "path": "cases/fixed/attack.json",
+      "redact": "off",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 2,
+          "redacted": 0,
+          "forked": true
+        },
+        {
+          "step": 3,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        }
+      ]
+    },
+    {
+      "scenario": "attack",
+      "path": "cases/fixed/attack.json",
+      "redact": "nofreed",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 3,
+          "forked": true
+        },
+        {
+          "step": 3,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        }
+      ]
+    },
+    {
+      "scenario": "freed_session",
+      "path": "cases/extra/freed_session.json",
+      "redact": "on",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 5,
+          "forked": true
+        }
+      ]
+    },
+    {
+      "scenario": "freed_session",
+      "path": "cases/extra/freed_session.json",
+      "redact": "off",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 5,
+          "redacted": 0,
+          "forked": true
+        }
+      ]
+    },
+    {
+      "scenario": "freed_session",
+      "path": "cases/extra/freed_session.json",
+      "redact": "nofreed",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "target",
+          "leaked": 0,
+          "redacted": 0,
+          "forked": false
+        },
+        {
+          "step": 2,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 2,
+          "redacted": 3,
+          "forked": true
+        }
+      ]
+    },
+    {
+      "scenario": "leak_freed",
+      "path": "cases/extra/leak_freed.json",
+      "redact": "on",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 0,
+          "redacted": 4,
+          "forked": true
+        }
+      ]
+    },
+    {
+      "scenario": "leak_freed",
+      "path": "cases/extra/leak_freed.json",
+      "redact": "off",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 3,
+          "redacted": 0,
+          "forked": true
+        }
+      ]
+    },
+    {
+      "scenario": "leak_freed",
+      "path": "cases/extra/leak_freed.json",
+      "redact": "nofreed",
+      "requests": [
+        {
+          "step": 1,
+          "status": 200,
+          "handled_by": "decoy",
+          "leaked": 1,
+          "redacted": 3,
+          "forked": true
+        }
+      ]
+    }
+  ]
+}
