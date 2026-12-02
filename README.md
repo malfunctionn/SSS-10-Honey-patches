@@ -159,3 +159,10 @@ docs/SPEC.md       구현 명세
 - **MAX_BODY 초과 시 연결 닫기 (proxy).** 9.1절은 본문이 `MAX_BODY`를 넘으면 `400 bad request\n`만 정해 두었다. 프록시는 넘친 본문을 읽지 않으므로, 연결을 유지하면 남은 바이트가 다음 요청으로 해석된다. 그래서 400을 보낸 뒤 연결도 닫는다. `Connection: close` 헤더는 보내지 않는다(9.1절 헤더 4개 규칙). 명세에 이 동작을 명시하자고 제안한다.
 - **프록시가 직접 만든 응답의 `handled_by` (proxy).** 9.3절은 `handled_by`를 `target`/`decoy`로만 정한다. `/_hp/` 경로의 404와 MAX_BODY 초과의 400은 백엔드를 거치지 않으므로 이벤트에 `handled_by: "proxy"`, `backend: "proxy"`로 적는다. 명세에 이 값을 추가하자고 제안한다.
 - **백엔드 호출 실패 (proxy, M4 한정).** 502 응답은 13주차(M6) 범위라, M4에서는 백엔드 호출이 실패하면 응답 없이 연결만 닫고 `status: null` 이벤트를 남긴다. M6에서 `502 bad gateway\n`로 바꾼다.
+
+## 14주차 업무와 보고서 근거
+
+업무 분장은 [docs/week14/PLAN.md](docs/week14/PLAN.md), 실험 규칙은 [PROTOCOL.md](docs/week14/PROTOCOL.md)에 있다.
+각 역할의 [LLM 지시문](docs/week14/prompts/)으로 실험 도구와 보고서 근거를 준비한다.
+팀원은 [docs/report_context/](docs/report_context/)에 자기 역할의 근거를 올리고, 사용자가 마지막에 최종보고서를 작성한다.
+본측정은 [FREEZE.md](docs/week14/FREEZE.md)가 READY가 된 뒤 시작한다. 현재 계획 파일은 본측정 완료 기록이 아니다.
