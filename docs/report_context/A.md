@@ -7,7 +7,7 @@
 - 12주차: 모델 메모리(`Record`, `Heap`, `Session`)의 비밀정보 치환, 스냅샷 및 상태 복원 구현·검증. 기존 기록: [`docs/A-part-log.md`](../A-part-log.md).
 - 13주차: C01~C04·C21 반례 테스트와 C02 공개 시드의 예측 가능성 검증. 기록: [`results/counterexamples.md`](../../results/counterexamples.md), [`tests/test_cx_memory.py`](../../tests/test_cx_memory.py).
 - 14주차 신규 **[AI 작성]**: [`experiments/e1_redaction.py`](../../experiments/e1_redaction.py), [`experiments/expected/e1.json`](../../experiments/expected/e1.json), 이 문서. 다른 팀원 소스·고정 사례는 수정하지 않음.
-- A 담당 14주차 PR/머지 커밋: **머지 전 미기록**. PR을 만든 뒤 채운다.
+- A 담당 14주차 커밋: `c4b8b7e` (E1 구현), `8e5a79c` (WSL 예비실험 기록). PR 및 머지는 진행 예정.
 
 ## 실행 기준과 환경
 
@@ -44,7 +44,7 @@
 ## 실제 결과
 
 - **13주차 근거(별도):** A 전용 단위 테스트 35개 통과 기록은 `docs/A-part-log.md`를 참고한다. 이번 E1 측정 27회와는 별개다.
-- **14주차 ZIP 기반 로컬 예비실험 [에이전트 실행]:** Linux/Python 3.13.5 환경에서 9조건 × 3회 = **27회 전부 PASS**, 요청별 관측값 **54건 모두 사전 기대와 일치**, 실패 0건. 출력은 로컬 검증 폴더 `results/week14/pilot/A/e1/local-zip-check3/`의 `raw.json`(54건), `summary.csv`(요청별 18행), `console.txt`, `notes.md`, `metadata.json`으로 생성했다. **로컬에서 ZIP을 임시 Git 저장소로 초기화해 얻은 커밋 `8303bdc2de462bb91cf792af7cddff187c078759`은 팀 GitHub의 커밋이 아니므로, 이 로그를 정식 Windows/macOS 결과나 공식 기준 커밋 증거로 사용하지 않는다.** 사용자는 실제 팀 체크아웃에서 다시 예비실험을 실행하고 해당 로그를 생성해야 한다.
+- **14주차 ZIP 기반 로컬 예비실험 [에이전트 실행]:** Linux/Python 3.13.5 환경에서 9조건 × 3회 = **27회 전부 PASS**, 요청별 관측값 **54건 모두 사전 기대와 일치**, 실패 0건. 출력은 로컬 검증 폴더 `results/week14/pilot/A/e1/local-zip-check3/`의 `raw.json`(54건), `summary.csv`(요청별 18행), `console.txt`, `notes.md`, `metadata.json`으로 생성했다. **로컬에서 ZIP을 임시 Git 저장소로 초기화해 얻은 커밋 `8303bdc2de462bb91cf792af7cddff187c078759`은 팀 GitHub의 커밋이 아니므로, 이 로그를 정식 Windows/macOS 결과나 공식 기준 커밋 증거로 사용하지 않는다.** 이후 실제 팀 Git 체크아웃에서도 WSL 예비실험 27회를 직접 실행해 통과했다.
 - **추가 단위 회귀 검증 [에이전트 실행]:** Linux/Python 3.13.5에서 `python3 -m pytest -q -p no:cacheprovider tests/test_memory.py tests/test_cx_memory.py` → **31 passed (0.06s)**. 전체 pytest는 이 환경에서 제한 시간 안에 완료되지 않아 **미확인**이다. `FREEZE.md`가 READY가 아닐 때 main E1 실행이 차단되는 것도 확인했다.
 - **Windows·macOS 본측정:** 미실행. 추후 C/D가 생성한 `results/week14/macos/e1/`, `results/week14/windows/e1/`의 `metadata.json`, `raw.json`, `summary.csv`, `console.txt`, `notes.md`에서 결과를 확인한다. **측정되지 않은 값은 채우지 않는다.**
 
@@ -64,7 +64,7 @@
 
 - **[AI 작성]** ChatGPT에 A 역할 지시문, 강의자료를 제공해 E1 사전 기대값과 실행기, 이 문서의 초안을 작성하도록 요청했다.
 - **[에이전트 실행]** `python3 experiments/e1_redaction.py --repeat 3 --phase pilot --out results/week14/pilot/A/e1/local-zip-check3`를 로컬 ZIP 검증용으로 실행하여 27회 모두 성공했다. 임시 Git 커밋 `8303bdc...`의 메타데이터는 공식 본측정 근거로 재사용하지 않는다. 해당 로컬 시험 원자료는 작성 환경의 임시 디렉터리에 남았고 **이 PR에 포함하지 않는다**.
-- **[사람 직접 확인]** 14주차 E1 실행 및 본측정의 사용자 직접 검증은 아직 **미기록**이다. 사람이 WSL 또는 해당 OS에서 검증한 후 수행자·명령·환경을 기록한다.
+- **[사람 직접 확인]** 2026-12-03 WSL Ubuntu / Python 3.12.3에서 E1 예비실험 27회를 직접 실행하여 모두 통과했다. 근거: `results/week14/pilot/A/e1/wsl-pilot-01/`. 공식 Windows·macOS 본측정은 미실행이다.
 - **채택·수정:** 고정 시나리오의 `expect`와 정책을 덮어쓴 관측값이 다른 점을 구분하기 위해, E1 실행기는 고정 기대값의 `pass`가 아니라 별도 사전 기대값 5개 필드를 비교한다.
 
 ## 작성자가 보고서에 쓸 수 있는 문장
@@ -75,7 +75,7 @@
 
 ## 누락과 다음 확인
 
-- 최신 GitHub `main`의 실제 전체 커밋 해시와 A PR 링크 기입. ZIP 로컬 pilot은 별도로 표시했으며 팀 체크아웃에서 새 pilot 출력 생성 필요.
+- A PR 링크 및 머지 커밋은 머지 후 기록한다. WSL 예비실험 27/27은 직접 확인했으며, Windows·macOS 공식 본측정은 남아 있다.
 - 같은 기준 커밋에서 Windows(C가 아닌 D)·macOS(C) E1 본측정 후 표와 실패 수 기입.
 - 사람 직접 검증 기록과 원논문 §4.1 직접 대조 여부 기입.
 
