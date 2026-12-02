@@ -1,6 +1,7 @@
 """Loopback integration fixture for the E2 and E4 pilots."""
 from contextlib import ExitStack, contextmanager
 import http.client
+import json
 from threading import Thread
 
 from hpsim import config, honeypatch, proxy, runner
@@ -31,8 +32,9 @@ class SyntheticTarget(proxy.QuietHandler):
             self.close_connection = True
             self.send_plain(404, b"", "text/plain")
             return
-        self.rfile.read(int(self.headers["Content-Length"]))
-        honeypatch.terminate(self.server.target_state, self.headers["X-HP-Conn"])
+        body = self.rfile.read(int(self.headers["Content-Length"]))
+        conn_id = json.loads(body)["conn_id"]
+        honeypatch.terminate(self.server.target_state, conn_id)
         self.send_plain(200, b"", "text/plain")
 
 
@@ -53,6 +55,7 @@ def running_proxy(size, mode="honeypatched", redact="on"):
         target.target_state = honeypatch.ServerState(
             "target", mode, redact, "fixture", state.control.server_port, Heap()
         )
+        state.synthetic_target = target.target_state
         serve(stack, target)
         state.target_port = target.server_port
         state.pool = Pool(size, ["--mode", mode, "--redact", redact])

@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from experiments import _common, _pool_fixture
-from hpsim import runner
+from hpsim import config, runner
 
 EXPECTED = ROOT / "experiments/expected/e2.json"
 SIZES = (0, 1, 2)
@@ -44,6 +44,13 @@ def observe(size, expected, observations):
                 raise ValueError("{}: unexpected HTTP status or connection state".format(row["conn_id"]))
             if any(event[key] != value for key, value in want.items()):
                 raise ValueError("{}: unexpected proxy event".format(row["conn_id"]))
+        clients.close()
+        for row in labels:
+            runner._wait_close_event(state.control.server_port, row["conn_id"], config.UPSTREAM_TIMEOUT)
+        with state.synthetic_target.lock:
+            observations["target_sessions_remaining"] = len(state.synthetic_target.sessions)
+        if observations["target_sessions_remaining"]:
+            raise ValueError("test target retained sessions after client disconnect")
 
 
 def run(args):
