@@ -2,38 +2,41 @@
 
 ## 맡은 범위와 실제 기여
 
-- E2 미끼 풀 용량 시험과 E4 슬롯 복귀 시간 시험을 작성했다. 두 도구는 `Pool` 공개 API를 사용하는 pilot 전용이다.
-- 시험 도구는 [E2](../../experiments/e2_pool.py)와 [E4](../../experiments/e4_recycle.py)에 있다. [E2 사전 기대값](../../experiments/expected/e2.json)은 실행 전에 `310a2ac12ac7f65bc383fe3ae3f3b7f15f23cdb2`로 커밋했다.
+- E2 미끼 풀 용량과 E4 슬롯 복귀 시간을 Windows에서 시험했다. 첫 pilot은 풀 API를 직접 호출했다. 후속 pilot은 정상 GET을 넘기는 [테스트 백엔드](../../experiments/_pool_fixture.py)와 실제 로컬 프록시·미끼 풀을 사용한다.
+- 시험 도구는 [E2](../../experiments/e2_pool.py)와 [E4](../../experiments/e4_recycle.py)에 있다. [E2 사전 기대값](../../experiments/expected/e2.json)의 배정 건수는 `310a2ac12ac7f65bc383fe3ae3f3b7f15f23cdb2`, 통합 시험의 HTTP 상태와 프록시 이벤트 기대값은 `2fb6136`에 기록했다.
 
 ## 실행 기준과 환경
 
-- 코드 커밋은 `5f031a227aaf135b41e5337d593a3f98e29b7b5d`다. [팀 프로토콜](../week14/PROTOCOL.md)의 기록 기준은 `ffa60055a1a3fa877811a2d3c97ee97d772596f9`다.
-- Windows 10.0.26300 AMD64, Python 3.12.14에서 두 pilot을 순차 실행했다. 아래 명령은 재현용 표기다. 실제 실행은 같은 Python 버전의 실행 파일을 직접 호출했다.
+- 풀 API pilot은 `5f031a227aaf135b41e5337d593a3f98e29b7b5d`, 후속 통합 pilot의 정정본은 `f0faddf`에서 실행했다. 전체 해시는 각 실행 폴더의 `metadata.json`에 있다. [팀 프로토콜](../week14/PROTOCOL.md)의 기록 기준은 `ffa60055a1a3fa877811a2d3c97ee97d772596f9`다.
+- Windows 10.0.26300 AMD64, Python 3.12.14에서 E2와 E4를 순차 실행했다. 아래는 재현용 명령이다. 실제 실행은 같은 버전의 Python 실행 파일을 직접 호출했다.
 
 ```text
-python experiments/e2_pool.py --repeat 3 --out results/week14/pilot/B/e2/direct-pool-windows
-python experiments/e4_recycle.py --warmup 3 --n 30 --out results/week14/pilot/B/e4/direct-pool-windows
+python experiments/e2_pool.py --repeat 3 --out results/week14/pilot/B/e2/synthetic-proxy-windows-v2
+python experiments/e4_recycle.py --warmup 3 --n 30 --out results/week14/pilot/B/e4/synthetic-proxy-windows-v2
 ```
 
 ## 사전 기대와 근거
 
 - E2는 매회 새 풀에서 모의 클라이언트 세 개가 차례로 슬롯 배정을 요청하고, 세 번째 시도까지 먼저 배정받은 슬롯을 점유한다. 풀 크기 0, 1, 2에서 배정과 배정 불가 건수는 각각 0/3, 1/2, 2/1로 예상했다. 근거는 [명세 8절과 12절](../SPEC.md)이다.
-- E4는 슬롯 하나가 `running`임을 먼저 확인한다. `Pool.release()` 직전부터 같은 이름의 슬롯이 `Pool.status()`에서 `available`로 관측될 때까지 `perf_counter()`로 잰다. 폴링 간격은 0.01초, 제한 시간은 `config.READY_TIMEOUT` 20초다. 관측 직후 기존 프로세스의 종료 및 같은 슬롯에 새 프로세스가 배정되는지 확인한다.
+- 후속 E2는 배정 성공 시 HTTP 200 및 `fork_result=ok`, 풀 고갈 시 HTTP 400 및 `fork_result=pool_exhausted`를 기대한다. 고갈 시 테스트 백엔드가 400을 선택하며 프록시를 통과한 클라이언트 응답과 프록시가 기록한 이벤트를 검사한다.
+- 후속 E4는 슬롯 하나가 `running`임을 먼저 확인한다. 클라이언트 소켓을 닫기 직전부터 같은 이름의 슬롯이 GET `/pool`에서 `available`로 관측될 때까지 잰다. 폴링 간격은 0.01초, 제한 시간은 `config.READY_TIMEOUT` 20초다. 관측 직후 프록시의 연결 종료 이벤트, 기존 프로세스의 종료, 같은 슬롯의 새 프로세스를 확인한다.
 
 ## 실제 결과
 
-- E2는 조건별 3회씩 총 9회가 사전 기대와 일치했다. 풀 크기 0, 1, 2의 배정/배정 불가 건수는 모든 반복에서 각각 0/3, 1/2, 2/1이었다. [요약](../../results/week14/pilot/B/e2/direct-pool-windows/summary.csv) · [배정 원자료](../../results/week14/pilot/B/e2/direct-pool-windows/raw.json) · [콘솔](../../results/week14/pilot/B/e2/direct-pool-windows/console.txt)
-- E4는 예열 3회와 집계 대상 30회가 모두 성공했다. 집계 대상의 중앙값은 1178.28ms, 범위는 1144.37~1288.78ms, IQR은 19.88ms였다. [요약](../../results/week14/pilot/B/e4/direct-pool-windows/summary.csv) · [표본 원자료](../../results/week14/pilot/B/e4/direct-pool-windows/raw.json) · [콘솔](../../results/week14/pilot/B/e4/direct-pool-windows/console.txt)
+- 풀 API pilot에서 E2는 풀 크기 0, 1, 2의 배정/배정 불가가 모든 반복에서 0/3, 1/2, 2/1이었다. E4는 예열 3회와 집계 30회 모두 성공했고 집계 중앙값은 1178.28ms였다. [E2 요약](../../results/week14/pilot/B/e2/direct-pool-windows/summary.csv) · [E4 요약](../../results/week14/pilot/B/e4/direct-pool-windows/summary.csv)
+- 첫 통합 시험에서는 E2 테스트 백엔드가 연결 종료 요청의 JSON 본문에 있는 연결 ID를 HTTP 헤더에서 찾으면서 정리 예외가 발생했다. 정정본에서 본문을 읽도록 고치고, 모든 연결을 닫은 뒤 세션이 남지 않는지 확인을 추가했다. 첫 묶음은 진단 기록으로 보관했다. [E2 최초 실행](../../results/week14/pilot/B/e2/synthetic-proxy-windows/notes.md) · [E4 최초 실행](../../results/week14/pilot/B/e4/synthetic-proxy-windows/notes.md)
+- E2 통합 정정본에서 9회 모두 사전 기대와 일치했다. 요청 27건 중 미끼에 배정된 9건에서 HTTP 200과 `fork_result=ok`, 배정되지 않은 18건에서 HTTP 400과 `fork_result=pool_exhausted`를 관측했다. 연결 종료 뒤 테스트 백엔드에 남은 세션은 매회 0개였다. [요약](../../results/week14/pilot/B/e2/synthetic-proxy-windows-v2/summary.csv) · [프록시 이벤트 원자료](../../results/week14/pilot/B/e2/synthetic-proxy-windows-v2/raw.json)
+- E4 통합 정정본에서 예열 3회와 집계 30회가 모두 성공했다. 클라이언트 종료부터 `/pool`에서 슬롯 복귀를 관측하기까지 중앙값은 1183.95ms, 범위는 1167.59~1224.14ms, IQR은 14.71ms였다. [요약](../../results/week14/pilot/B/e4/synthetic-proxy-windows-v2/summary.csv) · [표본 원자료](../../results/week14/pilot/B/e4/synthetic-proxy-windows-v2/raw.json)
 
 ## 결과 해석과 대안 설명
 
-- E2에서 배정 불가는 `Pool.acquire()`가 슬롯을 돌려주지 않은 경우다. 이 시험에서 확인한 값은 풀 용량과 배정 상태에 한정된다.
-- E4 측정값에는 반납 호출, 기존 자식의 종료, 새 자식의 기동과 READY, 재생성 스레드 스케줄링, 폴링 관측 지연이 포함된다. 클라이언트 연결 종료 전달과 HTTP 조회 시간은 미측정이다. 각 단계의 시간과 원논문 기법의 복원 시간은 별도로 검증하지 않았다.
+- 풀 API를 직접 호출한 첫 E2에서 배정 불가는 `Pool.acquire()`가 슬롯을 돌려주지 않은 경우다. 후속 시험은 클라이언트 HTTP 상태와 프록시 이벤트도 관측한다.
+- 후속 E4 측정값에는 소켓 종료 전달, 반납, 기존 자식의 종료, 새 자식의 기동과 READY, 스레드 스케줄링 및 HTTP 폴링 지연이 포함된다. 앞서 완료한 상태 복원은 측정 구간 밖이다. 첫 pilot의 시작점은 `Pool.release()` 호출 직전, 종료점은 `Pool.status()`의 첫 `available` 관측이었다. 두 수치의 차이만으로 소켓 종료 전달 시간을 추정할 수 없다.
 
 ## 반례 분류와 남은 한계
 
 - C11에서 사용 가능한 슬롯이 없어 배정하지 못하는 경우는 작은 풀을 선택한 데서 오는 용량 한계(SCOPE)다.
-- C11·C12에서 기존 `/pool` 조회와 슬롯 재생성이 구현되지 않아 관측 절차가 실패한 것은 구현 오류(BUG)였다. 이번 E4 pilot이 확인한 범위는 슬롯의 재생성이다. `/pool` 통합 경로의 수정 근거는 13주차 [반례 기록](../../results/counterexamples.md)과 [수정 후 로그 안내](../../results/after/NOTES.md)에 있다.
+- C11·C12에서 기존 `/pool` 조회와 슬롯 재생성이 구현되지 않아 관측 절차가 실패한 것은 구현 오류(BUG)였다. 해당 수정 근거는 13주차 [반례 기록](../../results/counterexamples.md)과 [수정 후 로그 안내](../../results/after/NOTES.md)에 있다.
 
 ## AI 활용과 확인 범위
 
@@ -43,11 +46,13 @@ python experiments/e4_recycle.py --warmup 3 --n 30 --out results/week14/pilot/B/
 ## 작성자가 보고서에 쓸 수 있는 문장
 
 - 14주차 Windows 직접 풀 시험에서 풀 크기 0, 1, 2는 기존 배정을 유지한 세 번의 순차 요청 중 각각 0, 1, 2건을 배정했다. 조건별 세 번의 반복에서 같은 결과가 나왔다. [E2 원자료](../../results/week14/pilot/B/e2/direct-pool-windows/raw.json)
+- 테스트 백엔드를 연결한 Windows 통합 예비 시험에서 풀 고갈 18건 모두 클라이언트의 HTTP 400 응답과 프록시의 `pool_exhausted` 기록을 확인했다. [E2 통합 원자료](../../results/week14/pilot/B/e2/synthetic-proxy-windows-v2/raw.json)
 - Windows에서 단일 슬롯의 직접 반납부터 배정 가능 상태를 관측하기까지 30개 표본의 중앙값은 1178.28ms였다. [E4 요약](../../results/week14/pilot/B/e4/direct-pool-windows/summary.csv)
 - 직접 반납 시험의 집계 대상 30회 모두 기존 프로세스의 종료와 같은 슬롯을 맡은 새 프로세스의 동작을 확인했다. [E4 원자료](../../results/week14/pilot/B/e4/direct-pool-windows/raw.json)
+- Windows 통합 예비 시험에서 클라이언트 연결 종료 직전부터 같은 슬롯의 `available` 응답까지 중앙값이 1183.95ms였고, 집계 30회에서 시간 초과는 없었다. [E4 통합 요약](../../results/week14/pilot/B/e4/synthetic-proxy-windows-v2/summary.csv)
 
 ## 누락과 다음 확인
 
-- 명세 12절의 프록시 기반 E2에서 요구하는 HTTP 400과 실제 `fork_result`, E4에서 요구하는 클라이언트 종료 시점부터 `/pool` 조회까지의 시간은 미실행이다. 이 pilot으로 공식 E2·E4의 결과를 채울 수 없다.
+- 후속 pilot은 테스트 백엔드의 정상 GET으로 세션을 넘겼다. 명세 12절의 하트비트 과다 읽기 입력과 운영 백엔드의 거부 판단은 확인 범위 밖이다.
 - Windows·macOS 공식 본측정과 원논문 수치 검증은 이 작업에서 수행하지 않았다.
 - 기존 `tests/test_pool.py`의 pytest 실행은 시험에 사용한 Python 환경에 pytest가 없어 미실행이다.

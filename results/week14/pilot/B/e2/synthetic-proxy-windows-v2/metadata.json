@@ -1,0 +1,30 @@
+{
+  "experiment": "E2",
+  "phase": "pilot",
+  "run_id": "synthetic-proxy-windows-v2",
+  "os": "Windows",
+  "os_version": "10.0.26300",
+  "architecture": "AMD64",
+  "python_version": "3.12.14",
+  "commit": "f0faddfea5825a87007288a1dfdfdfef27588558",
+  "dirty": false,
+  "command": [
+    "py",
+    "experiments/e2_pool.py",
+    "--repeat",
+    "3",
+    "--phase",
+    "pilot",
+    "--out",
+    "results/week14/pilot/B/e2/synthetic-proxy-windows-v2"
+  ],
+  "protocol_commit": "ffa60055a1a3fa877811a2d3c97ee97d772596f9",
+  "warmup": 0,
+  "planned_runs": 3,
+  "started_at": "2026-12-02T11:14:58.780383+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "measurement": "synthetic_proxy_integration",
+  "status": "complete"
+}
