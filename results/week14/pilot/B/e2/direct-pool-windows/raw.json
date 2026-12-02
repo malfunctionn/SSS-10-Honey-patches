@@ -1,0 +1,368 @@
+[
+  {
+    "condition": "pool=0",
+    "attempt": 1,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 0,
+        "reject_count": 3
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [],
+      "totals": {
+        "decoy_count": 0,
+        "reject_count": 3
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=0",
+    "attempt": 2,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 0,
+        "reject_count": 3
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [],
+      "totals": {
+        "decoy_count": 0,
+        "reject_count": 3
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=0",
+    "attempt": 3,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 0,
+        "reject_count": 3
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [],
+      "totals": {
+        "decoy_count": 0,
+        "reject_count": 3
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 1,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 1,
+        "reject_count": 2
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 1,
+        "reject_count": 2
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 2,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 1,
+        "reject_count": 2
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 1,
+        "reject_count": 2
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 3,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 1,
+        "reject_count": 2
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": null,
+          "assignment": "no_slot"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 1,
+        "reject_count": 2
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=2",
+    "attempt": 1,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 2,
+        "reject_count": 1
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": "decoy-2",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        },
+        {
+          "name": "decoy-2",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 2,
+        "reject_count": 1
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=2",
+    "attempt": 2,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 2,
+        "reject_count": 1
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": "decoy-2",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        },
+        {
+          "name": "decoy-2",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 2,
+        "reject_count": 1
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "pool=2",
+    "attempt": 3,
+    "is_warmup": false,
+    "observations": {
+      "expected": {
+        "decoy_count": 2,
+        "reject_count": 1
+      },
+      "assignments": [
+        {
+          "client": "client-1",
+          "slot": "decoy-1",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-2",
+          "slot": "decoy-2",
+          "assignment": "assigned"
+        },
+        {
+          "client": "client-3",
+          "slot": null,
+          "assignment": "no_slot"
+        }
+      ],
+      "pool": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        },
+        {
+          "name": "decoy-2",
+          "state": "running"
+        }
+      ],
+      "totals": {
+        "decoy_count": 2,
+        "reject_count": 1
+      }
+    },
+    "ok": true,
+    "elapsed_ms": null,
+    "error": null
+  }
+]

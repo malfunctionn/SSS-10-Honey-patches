@@ -1,0 +1,794 @@
+[
+  {
+    "condition": "pool=1",
+    "attempt": 1,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1192.728399999396,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 2,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1209.6566000000166,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 3,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1173.3530999990762,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1180.183800001032,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1182.5672000013583,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1165.8295000015642,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 4,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1154.1448999996646,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 5,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1151.5610000005836,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 6,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1185.7142000008025,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 7,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1217.8722000007838,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 8,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1180.0936999989062,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 9,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1288.7824999997974,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 10,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1190.1352000004408,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 11,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1178.0073999998422,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 12,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1174.7962000008556,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 13,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1184.5044999990932,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 14,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1178.5476000004564,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 15,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1158.7866999998369,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 16,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1181.1842000006436,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 17,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1167.5071000008757,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 18,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1154.0195000015956,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 19,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1174.6724999993603,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 20,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1159.5751999993809,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 21,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1195.6374999990658,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 22,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1180.8053000004293,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 23,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1168.7087000009342,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 24,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1170.7184000006237,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 25,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1206.138600000486,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 26,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1160.0032999995165,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 27,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1144.3697000013344,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 28,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1233.9011000003666,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 29,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1171.5466999994533,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 30,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "old_process_exited": true,
+      "replacement_running": true
+    },
+    "elapsed_ms": 1197.2396000001027,
+    "error": null
+  }
+]
