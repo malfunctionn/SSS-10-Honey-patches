@@ -8,6 +8,13 @@
 
 13주차 main 기준은 d7b9052다. Windows와 macOS에서 demo 27/27, 추가 suite 144/144, pytest 105개 통과 기록이 있다. 이번 계획 작성 시 새 본측정은 수행하지 않았다. 기존 bench 두 번은 예비측정이다.
 
+## D 선행 작업 완료와 팀원 시작 방법
+
+구조 변경 d351350이 main에 반영됐다. 실제 모듈은 src/hpsim, 고정 사례는 cases/fixed, 추가 사례는 cases/extra다. A·B는 최신 main을 받은 뒤 지금 시작할 수 있다. C는 원논문 근거 검토를 먼저 진행한다.
+E3 도구와 공통 저장 헬퍼는 a910ff7에서 추가됐다. E3 시험 실행은 pilot/D/e3-smoke에 있고, 공식 본측정은 여전히 대기다.
+
+공통 실험 저장 도구는 experiments/_common.py다. A·B는 experiments/README.md의 API를 그대로 사용하고 수정이 필요하면 D에게 요청한다. 보고서 근거 색인은 ../report_context/INDEX.md에 있다.
+
 ## 역할별 소유 파일
 
 | 역할 | 업무 | 소유 파일 |

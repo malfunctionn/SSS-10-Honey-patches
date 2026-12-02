@@ -3,6 +3,10 @@
 아래 전체를 복사해 해당 역할의 LLM에 전달한다.
 
 ```text
+D 선행 작업이 main에 반영됐다. 먼저 git status로 기존 작업을 확인하고 git switch main, git pull --ff-only로 최신 main을 받은 뒤 자기 작업 브랜치를 만든다.
+실제 코드는 src/hpsim, 고정 입력은 cases/fixed, 추가 입력은 cases/extra다. 기존 scenarios 경로를 사용하지 않는다.
+공통 결과 저장·통계·동결 검사는 experiments/_common.py가 제공한다. experiments/README.md의 API를 읽고 기존 헬퍼를 재사용한다. 다른 역할이 _common.py를 각각 수정하지 않는다.
+E3는 작성·시험 실행 완료다. A·B는 실험기 작성, C는 논문 근거 검토를 지금 시작할 수 있다. 본측정은 A·B 도구가 합쳐진 뒤 별도로 진행한다.
 저장소 https://github.com/malfunctionn/SSS-10-Honey-patches 의 최신 main을 읽고 SSS 10조 14주차 작업을 수행하라.
 먼저 docs/SPEC.md 전체(특히 12절), docs/week14/PLAN.md, docs/week14/PROTOCOL.md,
 README.md, results/counterexamples.md, results/after/NOTES.md와 macos/NOTES.md를 읽어라.
@@ -20,7 +24,7 @@ AI가 작성한 부분, 에이전트 도구로 실행한 부분, 사람이 직�
 
 내 역할은 A다. 브랜치는 week14-a-e1로 한다.
 소유 파일: experiments/e1_redaction.py, experiments/expected/e1.json, docs/report_context/A.md.
-E1: honeypatched, pool=2를 고정하고 attack.json, freed_session.json, cases/extra/leak_freed.json을 각각 on/off/nofreed로 실행한다.
+E1: honeypatched, pool=2를 고정하고 cases/fixed/attack.json, cases/extra/freed_session.json, cases/extra/leak_freed.json을 각각 on/off/nofreed로 실행한다.
 기대값은 실행 전에 명세의 바이트 배치·치환 규칙으로 계산해 expected/e1.json으로 저장한다. 설정을 바꿀 때 기존 시나리오 expect를 수정하지 않는다.
 기존 runner.run_mode 등의 공개 API로 관찰하고, 매 실행의 leaked·redacted·status·처리 주체를 사전 기대값과 대조한다.
 9개 조건을 각 3회, 총 27회 실행한다. 모든 mode를 실행하는 실험이 아니며 3 mode 비교로 바꾸지 마라.

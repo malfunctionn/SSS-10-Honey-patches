@@ -101,7 +101,7 @@ python -m hpsim.cli bench cases/fixed/attack.json --n 30               # 요청 
 | 검증 | 결과 |
 |---|---|
 | `py demo.py` | ALL PASS, 27/27 |
-| `py -m hpsim.cli suite cases/extra --out results/after` | ALL PASS, 20개 시나리오, 144/144 |
+| 당시 `py -m hpsim.cli suite scenarios/extra --out results/after` | ALL PASS, 20개 시나리오, 144/144 |
 | `py -m pytest -q -p no:cacheprovider` | 105개 통과, 56.48초 |
 | 종료 직후 hpsim 프로세스 | 0개, C20 테스트도 통과 |
 | 수정 전후 suite 비교 | DIFF. idle_timeout, pool_exhaust, pool_regen, session_timeout의 실패가 해결됨 |
@@ -116,7 +116,7 @@ python -m hpsim.cli bench cases/fixed/attack.json --n 30               # 요청 
 | 검증 | 결과 |
 |---|---|
 | `python3 demo.py` | ALL PASS, 27/27 (두 Python 버전 모두, 약 10초) |
-| `python3 -m hpsim.cli suite cases/extra --out ...` | ALL PASS, 20개 시나리오, 144/144 (두 Python 버전 모두) |
+| 당시 `python3 -m hpsim.cli suite scenarios/extra --out ...` | ALL PASS, 20개 시나리오, 144/144 (두 Python 버전 모두) |
 | `python3 -m pytest -q -p no:cacheprovider` | 105개 통과, 27.58초 (Python 3.13.13. 3.9.6에는 pytest 미설치) |
 | 종료 직후 hpsim 프로세스 | 0개 |
 | Windows 결과와 비교 | `demo.txt`, `suite.txt` 모두 SAME |
@@ -175,3 +175,15 @@ py -m hpsim.cli suite cases/extra --out results/week14/windows/regression/extra
 
 Mac에서는 py 대신 python3를 쓴다. 13주차 20개 추가 시나리오 144/144 기록은 그대로다. 새 cases/extra에는 12주차 필수 두 파일도 합쳐 총 22개·156개 판정이 있다. demo는 기존 5개·27개 판정을 유지한다.
 현재 경로표와 JSON 바이트 동일성은 docs/week14/MIGRATION.json에 있다. 역사적 results 로그는 다시 쓰지 않는다.
+
+## 팀원 시작 안내
+
+D의 구조 변경과 E3 준비가 main에 반영됐다. A·B는 최신 main을 받아 새 작업 브랜치에서 시작한다. C는 원논문 근거를 검토한 뒤 도구 동결을 기다려 Mac 본측정을 한다.
+
+- A: [새 경로 기준 E1 지시문](docs/week14/prompts/A.md)
+- B: [새 경로 기준 E2·E4 지시문](docs/week14/prompts/B.md)
+- C: [Mac 실행·원논문 근거 지시문](docs/week14/prompts/C.md)
+- 공통 도구: [experiments/README.md](experiments/README.md)
+- 현재 근거: [docs/report_context/INDEX.md](docs/report_context/INDEX.md)
+
+E3 pilot 9회는 실행기 확인용이다. A·B 도구가 모이기 전 FREEZE.md를 READY로 바꾸지 않는다. 최종보고서는 사용자가 마지막에 작성한다.
