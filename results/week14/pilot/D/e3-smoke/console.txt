@@ -1,0 +1,10 @@
+unpatched warmup 1 OK 18.62069999333471
+unpatched sample 1 OK 2.269800053909421
+unpatched sample 2 OK 2.0999000407755375
+patched warmup 1 OK 2.017799997702241
+patched sample 1 OK 3.12630005646497
+patched sample 2 OK 3.3190000103786588
+honeypatched warmup 1 OK 20.094199921004474
+honeypatched sample 1 OK 47.563200001604855
+honeypatched sample 2 OK 30.263100052252412
+COMPLETE

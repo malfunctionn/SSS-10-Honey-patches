@@ -3,6 +3,10 @@
 아래 전체를 복사해 해당 역할의 LLM에 전달한다.
 
 ```text
+D 선행 작업이 main에 반영됐다. 먼저 git status로 기존 작업을 확인하고 git switch main, git pull --ff-only로 최신 main을 받은 뒤 자기 작업 브랜치를 만든다.
+실제 코드는 src/hpsim, 고정 입력은 cases/fixed, 추가 입력은 cases/extra다. 기존 scenarios 경로를 사용하지 않는다.
+공통 결과 저장·통계·동결 검사는 experiments/_common.py가 제공한다. experiments/README.md의 API를 읽고 기존 헬퍼를 재사용한다. 다른 역할이 _common.py를 각각 수정하지 않는다.
+E3는 작성·시험 실행 완료다. A·B는 실험기 작성, C는 논문 근거 검토를 지금 시작할 수 있다. 본측정은 A·B 도구가 합쳐진 뒤 별도로 진행한다.
 저장소 https://github.com/malfunctionn/SSS-10-Honey-patches 의 최신 main을 읽고 SSS 10조 14주차 작업을 수행하라.
 먼저 docs/SPEC.md 전체(특히 12절), docs/week14/PLAN.md, docs/week14/PROTOCOL.md,
 README.md, results/counterexamples.md, results/after/NOTES.md와 macos/NOTES.md를 읽어라.
@@ -32,6 +36,6 @@ PR 머지 후 실제 실험 코드 커밋을 FREEZE.md에 적고 상태를 READY
 demo·pytest·extra suite 로그와 종료 직후 프로세스 수도 results/week14/windows/regression에 기록한다.
 docs/report_context/INDEX.md에 A/B/C/D 문서, 실험 원자료·표·로그 경로, 실행 커밋, 누락/잠정 항목을 취합한다.
 README의 실행·환경·결과 위치를 갱신하고 기존 13주차 결과는 보존한다. 13주차 bench는 예비측정으로 유지한다.
-최종 폴더 구조는 슬라이드 src/cases/experiments/report를 검토해 정리한다. hpsim/scenarios 이동이 필요하면 별도 PR로 먼저 처리하고 명세·실행 경로·테스트를 맞춘 후 동결한다. 동결 후 재배치는 하지 않는다.
+구조 정리는 d351350, E3 준비는 a910ff7에서 끝났다. 이 작업을 다시 수행하지 말고 A·B 도구 통합부터 이어 간다. 동결 후에는 경로를 재배치하지 않는다.
 사용자가 보고서를 작성하기 전에 근거 파일의 누락·분류·원논문 확인 필요 항목을 명확하게 제시한다.
 ```

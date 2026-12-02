@@ -1,0 +1,31 @@
+{
+  "experiment": "E3",
+  "phase": "pilot",
+  "run_id": "e3-smoke",
+  "os": "Windows",
+  "os_version": "10.0.26200",
+  "architecture": "AMD64",
+  "python_version": "3.14.3",
+  "commit": "a910ff7a051660e79b1ca5d2822a7ab4c3a28460",
+  "dirty": false,
+  "command": [
+    "py",
+    "experiments/e3_latency.py",
+    "--warmup",
+    "1",
+    "--n",
+    "2",
+    "--phase",
+    "pilot",
+    "--out",
+    "results/week14/pilot/D/e3-smoke"
+  ],
+  "protocol_commit": "ffa60055a1a3fa877811a2d3c97ee97d772596f9",
+  "warmup": 1,
+  "planned_runs": 2,
+  "started_at": "2026-12-02T08:53:48.429802+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "status": "complete"
+}
