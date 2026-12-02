@@ -1,8 +1,11 @@
 {
-  "measurement": "direct_pool_api",
   "mode": "honeypatched",
   "redact": "on",
   "attempts_per_pool": 3,
+  "proxy_observations": {
+    "assigned": {"status": 200, "handled_by": "decoy", "fork_result": "ok"},
+    "no_slot": {"status": 400, "handled_by": "target", "fork_result": "pool_exhausted"}
+  },
   "conditions": {
     "0": {"decoy_count": 0, "reject_count": 3},
     "1": {"decoy_count": 1, "reject_count": 2},

@@ -1,40 +1,64 @@
-"""E4 pilot: time a local decoy slot from direct release to availability."""
+"""E4 pilot: time a local decoy slot from client close to proxy availability."""
 import argparse
+from contextlib import closing
+import json
 from pathlib import Path
 import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from experiments import _common
-from hpsim import config
-from hpsim.pool import Pool
+from experiments import _common, _pool_fixture
+from hpsim import config, runner
 
 POLL_INTERVAL = 0.01
 CONDITION = "pool=1"
 
 
 def observe(observations):
-    pool = Pool(1, ["--mode", "honeypatched", "--redact", "on"])
-    try:
-        decoy = pool.acquire("client-1")
-        observations["before"] = pool.status()
+    # 실제 연결의 순서: 미끼 사전 기동 → 배정 → 기존 미끼에 세션 상태 복원 →
+    # 연결 사용 → 연결 종료·슬롯 반납 → 미끼 재생성 → 다시 배정 가능.
+    # 이 pilot에서는 테스트 백엔드가 정상 GET을 미끼에 넘겨 슬롯을 점유한다.
+    # 사전 예상: running 슬롯을 반납하면 기존 미끼가 종료되고,
+    # 같은 이름의 슬롯이 새 미끼의 READY 이후 available로 돌아온다.
+    # 복귀 시간의 고정 기대값은 두지 않으며 READY_TIMEOUT을 관측 한도로 둔다.
+    with _pool_fixture.running_proxy(1) as state, closing(_pool_fixture.client(state)) as connection:
+        control = state.control.server_port
+        request = observations["request"] = {}
+        _pool_fixture.request(state, connection, "c1", request)
+        event = request["event"]
+        if not event or event["fork_result"] != "ok" or request["status"] != 200 or not request["kept_open"]:
+            raise ValueError("test connection did not stay open on a decoy")
+        decoy = state.decoy_of("c1")
+        observations["before"] = runner.fetch_pool(control)
         if decoy is None or observations["before"] != [{"name": decoy.name, "state": "running"}]:
             raise ValueError("expected the only slot to be running before release")
+        # 시간 구간: 클라이언트 close 직전부터 /pool에서 같은 슬롯의 available 첫 관측까지.
+        # 앞서 완료한 상태 복원은 제외하고, 소켓 종료 전달과 HTTP 조회 지연은 포함한다.
         start = time.perf_counter()
-        pool.release(decoy)
+        connection.close()
         deadline = start + config.READY_TIMEOUT
         while True:
-            state = pool.status()
+            remaining = deadline - time.perf_counter()
+            if remaining <= 0:
+                raise TimeoutError("released slot did not become available within READY_TIMEOUT")
+            status, body = runner.control_call(control, "GET", "/pool",
+                                               timeout=min(remaining, config.UPSTREAM_TIMEOUT))
+            if status != 200:
+                raise ValueError("GET /pool returned {}".format(status))
+            slots = json.loads(body)
             now = time.perf_counter()
-            observations["last_status"] = state
+            observations["last_status"] = slots
             if now > deadline:
                 raise TimeoutError("released slot did not become available within READY_TIMEOUT")
-            if state == [{"name": decoy.name, "state": "available"}]:
+            if slots == [{"name": decoy.name, "state": "available"}]:
                 break
             time.sleep(min(POLL_INTERVAL, deadline - now))
 
-        replacement = pool.acquire("verification")
+        # 타이머 종료 후 기존 미끼의 종료와 후속 배정 가능 여부를 검증한다.
+        runner._wait_close_event(control, "c1", config.UPSTREAM_TIMEOUT)
+        observations["proxy_close_event"] = True
+        replacement = state.pool.acquire("verification")
         observations["old_process_exited"] = decoy.proc.poll() is not None
         observations["replacement_running"] = (
             replacement is not None and replacement.name == decoy.name
@@ -43,22 +67,21 @@ def observe(observations):
         if not observations["old_process_exited"] or not observations["replacement_running"]:
             raise ValueError("available slot did not have a live replacement process")
         return (now - start) * 1000
-    finally:
-        pool.close()
 
 
 def run(args):
     output, metadata = _common.prepare("E4", args)
-    metadata.update(measurement="direct_pool_api", poll_interval_seconds=POLL_INTERVAL,
+    metadata.update(measurement="synthetic_proxy_integration", poll_interval_seconds=POLL_INTERVAL,
                     timeout_seconds=config.READY_TIMEOUT)
     samples = []
     lines = []
     notes = (
-        "# E4 direct pool pilot\n\n"
-        "Timed interval: immediately before Pool.release() to observing the same slot "
-        "available through Pool.status(). It covers release, child exit and startup, READY, "
-        "thread scheduling and polling delay. Client disconnect and HTTP polling were "
-        "unmeasured. Raw data include warmups and failed attempts. Warmups are excluded "
+        "# E4 synthetic proxy pilot\n\n"
+        "A test backend hands off an ordinary GET before timing begins. "
+        "The interval starts immediately before closing the client connection and ends "
+        "when GET /pool reports the same slot available. It includes disconnect delivery, "
+        "release, child exit and startup, READY and polling delay. "
+        "Raw data include warmups and failed attempts. Warmups are excluded "
         "from the summary, and failed timings are null. See raw.json and summary.csv.\n"
     )
 

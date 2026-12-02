@@ -1,51 +1,64 @@
-"""E2 pilot: compare direct decoy pool capacity across sizes 0, 1 and 2."""
+"""E2 pilot: verify proxy routing and exhaustion across pool sizes 0, 1 and 2."""
 import argparse
+from contextlib import ExitStack, closing
 import json
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from experiments import _common
-from hpsim.pool import Pool
+from experiments import _common, _pool_fixture
+from hpsim import runner
 
 EXPECTED = ROOT / "experiments/expected/e2.json"
 SIZES = (0, 1, 2)
 
 
 def observe(size, expected, observations):
+    # 사전 예상: 요청 세 건이 먼저 받은 슬롯을 계속 점유하면,
+    # 풀 크기 0/1/2에서 배정 건수는 0/1/2, 배정 불가 건수는 3/2/1이다.
+    # 실행 순서: 새 프록시와 풀 → A/B/C 순서로 정상 GET →
+    # 연결 세 개를 열어 둔 채 HTTP 상태, fork_result, 슬롯 상태를 대조 → 정리.
+    # 테스트 백엔드가 모의 세션을 넘기며, 배정 실패 때는 HTTP 400을 응답한다.
     labels = observations["assignments"] = []
-    pool = Pool(size, ["--mode", expected["mode"], "--redact", expected["redact"]])
-    try:
+    with _pool_fixture.running_proxy(size, expected["mode"], expected["redact"]) as state, ExitStack() as clients:
         for number in range(1, expected["attempts_per_pool"] + 1):
-            client = "client-{}".format(number)
-            decoy = pool.acquire(client)
-            labels.append({"client": client, "slot": decoy.name if decoy else None,
-                           "assignment": "assigned" if decoy else "no_slot"})
-        names = [row["slot"] for row in labels if row["slot"] is not None]
+            connection = clients.enter_context(closing(_pool_fixture.client(state)))
+            row = {}
+            labels.append(row)
+            _pool_fixture.request(state, connection, "c{}".format(number), row)
+        names = [row["event"]["backend"] for row in labels
+                 if row["event"] and row["event"]["handled_by"] == "decoy"]
         totals = {"decoy_count": len(names), "reject_count": len(labels) - len(names)}
-        state = pool.status()
-        observations.update(pool=state, totals=totals)
+        slots = runner.fetch_pool(state.control.server_port)
+        observations.update(pool=slots, totals=totals)
         if totals != observations["expected"] or len(set(names)) != len(names):
             raise ValueError("pool assignment did not match the preregistered capacity")
-        if {row["name"] for row in state if row["state"] == "running"} != set(names):
+        if {slot["name"] for slot in slots if slot["state"] == "running"} != set(names):
             raise ValueError("assigned slots were not held through the end of the trial")
-    finally:
-        pool.close()
+        for index, row in enumerate(labels):
+            outcome = "assigned" if index < size else "no_slot"
+            want = expected["proxy_observations"][outcome]
+            event = row["event"]
+            if not event or not row["kept_open"] or row["status"] != want["status"]:
+                raise ValueError("{}: unexpected HTTP status or connection state".format(row["conn_id"]))
+            if any(event[key] != value for key, value in want.items()):
+                raise ValueError("{}: unexpected proxy event".format(row["conn_id"]))
 
 
 def run(args):
     expected = json.loads(EXPECTED.read_text(encoding="utf-8"))
     output, metadata = _common.prepare("E2", args)
-    metadata["measurement"] = expected["measurement"]
+    metadata["measurement"] = "synthetic_proxy_integration"
     samples = []
     lines = []
     notes = (
-        "# E2 direct pool pilot\n\n"
-        "Each trial creates a fresh pool and holds every successful assignment until all "
-        "three attempts finish. Expected totals: experiments/expected/e2.json. "
-        "A rejection here means the pool returned no slot. HTTP status and proxy fork_result "
-        "were unmeasured. See raw.json for individual assignments and pool state.\n"
+        "# E2 synthetic proxy pilot\n\n"
+        "A fresh loopback proxy receives three ordinary GET requests on separate connections. "
+        "A test backend requests a handoff for each and supplies HTTP 400 when a handoff fails. "
+        "All connections remain open until their responses, proxy events and pool state are checked. "
+        "The production heartbeat trigger is outside this pilot. See experiments/expected/e2.json "
+        "and raw.json for expectations and individual observations.\n"
     )
 
     def checkpoint():
