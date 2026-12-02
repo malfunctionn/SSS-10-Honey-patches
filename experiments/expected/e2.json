@@ -1,0 +1,11 @@
+{
+  "measurement": "direct_pool_api",
+  "mode": "honeypatched",
+  "redact": "on",
+  "attempts_per_pool": 3,
+  "conditions": {
+    "0": {"decoy_count": 0, "reject_count": 3},
+    "1": {"decoy_count": 1, "reject_count": 2},
+    "2": {"decoy_count": 2, "reject_count": 1}
+  }
+}
