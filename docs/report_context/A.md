@@ -62,7 +62,7 @@
 
 ## AI 활용과 확인 범위
 
-- **[AI 작성]** ChatGPT에 A 역할 지시문, 팀 저장소 ZIP, 강의자료를 제공해 E1 사전 기대값과 실행기, 이 문서의 초안을 작성하도록 요청했다.
+- **[AI 작성]** ChatGPT에 A 역할 지시문, 강의자료를 제공해 E1 사전 기대값과 실행기, 이 문서의 초안을 작성하도록 요청했다.
 - **[에이전트 실행]** `python3 experiments/e1_redaction.py --repeat 3 --phase pilot --out results/week14/pilot/A/e1/local-zip-check3`를 로컬 ZIP 검증용으로 실행하여 27회 모두 성공했다. 임시 Git 커밋 `8303bdc...`의 메타데이터는 공식 본측정 근거로 재사용하지 않는다. 해당 로컬 시험 원자료는 작성 환경의 임시 디렉터리에 남았고 **이 PR에 포함하지 않는다**.
 - **[사람 직접 확인]** 14주차 E1 실행 및 본측정의 사용자 직접 검증은 아직 **미기록**이다. 사람이 WSL 또는 해당 OS에서 검증한 후 수행자·명령·환경을 기록한다.
 - **채택·수정:** 고정 시나리오의 `expect`와 정책을 덮어쓴 관측값이 다른 점을 구분하기 위해, E1 실행기는 고정 기대값의 `pass`가 아니라 별도 사전 기대값 5개 필드를 비교한다.
@@ -78,3 +78,13 @@
 - 최신 GitHub `main`의 실제 전체 커밋 해시와 A PR 링크 기입. ZIP 로컬 pilot은 별도로 표시했으며 팀 체크아웃에서 새 pilot 출력 생성 필요.
 - 같은 기준 커밋에서 Windows(C가 아닌 D)·macOS(C) E1 본측정 후 표와 실패 수 기입.
 - 사람 직접 검증 기록과 원논문 §4.1 직접 대조 여부 기입.
+
+### WSL 예비실험 검증 (2026-12-03)
+
+- **[AI 작성]** E1 실험 실행기 및 사전 기대값 작성
+- **[직접 확인]** WSL Ubuntu, Python 3.12.3 환경에서 예비실험 실행
+- 실행 명령: `python experiments/e1_redaction.py --repeat 3 --phase pilot --out results/week14/pilot/A/e1/wsl-pilot-01`
+- 실행 결과: 9개 조건 × 3회 = **27/27 OK, COMPLETE**
+- 기준 커밋: `c4b8b7e`
+- 결과 경로: `results/week14/pilot/A/e1/wsl-pilot-01/`
+- 해당 결과는 예비실험이며, Windows·macOS 공식 본측정과 구분함.
