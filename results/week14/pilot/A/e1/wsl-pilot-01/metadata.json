@@ -1,0 +1,37 @@
+{
+  "experiment": "E1",
+  "phase": "pilot",
+  "run_id": "wsl-pilot-01",
+  "os": "Linux",
+  "os_version": "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025",
+  "architecture": "x86_64",
+  "python_version": "3.12.3",
+  "commit": "c4b8b7eba6646f6db30d6a94976d827c11425d72",
+  "dirty": false,
+  "command": [
+    "python3",
+    "experiments/e1_redaction.py",
+    "--repeat",
+    "3",
+    "--phase",
+    "pilot",
+    "--out",
+    "results/week14/pilot/A/e1/wsl-pilot-01"
+  ],
+  "protocol_commit": "ffa60055a1a3fa877811a2d3c97ee97d772596f9",
+  "warmup": 0,
+  "planned_runs": 3,
+  "started_at": "2026-12-02T16:14:58.085826+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "mode": "honeypatched",
+  "pool": 2,
+  "redaction_policies": [
+    "on",
+    "off",
+    "nofreed"
+  ],
+  "preregistered_expectations": "experiments/expected/e1.json",
+  "status": "complete"
+}
