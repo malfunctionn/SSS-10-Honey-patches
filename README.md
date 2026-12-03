@@ -193,3 +193,9 @@ E3 pilot 9회는 실행기 확인용이다. A·B 도구가 모이기 전 FREEZE.
 E1~E4 도구가 모두 통합됐고 D 회귀검증 후 [FREEZE.md](docs/week14/FREEZE.md)를 READY로 확정했다. 정확한 코드·프로토콜 전체 해시와 실행 순서는 해당 문서를 따른다. 로컬 FREEZE가 WAITING인 지정 코드 체크아웃도 origin/main의 커밋된 선언을 읽도록 지원한다.
 
 [실험기 안내](experiments/README.md)의 예정 문구를 갱신했고, [근거 색인](docs/report_context/INDEX.md)에 A·B·C 자료와 C18·C19 원문 근거를 연결했다. 과거 결과는 날짜별 보완을 덧붙여 보존했다. 이번 준비 검증은 본측정이 아니며 C의 Mac, D의 Windows 전체 본측정은 다음 단계다.
+
+## 2026-12-03 Windows 본측정 완료
+
+동결 코드 `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5`에서 Windows 11·Python 3.14.3으로 회귀검증과 E1~E4 본측정을 순차 실행했다. pytest 114 passed, demo 27/27, extra 156/156이다. E1은 27/27, E2는 9/9, E3는 각 모드 30/30, E4는 30/30 성공했다. E3·E4의 예열 원자료도 보존했다.
+
+환경·명령·관측값·해석은 [Windows 본측정 기록](results/week14/windows/NOTES.md), 원자료와 CSV는 [결과 폴더](results/week14/windows/), 보고서 근거는 [INDEX](docs/report_context/INDEX.md)에 있다. Mac 본측정과 최종보고서는 별도 작업이다.

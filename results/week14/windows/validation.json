@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-12-03T08:27:01.311583+00:00",
+  "measurement_commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "protocol_commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "execution": "Codex command execution",
+  "human_review": "not_recorded",
+  "checks": [
+    {
+      "experiment": "e1",
+      "samples": 27,
+      "warmups": 0,
+      "failed": 0,
+      "metadata_status": "complete"
+    },
+    {
+      "experiment": "e2",
+      "samples": 9,
+      "warmups": 0,
+      "failed": 0,
+      "metadata_status": "complete"
+    },
+    {
+      "experiment": "e3",
+      "samples": 99,
+      "warmups": 9,
+      "failed": 0,
+      "metadata_status": "complete"
+    },
+    {
+      "experiment": "e4",
+      "samples": 33,
+      "warmups": 3,
+      "failed": 0,
+      "metadata_status": "complete"
+    }
+  ],
+  "timing_statistics": "independently recomputed from raw and matched to CSV",
+  "regression": {
+    "pytest_passed": 114,
+    "demo_passed": 27,
+    "extra_cases": 22,
+    "extra_passed": 156
+  },
+  "remaining_hpsim_processes_after": 0,
+  "sha256": {
+    "e1/console.txt": "bbbfaf9e89b5b0727fea758697635e6809aaf86202916d455cdb85790d99cae1",
+    "e1/metadata.json": "dfc916ba247f6ce2e198dbef848362e8a0830ccaa34460f226953f5331567b5d",
+    "e1/notes.md": "1a74d180ab6b6d67afe16cc2cb7425d3e915549658e2785f9cbc39cf442e0f9d",
+    "e1/raw.json": "53f1534a5ac540bd4bca909dcfdecfa5320931d65bd0cd0147713ca0c1c1d69f",
+    "e1/summary.csv": "ae1b07bbf269ccf71ccaeb3b17ceac00bfd1f245027258f2f8fd0bbd63ebc27b",
+    "e2/console.txt": "20993c480474c623a800d200f77cf12fa83298b705b8a56db671147c4f8f4ba6",
+    "e2/metadata.json": "ca9873ba2ea1eea3ff655a43650b719ceb4726106f629fea51fa86357f393ab0",
+    "e2/notes.md": "063d43d2bb20f095eb4346fe2205b0511e302a2a19ad682f2ade90bc6f623e63",
+    "e2/raw.json": "c3c5d97fd42e077566824a217f23a98a488a64b6024732350031197191515bf6",
+    "e2/summary.csv": "7b0a1f2f2b65ccd14e1ac4c3acd9893ea83172e2f5213a2cc9c4f0a62577d571",
+    "e3/console.txt": "7d93eb7da382fb080ed816e05ec1be90404df8b648c646ada2232cc64c4c49aa",
+    "e3/metadata.json": "863cbb550daa1f49f4ca19b06aa49904b6daa29d2ca78686f07890727e32926c",
+    "e3/notes.md": "a234bc15ace8f55d80fb6a410b5ba7073e5cc0a7f32d0c5ad66d53fa40e36b1d",
+    "e3/raw.json": "b2af6f095933750f1a2324785f8225711614b14fe519b69ca6343af4733e315c",
+    "e3/summary.csv": "6163a5d8c865f528408336a49e17d415df77d5f82edea2458c7efa71d54ef540",
+    "e4/console.txt": "4e793551f1d302a68d415fe60b01138a8a6b0642935e91ba7f1fcc94ef11a344",
+    "e4/metadata.json": "c5288aad251eb83b2137cb7a5b2b165eb0a581a9df862102eef46d1915a8fa69",
+    "e4/notes.md": "6f39caedbc7f7d0fc68b5575dc87869aeecf189438f046c85e1df76900801dac",
+    "e4/raw.json": "31c6f04553aa58bf45cc25184b33181b741d8698fa1f1c3d5146db8ed2ff1f7e",
+    "e4/summary.csv": "4558078f6a4c480dbc1d51a0b1697f5706c614c29653ecbd704402f7070a0611",
+    "execution/e1-process.txt": "bbbfaf9e89b5b0727fea758697635e6809aaf86202916d455cdb85790d99cae1",
+    "execution/e2-process.txt": "20993c480474c623a800d200f77cf12fa83298b705b8a56db671147c4f8f4ba6",
+    "execution/e3-process.txt": "7d93eb7da382fb080ed816e05ec1be90404df8b648c646ada2232cc64c4c49aa",
+    "execution/e4-process.txt": "4e793551f1d302a68d415fe60b01138a8a6b0642935e91ba7f1fcc94ef11a344",
+    "execution/execution.json": "9e6cab2951663af543f22d5aee350488828be0feec07ee25b2eeba61a64d9dbc",
+    "NOTES.md": "591ab4151f2113e0dd062c0134346ff17e2702619b9c4abddd75baea534f78d0",
+    "regression/demo-console.txt": "09f143f8f6e1095dd9c965d97f9400a27290a73bbbf236cd8f71599c8c5c9117",
+    "regression/demo.json": "2d33f83d82578365fbc131ef43d208d100abfaba64588db0bb12d263a11bacc0",
+    "regression/demo.txt": "09f143f8f6e1095dd9c965d97f9400a27290a73bbbf236cd8f71599c8c5c9117",
+    "regression/extra/suite.json": "3f7d5058bf649f7e82667d7dda861211d927b83ff094c45a20b8675032753dbb",
+    "regression/extra/suite.txt": "b9ea55c7748316766f3d87791a04e27cd28e1584096c7824c0a1b0d54c194fec",
+    "regression/extra-console.txt": "b9ea55c7748316766f3d87791a04e27cd28e1584096c7824c0a1b0d54c194fec",
+    "regression/pytest.txt": "a65877c0ddcd772aa3d44790bd5adc504d523eae4594dfa0300c74d2c30a6e35"
+  }
+}

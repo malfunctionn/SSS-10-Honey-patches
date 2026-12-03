@@ -1,6 +1,6 @@
 # 최종보고서 근거 색인
 
-2026-12-03 기준 A·B 도구와 C 원논문 검토가 들어왔다. D의 회귀검증을 거쳐 본측정 시작을 허용했다. 양 OS 본측정 결과는 아직 없다.
+2026-12-03 기준 A·B 도구와 C 원논문 검토가 들어왔다. D의 회귀검증을 거쳐 본측정 시작을 허용했다. D의 Windows E1~E4 본측정이 완료됐으며, 이 갱신 시점 origin/main에는 C의 Mac 본측정 결과가 없다.
 
 | 항목 | 기준 |
 |---|---|
@@ -8,6 +8,7 @@
 | 본측정 코드 COMMIT | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` |
 | 프로토콜 COMMIT | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` |
 | 선언과 실행 순서 | [FREEZE.md](../week14/FREEZE.md), READY |
+| D Windows 본측정 | [Windows NOTES](../../results/week14/windows/NOTES.md), [검증·파일 해시](../../results/week14/windows/validation.json) |
 | D 준비 검증 | [readiness NOTES](../../results/week14/readiness/20261203/NOTES.md) |
 
 ## 역할별 근거
@@ -17,7 +18,7 @@
 | A | [A.md](A.md) | E1 사전 기대값·WSL pilot. 공식 양 OS 본측정과 구분 |
 | B | [B.md](B.md) | E2·E4 설계와 pilot 이력. PR #14의 C 보완 이후 실제 프록시 기반 결과를 사용 |
 | C | [C.md](C.md) | C18·C19 원문 근거 검토와 사람 확인 기록. Mac 본측정은 이번 READY 뒤 진행 |
-| D | [D.md](D.md) | 구조·E3 pilot·동결 준비. Windows 전체 본측정은 별도 진행 |
+| D | [D.md](D.md) | 구조·E3 pilot·동결 준비와 Windows E1~E4 본측정 완료. Mac 결과 도착 후 결정적 관측값 대조 |
 
 ## C18과 C19의 최종보고서 반영
 
@@ -31,6 +32,19 @@ C가 2026-12-03 원문을 직접 읽고 판단에 동의했다고 C.md에 기록
 
 ## 자료 구분
 
-13주차 결과는 results/after와 그 아래 macos, 14주차 준비 검증은 results/week14/readiness, 예비측정은 results/week14/pilot이다. 본측정은 results/week14/windows 및 macos의 E1~E4 폴더에 앞으로 추가한다. 준비 검증이나 pilot을 본측정으로 사용하지 않는다.
+13주차 결과는 results/after와 그 아래 macos, 14주차 준비 검증은 results/week14/readiness, 예비측정은 results/week14/pilot이다. Windows 본측정은 results/week14/windows의 E1~E4 폴더에 있다. Mac 본측정은 C가 results/week14/macos에 별도로 추가한다. 준비 검증이나 pilot을 본측정으로 사용하지 않는다.
 
 공식 결과가 모이면 D가 이 색인을 갱신하고 사용자가 최종보고서를 작성한다. 현재 최종보고서와 개인 회고는 작성하지 않았다.
+
+## Windows 본측정 요약
+
+회귀검증은 pytest 114 passed, demo 27/27, extra 156/156이다. E1은 27/27, E2는 9/9 성공했다. E3는 mode별 본측정 30/30, E4는 30/30 성공했고 예열을 원자료에 보존했다.
+
+| 실험·조건 | 본측정 성공/시도 | 중앙값(ms) | 표본 표준편차(ms) | 최소~최대(ms) | IQR(ms) |
+|---|---:|---:|---:|---:|---:|
+| E3 unpatched | 30/30 | 13.307 | 8.562 | 2.171~26.953 | 14.301 |
+| E3 patched | 30/30 | 13.190 | 7.887 | 1.998~26.910 | 13.469 |
+| E3 honeypatched | 30/30 | 34.290 | 17.648 | 9.600~74.383 | 23.376 |
+| E4 pool=1 | 30/30 | 375.837 | 20.217 | 333.094~446.262 | 20.598 |
+
+위 값은 Windows 로컬 구현의 관측값이다. Mac과 시간 우열을 비교하거나 공격자의 미끼 탐지 성공률을 추론하지 않는다. E4는 연결 종료부터 같은 슬롯 available 관측까지의 전체 구간이다. 최종보고서는 사용자가 작성한다.
