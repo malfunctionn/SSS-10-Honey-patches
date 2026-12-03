@@ -1,0 +1,33 @@
+{
+  "experiment": "E3",
+  "phase": "main",
+  "run_id": "e3",
+  "os": "Darwin",
+  "os_version": "Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041",
+  "architecture": "arm64",
+  "python_version": "3.13.13",
+  "commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "dirty": false,
+  "command": [
+    "python3",
+    "experiments/e3_latency.py",
+    "--warmup",
+    "3",
+    "--n",
+    "30",
+    "--phase",
+    "main",
+    "--out",
+    "results/week14/macos/e3"
+  ],
+  "protocol_commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "warmup": 3,
+  "planned_runs": 30,
+  "started_at": "2026-12-03T09:01:56.205702+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "freeze_manifest_ref": "origin/main",
+  "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+  "status": "complete"
+}

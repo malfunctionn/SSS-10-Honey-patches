@@ -1,0 +1,1460 @@
+[
+  {
+    "condition": "attack/on",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/on",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/on",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/off",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/off",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/off",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/nofreed",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/nofreed",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "attack/nofreed",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 3,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 3
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/on",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/on",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/on",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 5,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/off",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/off",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/off",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 5,
+            "redacted": 0,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/nofreed",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/nofreed",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "freed_session/nofreed",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "target",
+            "leaked": 0,
+            "redacted": 0,
+            "forked": false,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        },
+        {
+          "step": 2,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 2,
+            "redacted": 3,
+            "forked": true,
+            "step": 2
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/on",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/on",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/on",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 0,
+            "redacted": 4,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/off",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/off",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/off",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 3,
+            "redacted": 0,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/nofreed",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/nofreed",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  },
+  {
+    "condition": "leak_freed/nofreed",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "requests": [
+        {
+          "step": 1,
+          "actual": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "expected": {
+            "status": 200,
+            "handled_by": "decoy",
+            "leaked": 1,
+            "redacted": 3,
+            "forked": true,
+            "step": 1
+          },
+          "match": true,
+          "mismatch_fields": []
+        }
+      ]
+    },
+    "elapsed_ms": null,
+    "error": null
+  }
+]

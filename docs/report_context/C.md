@@ -1,12 +1,12 @@
 # C 역할 근거: macOS 본측정과 C18·C19 원논문 검토
 
-상태: **원논문 검토 완료, macOS 본측정 대기.** 작성 시점 main `a3ad340`의 `docs/week14/FREEZE.md`가 `STATUS: WAITING_FOR_EXPERIMENT_TOOLS`, `COMMIT: 미정`이다. PROTOCOL.md 「기준 코드 동결」에 따라 본측정은 시작하지 않았다. 이 문서의 측정 절은 동결 후 채운다.
+상태: **원논문 검토 완료, macOS 본측정 완료(2026-12-03 17:59~18:03 KST).** D가 `docs/week14/FREEZE.md`를 `STATUS: READY`, `COMMIT: 300f0fb`로 선언한 뒤 그 커밋에서 회귀검증과 E1~E4를 한 번씩 실행했다. 재실행은 없다. 상세는 [results/week14/macos/NOTES.md](../../results/week14/macos/NOTES.md).
 
 ## 맡은 범위와 실제 기여
 
 - 역할: C (macOS E1~E4 본측정, 회귀검증·종료 프로세스 확인, C18·C19 원논문 근거 검토)
 - 소유 파일: `results/week14/macos/`, `docs/report_context/C.md`
-- 브랜치: `week14-c-macos` (PR #13). 원논문 검토와 대기 사유 기록.
+- 브랜치: `week14-c-macos`. PR #13(원논문 검토와 대기 사유), 이후 같은 브랜치로 본측정 결과 PR.
 - B 소유 E2·E4 도구의 본측정 준비 수정: B 동의를 받아 C가 수행 (브랜치 `week14-c-b-tools-main`, PR #14). `--phase main` 허용, 실제 `hpsim.proxy`와 `cases/fixed/attack.json` ② 공격 사용. 상세는 [B.md](B.md)의 「C의 도구 수정」.
 - 다른 역할과 구분: E1 도구는 A, E2·E4 도구는 B, E3 도구와 FREEZE는 D가 소유한다. C는 그 도구를 수정하지 않고 실행만 한다. `src/hpsim/proxy.py`는 수정하지 않았다.
 
@@ -14,14 +14,15 @@
 
 | 항목 | 값 |
 |---|---|
-| 실제 측정 코드 커밋 | 미정 (FREEZE 대기) |
-| 프로토콜 커밋 | 미정 (FREEZE의 PROTOCOL_COMMIT 대기) |
+| 실제 측정 코드 커밋 | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` (FREEZE COMMIT, GitHub 전체 새 clone의 detached checkout, 실행 전 clean) |
+| 프로토콜 커밋 | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` (FREEZE PROTOCOL_COMMIT과 일치) |
+| READY 선언을 읽은 main | `b4a3223c6db469cc3e20a828883e2fd8ce0f1263` (metadata `freeze_manifest_commit`) |
 | 검토 시 기준 main | `a3ad340225e53dadd7e2f36ba9ba98e79c06cfd1` |
-| OS | macOS 26.6.2 (빌드 25G83), arm64 |
-| Python (잠정) | 3.13.13. PATH의 기본 `python3`이며 pytest가 설치되어 13주차 macOS 검증(`results/after/macos/NOTES.md`)과 같은 버전이다. 시스템 3.9.6은 pytest가 없어 전체 실행에 쓰지 않는다. 동결 후 첫 명령 전에 `python3 -V`로 확정하고 metadata에 기록한다 |
-| pilot/main | 아직 어느 쪽도 실행하지 않음 |
+| OS | macOS 26.6.2 (빌드 25G83), arm64, Apple M4 Pro, 논리 CPU 12개, 메모리 24GiB |
+| Python | 3.13.13 (확정). PATH의 기본 `python3`, 실행 직전 `python3 --version`으로 확인, 네 metadata 모두 기록 |
+| pilot/main | main. 같은 커밋 pilot은 실행하지 않음(16:58 E2 pilot은 동결 전 코드, 저장소 밖) |
 
-동결 후 순서 (prompts/C.md 그대로):
+실행한 순서 (prompts/C.md·FREEZE.md 그대로):
 
 1. FREEZE.md의 COMMIT으로 새 clone 또는 worktree 생성, `git status`로 깨끗함 확인. `src/hpsim`, `cases/`, `experiments/`가 동결 커밋과 같은지 `git diff --stat <COMMIT>`로 기록
 2. 기존 `hpsim` 프로세스 0개 확인
@@ -73,25 +74,40 @@
 - **이 구현에서 관찰한 시간 차의 크기와 원인은 원논문 한계가 아니다.** 원논문의 지연은 CRIU 체크포인트와 memory redaction에서 나온다(6.2절). 이 구현의 포크 경로는 `src/hpsim/honeypatch.py`의 `hp_fork`에서 제어 호출 2회(`/fork/acquire`, `/fork/restore`), JSON 스냅샷 생성, target의 204 포크 표식 응답 뒤 프록시의 미끼 재전송 1회로 구성된다(명세 7.4절, 9.1절 3단계). 재전송·제어 호출·로그·복원 각각의 기여는 따로 측정하지 않았으므로 어느 것이 원인인지 단정하지 않는다.
 - 7절의 완화 논거(네트워크 잡음, 미패치 서버도 느림)는 이 구현의 측정 조건에 해당하지 않는다. 127.0.0.1 로컬 측정이라 네트워크 잡음이 없고, 이 구현의 unpatched는 공격 입력에서 더 느려지도록 만들어지지 않았다. 그래서 로컬 측정에서는 시간 차가 실제 배포보다 두드러져 보일 수 있다. 이것은 원논문 수치와 직접 비교할 수 없는 이유이기도 하다(명세 12절 "원논문의 수치와 직접 비교하지 않는다").
 - 분류 제안: **PAPER (범주: 원논문 2.2절·7절이 인정한 타이밍 탐지 채널) + 구현상 관찰 (크기·원인: 로컬 재전송·제어 호출 경로, 기여 분해 미측정).** 보고서에 "honeypatched가 N배 느린 것이 원논문의 한계"라고 쓰지 않는다. 공격자의 실제 판별 성공률은 측정하지 않았다.
-- 13주차 Windows 측정의 두 덩어리 분포(약 1.5ms, 12~17ms)를 Windows 타이머 해상도로 설명한 것은 여전히 확인하지 않은 추정이다. macOS E3 결과가 나오면 OS별로 따로 해석한다.
+- 13주차 Windows 측정의 두 덩어리 분포(약 1.5ms, 12~17ms)를 Windows 타이머 해상도로 설명한 것은 여전히 확인하지 않은 추정이다. 14주차 macOS E3(동결 커밋)에서도 honeypatched가 unpatched보다 컸다(중앙값 2.057 vs 0.496ms). OS별로 따로 해석한다.
 
 ## 실제 결과
 
-미실행. FREEZE 대기 중이라 regression, E1~E4 모두 측정하지 않았다. `results/week14/macos/`에는 아직 결과 파일이 없다. 13주차 macOS 결과(`results/after/macos/`)는 이번 본측정과 별개다.
-
-동결 후 채울 표:
+모든 명령 종료 코드 0, 측정 전과 각 명령 후 hpsim 프로세스 0개. 네 metadata 모두 `phase: main`, `dirty: false`, `errors: []`, `status: complete`.
 
 | 실험 | 조건 | 시도 | 성공 | 실패 | 대표값 | 증거 경로 |
 |---|---|---|---|---|---|---|
-| regression | demo / pytest / extra suite | | | | | `results/week14/macos/regression/` |
-| E1 | 9개 조건 × 3회 | | | | | `results/week14/macos/e1/` |
-| E2 | pool 0/1/2 × 3회 | | | | | `results/week14/macos/e2/` |
-| E3 | mode 3개, 예열 3 + 30회 | | | | | `results/week14/macos/e3/` |
-| E4 | pool=1, 예열 3 + 30회 | | | | | `results/week14/macos/e4/` |
+| regression | demo / pytest / extra suite | 27 / 114 / 156 | 27 / 114 / 156 | 0 | ALL PASS, 114 passed, ALL PASS(22종) | `results/week14/macos/regression/` |
+| E1 | 9개 조건 × 3회 | 27 | 27 | 0 | 요청 54건 기대값 불일치 0. on에서 공격 요청 leaked 0 | `results/week14/macos/e1/` |
+| E2 | pool 0/1/2 × 3회 | 9 | 9 | 0 | 미끼/400 = 0/3, 1/2, 2/1, leaked 0 | `results/week14/macos/e2/` |
+| E3 | mode 3개, 예열 3 + 30회 | 90 | 90 | 0 | 중앙값 unpatched 0.496 / patched 0.504 / honeypatched 2.057 ms | `results/week14/macos/e3/` |
+| E4 | pool=1, 예열 3 + 30회 | 30 | 30 | 0 | 중앙값 51.329 ms (IQR 1.442) | `results/week14/macos/e4/` |
+
+E1 정책별 공격 요청 leaked/redacted (세 반복 동일, 1회 관측값):
+
+| 입력 | on | off | nofreed |
+|---|---:|---:|---:|
+| attack 요청 2 | 0/4 | 2/0 | 0/3 |
+| freed_session 요청 2 | 0/5 | 5/0 | 2/3 |
+| leak_freed 요청 1 | 0/4 | 3/0 | 1/3 |
+
+Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 줄바꿈만 맞추면 완전히 같다. 회귀검증 건수도 같다.
+
+검증: raw.json을 `experiments/expected/e1.json`과 직접 대조(E1), fork_result·status 집계(E2), raw에서 통계 재계산 후 summary.csv와 대조(E3·E4). 결과와 SHA-256은 `results/week14/macos/validation.json`.
 
 ## 결과 해석과 대안 설명
 
-측정 전이므로 결과 해석은 없다. 원논문 검토에서 나온 해석 원칙:
+- E3: 이 Mac에서 honeypatched 중앙값이 unpatched보다 약 1.56ms(약 4.1배) 컸고 honeypatched 최솟값 1.870ms가 다른 두 모드의 최댓값(0.648, 0.835ms)보다 크다. C19의 "honeypatched가 느리다"는 관찰이 macOS 본측정에서도 나타났다. 원인 분해는 하지 않았다.
+- E3 unpatched와 patched는 중앙값 차 0.008ms로 범위가 겹친다. 이 측정으로 둘 사이 차이를 말하지 않는다.
+- Windows E3는 중앙값 13~34ms, 표준편차 8~18ms로 Mac(0.5~2ms, 표준편차 0.05~0.07ms)과 크기·분산이 크게 다르다. 13주차 Windows의 두 덩어리 분포와 함께 Windows 쪽 타이머·스케줄링 영향일 수 있으나 확인하지 않은 추정이다. OS 간 우열은 말하지 않는다.
+- E4 51.3ms에는 연결 종료 전달, 자식 프로세스 종료·기동, READY, 10ms 폴링 지연이 섞여 있다.
+
+원논문 검토에서 나온 해석 원칙:
 - E3의 honeypatched 지연은 "이 구현의 포크 경로 비용"으로만 쓴다. CRIU·redaction 지연(원논문 0.25초)과 같은 것으로 쓰지 않는다.
 - E4는 반납부터 available 관측까지로, 연결 종료 전달·프로세스 종료·기동·READY·폴링 지연이 섞인다(PROTOCOL.md). 원논문의 컨테이너 recycle(destroy, clone, start, 3절)과 같은 지표가 아니다.
 - E3·E4 응답 시간은 OS 간 우열을 말하지 않는다. Windows와는 결정적 출력(E1·E2, demo·suite 판정)만 비교한다.
@@ -108,8 +124,8 @@
 ## AI 활용과 확인 범위
 
 - AI 작성: Claude Code (Claude Opus 5.5)가 원논문 PDF 텍스트를 추출해 해당 절을 찾고 이 문서 전체 초안을 작성했다. 작업 지시는 `docs/week14/prompts/C.md`.
-- 에이전트 실행: `git fetch`, FREEZE.md 상태 확인, 원논문 PDF 텍스트 추출, `src/hpsim/honeypatch.py`의 `hp_fork` 확인, 로컬 Python 버전 확인. PR #14의 E2·E4 pilot 시험 실행과 pytest(109 passed)는 저장소에 결과를 넣지 않았다. 본측정은 실행하지 않았다.
-- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 그 외 항목(E4 등 도구 실행 결과, 본측정 결과)은 미기록
+- 에이전트 실행: `git fetch`, FREEZE.md 상태 확인, 원논문 PDF 텍스트 추출, `src/hpsim/honeypatch.py`의 `hp_fork` 확인, 로컬 Python 버전 확인. PR #14의 E2·E4 pilot 시험 실행과 pytest(109 passed)는 저장소에 결과를 넣지 않았다. 본측정(2026-12-03 17:59~18:03 KST): GitHub 전체 clone, 동결 커밋 checkout, 회귀검증·E1~E4 명령 실행, 프로세스 수 확인, 결과 독립 검증(validation.json), Windows와 E1·E2 비교, `results/week14/macos/NOTES.md`와 이 문서의 결과 절 작성.
+- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 그 외 항목(E4 등 도구 실행 결과, 본측정 결과)은 사람 확인 미기록
 - 채택·수정: 13주차 C19의 `[확인 필요]`를 원논문 2.2절·7절로 대체 제안. C18 근거 절을 3절·4.2절로 구체화.
 
 ### 작업·검증 타임테이블 (KST)
@@ -124,7 +140,8 @@
 | 12-03 16:38 | 사람 결정 | C 담당자 요청으로 PR #14, #13 머지 (PR #14는 B 리뷰 전) | `e5fd667`, `230f487` |
 | 12-03 16:54 | 사람 직접 확인 | 인용 7개 문장을 원문 쪽수와 대조, 오류 없음 | 이 문서 |
 | 12-03 16:58 | 사람 직접 확인 | E2 pilot 직접 실행, 0/3·1/2·2/1 모두 OK | 출력은 저장소 밖 |
-| 미정 | 에이전트 실행 | macOS 본측정 (FREEZE READY 대기) | |
+| 12-03 17:59~18:03 | 에이전트 실행 | macOS 회귀검증·E1~E4 본측정 (동결 커밋 `300f0fb`, 재실행 없음) | `results/week14/macos/execution/execution.json` |
+| 12-03 18:01:22 | 에이전트 실행 오류 | 셸 인용 오류로 E1·E2 명령이 파일을 찾지 못하고 종료(코드 2). 실험 코드 미실행, 출력 없음. 측정 시도 아님 | 같은 파일 |
 
 ## 작성자가 보고서에 쓸 수 있는 문장
 
@@ -132,11 +149,13 @@
 - 원논문은 응답 시간이 허니패치 탐지 채널이 될 수 있음을 직접 인정했다(2.2절 요구사항 2, 7절 Deception).
 - 원논문의 지연(Apache 약 0.25초)은 memory redaction에서 나오며, 이 구현에서 관찰한 지연은 제어 호출과 요청 재전송 경로에서 나오므로 두 수치를 직접 비교하지 않는다(6.2절, 명세 12절).
 - 원논문의 완화 논거인 네트워크 잡음은 127.0.0.1 로컬 측정에는 없으므로, 로컬에서 관찰한 시간 차가 실제 배포에서의 탐지 가능성을 그대로 뜻하지 않는다.
+- 동결 커밋 300f0fb에서 macOS와 Windows의 E1·E2 결정적 출력(정책별 leaked/redacted, pool별 미끼/400 건수)은 완전히 같았다.
+- macOS 로컬 측정에서 honeypatched 공격 요청 응답 중앙값은 2.06ms로 unpatched 0.50ms보다 컸다(각 30회). 이는 이 구현의 포크 경로 비용이며 공격자 판별 성공률은 측정하지 않았다.
 
 ## 누락과 다음 확인
 
-- macOS regression, E1~E4 본측정: 미실행. 사유: FREEZE.md `WAITING_FOR_EXPERIMENT_TOOLS` (main `a3ad340` 기준). D가 READY와 COMMIT을 기입하면 진행
-- Python 버전: 3.13.13으로 잠정. 동결 후 확정
+- macOS 본측정 결과의 사람 직접 검토: 미기록. C 담당자가 NOTES.md 수치를 raw와 대조하면 시각과 함께 기록
+- 실행 환경 부하 격리는 하지 않았다(다른 앱 실행 여부 미확인)
 - 원논문 7절이 인용한 참고문헌 [24], [25], [49], [58]은 읽지 않았다. 완화 논거를 보고서에 쓰려면 원문 확인 필요
 - C19의 지연 원인 분해(재전송, 제어 호출, 스냅샷, 로그)는 측정 계획에 없다. 원인은 추정으로 남는다
-- 사람 검토: 원논문 근거는 C 담당자 확인 완료(2026-12-03). 본측정 결과는 측정 후 확인 필요
+- 사람 검토: 원논문 근거는 C 담당자 확인 완료(2026-12-03). 본측정 결과는 확인 필요
