@@ -31,7 +31,7 @@ python experiments/e4_recycle.py --warmup 3 --n 30 --out results/week14/<os>/e4
 ```
 
 Windows는 py, Mac은 python3를 사용한다. <os>는 windows 또는 macos다. 예비 실행은 results/week14/pilot/<역할>/<실험>/<묶음>/로 분리한다. 기존 결과를 덮어쓰려면 새 묶음 경로를 쓴다.
-위 파일은 이번 주에 담당자가 만들 예정이다. 계획 배포 시점에 명령 실행이 보장된다는 뜻은 아니다.
+E1~E4 도구는 main에 반영됐다. 실제 본측정은 동결 선언 후 같은 COMMIT으로 수행한다.
 
 ## 출력 파일 계약
 
@@ -59,3 +59,11 @@ C·D는 같은 실행 커밋을 새 clone/worktree로 사용한다. 실행 직�
 한 PC에서 측정 작업을 병렬 실행하지 않는다. 기존 프로세스가 없음을 확인하고 Python 버전 하나를 고정한다. Mac과 Windows에서 각각 실행하되 OS 간 응답 시간 우열을 결론내리지 않는다. 결정적 수치·본문만 OS 간 비교한다.
 기본 demo와 extra suite의 합격 판정과 시간 실험을 구분한다. 실제 비밀 노출은 보호 off/nofreed 설정에서 의도된 결과일 수 있다. 모든 입력에서 비밀 0이라는 주장으로 확대하지 않는다.
 E1·E2 기대값은 실행 전에 커밋하며 실행 실패에 맞춰 바꾸지 않는다. E3의 속도 차는 합격/실패의 기준이 아니다. E4와 E3의 측정 구간이 다르므로 같은 지표처럼 비교하지 않는다.
+
+## 동결 선언과 실행 체크아웃의 구분
+
+READY 선언은 측정 코드 이후의 문서 커밋에 저장되므로 코드 COMMIT 자체의 FREEZE.md에는 WAITING이 남아 있을 수 있다.
+공통 헬퍼는 작업 파일을 덮어쓰지 않고, clone에서 받은 origin/main의 커밋된 FREEZE.md를 읽는다. origin/main이 없는 독립 저장소에서는 HEAD의 커밋된 선언을 사용한다.
+선언의 COMMIT과 실행 HEAD가 정확히 같아야 하며 코드·실험기·입력·테스트·프로토콜에 미커밋 변경이 없어야 한다. 선언의 PROTOCOL_COMMIT은 실행 체크아웃에서 프로토콜이 마지막으로 바뀐 커밋과 같아야 한다. 선언 커밋은 실행 커밋의 후손이어야 한다.
+측정 전에 전체 clone을 받고 git fetch origin main으로 선언을 최신화한 뒤 지정 COMMIT으로 detached checkout한다. 얕은 clone은 사용하지 않는다. metadata에 freeze_manifest_ref와 freeze_manifest_commit도 기록한다.
+이 변경은 동결 선언을 읽는 절차만 고친 것으로, 변수·표본 수·예열·제외 기준은 바꾸지 않는다. E1·E2 main의 repeat는 3, E3·E4 main의 warmup은 3, n은 30으로 검사한다.

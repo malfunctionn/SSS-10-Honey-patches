@@ -43,19 +43,40 @@ def prepare(experiment, args):
     commit = git("rev-parse", "HEAD")
     dirty_text = git("status", "--porcelain", "--untracked-files=all", "--",
                      "src", "hpsim", "cases", "experiments", "tests", "docs/week14/PROTOCOL.md")
+    freeze_metadata = {}
     if phase == "main":
-        frozen = (ROOT / "docs/week14/FREEZE.md").read_text(encoding="utf-8")
+        # The READY declaration must be a later commit than the measured code.
+        # Read that committed declaration from the fetched main, not a modified
+        # worktree file. This allows an exact detached checkout of COMMIT.
+        try:
+            manifest_commit = git("rev-parse", "--verify", "refs/remotes/origin/main")
+            manifest_ref = "origin/main"
+        except subprocess.CalledProcessError:
+            manifest_commit = commit
+            manifest_ref = "HEAD"
+        frozen = git("show", manifest_commit + ":docs/week14/FREEZE.md")
         status = re.search(r"^STATUS:\s*(\S+)", frozen, re.M)
         sha = re.search(r"^COMMIT:\s*([0-9a-f]{40})\s*$", frozen, re.M)
-        if not status or status.group(1) != "READY" or not sha:
-            raise ValueError("main measurement is blocked: FREEZE.md is not READY with a full COMMIT")
+        protocol = re.search(r"^PROTOCOL_COMMIT:\s*([0-9a-f]{40})\s*$", frozen, re.M)
+        if not status or status.group(1) != "READY" or not sha or not protocol:
+            raise ValueError("main measurement is blocked: committed FREEZE.md is not READY with full hashes")
         if commit != sha.group(1) or dirty_text:
             raise ValueError("use a clean checkout at the exact frozen measurement commit")
+        actual_protocol = git("log", "-1", "--format=%H", "--", "docs/week14/PROTOCOL.md")
+        if actual_protocol != protocol.group(1):
+            raise ValueError("FREEZE protocol hash does not match this measurement checkout")
+        try:
+            git("merge-base", "--is-ancestor", commit, manifest_commit)
+        except subprocess.CalledProcessError as exc:
+            raise ValueError("freeze declaration must descend from measured code; use a full clone") from exc
         required = ("e1_redaction.py", "e2_pool.py", "e3_latency.py", "e4_recycle.py")
         if not all((ROOT / "experiments" / name).is_file() for name in required):
             raise ValueError("all four experiment tools must be present before main measurement")
         if getattr(args, "n", 30) != 30 or getattr(args, "warmup", 3) != 3:
             raise ValueError("main timing protocol requires --warmup 3 --n 30")
+        if getattr(args, "repeat", 3) != 3:
+            raise ValueError("main deterministic protocol requires --repeat 3")
+        freeze_metadata = dict(freeze_manifest_ref=manifest_ref, freeze_manifest_commit=manifest_commit)
     if output.exists() and any(p.name != "console.txt" for p in output.iterdir()):
         raise ValueError("output contains an existing run; choose a new --out directory")
     output.mkdir(parents=True, exist_ok=True)
@@ -77,6 +98,7 @@ def prepare(experiment, args):
         "planned_runs": getattr(args, "n", getattr(args, "repeat", 0)),
         "started_at": datetime.now(timezone.utc).isoformat(), "errors": [],
         "execution": "agent_or_operator_command", "human_review": "not_recorded",
+        **freeze_metadata,
     }
 
 

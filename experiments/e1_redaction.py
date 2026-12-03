@@ -111,7 +111,7 @@ def run(args):
             "- `summary.csv` separates requests; mismatch and failed attempts stay in raw.json.\n"
             "- A scenario's original expect is intentionally NOT used to judge policy overrides.\n"
             "- Simulated secrets are fixed teaching data, not real credentials.\n"
-            "- This is a {} run, not evidence of the official Windows/macOS main measurement.\n"
+            "- Run phase: {}. A pilot is not official main measurement evidence.\n"
             "- Status: {}.\n".format(metadata["phase"], metadata["commit"],
                                        metadata["phase"], metadata["status"])
         )
