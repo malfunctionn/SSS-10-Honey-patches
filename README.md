@@ -187,3 +187,9 @@ D의 구조 변경과 E3 준비가 main에 반영됐다. A·B는 최신 main을 
 - 현재 근거: [docs/report_context/INDEX.md](docs/report_context/INDEX.md)
 
 E3 pilot 9회는 실행기 확인용이다. A·B 도구가 모이기 전 FREEZE.md를 READY로 바꾸지 않는다. 최종보고서는 사용자가 마지막에 작성한다.
+
+## 2026-12-03 본측정 시작 준비 완료
+
+E1~E4 도구가 모두 통합됐고 D 회귀검증 후 [FREEZE.md](docs/week14/FREEZE.md)를 READY로 확정했다. 정확한 코드·프로토콜 전체 해시와 실행 순서는 해당 문서를 따른다. 로컬 FREEZE가 WAITING인 지정 코드 체크아웃도 origin/main의 커밋된 선언을 읽도록 지원한다.
+
+[실험기 안내](experiments/README.md)의 예정 문구를 갱신했고, [근거 색인](docs/report_context/INDEX.md)에 A·B·C 자료와 C18·C19 원문 근거를 연결했다. 과거 결과는 날짜별 보완을 덧붙여 보존했다. 이번 준비 검증은 본측정이 아니며 C의 Mac, D의 Windows 전체 본측정은 다음 단계다.

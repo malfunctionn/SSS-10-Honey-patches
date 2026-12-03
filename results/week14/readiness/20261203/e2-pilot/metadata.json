@@ -1,0 +1,30 @@
+{
+  "experiment": "E2",
+  "phase": "pilot",
+  "run_id": "e2-pilot",
+  "os": "Windows",
+  "os_version": "10.0.26200",
+  "architecture": "AMD64",
+  "python_version": "3.14.3",
+  "commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "dirty": false,
+  "command": [
+    "py",
+    "experiments/e2_pool.py",
+    "--repeat",
+    "3",
+    "--phase",
+    "pilot",
+    "--out",
+    "results/week14/readiness/20261203/e2-pilot"
+  ],
+  "protocol_commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "warmup": 0,
+  "planned_runs": 3,
+  "started_at": "2026-12-03T07:53:53.851181+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "measurement": "hpsim_proxy_heartbeat_attack",
+  "status": "complete"
+}

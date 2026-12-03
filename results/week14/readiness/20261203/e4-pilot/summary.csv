@@ -1,0 +1,2 @@
+experiment,condition,attempted,succeeded,failed,median_ms,stdev_ms,min_ms,max_ms,q1_ms,q3_ms,iqr_ms,leaked,redacted,decoy_count,reject_count
+E4,pool=1,2,2,0,210.52399999462068,9.486685958802841,203.815900022164,217.23209996707737,203.815900022164,217.23209996707737,13.416199944913387,,,,
