@@ -1,0 +1,33 @@
+{
+  "experiment": "E3",
+  "phase": "main",
+  "run_id": "e3",
+  "os": "Windows",
+  "os_version": "10.0.26200",
+  "architecture": "AMD64",
+  "python_version": "3.14.3",
+  "commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "dirty": false,
+  "command": [
+    "py",
+    "experiments/e3_latency.py",
+    "--warmup",
+    "3",
+    "--n",
+    "30",
+    "--phase",
+    "main",
+    "--out",
+    "results/week14/windows/e3"
+  ],
+  "protocol_commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "warmup": 3,
+  "planned_runs": 30,
+  "started_at": "2026-12-03T08:21:08.032904+00:00",
+  "errors": [],
+  "execution": "agent_or_operator_command",
+  "human_review": "not_recorded",
+  "freeze_manifest_ref": "origin/main",
+  "freeze_manifest_commit": "717e61f30767e9cb86a9a4413040d6f6477689ac",
+  "status": "complete"
+}

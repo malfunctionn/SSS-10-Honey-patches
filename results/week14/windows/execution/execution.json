@@ -1,0 +1,76 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.3",
+  "stages": [
+    {
+      "experiment": "e1",
+      "command": [
+        "py",
+        "experiments/e1_redaction.py",
+        "--phase",
+        "main",
+        "--repeat",
+        "3",
+        "--out",
+        "results/week14/windows/e1"
+      ],
+      "started_at": "2026-12-03T08:20:06.637017+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T08:20:51.004880+00:00"
+    },
+    {
+      "experiment": "e2",
+      "command": [
+        "py",
+        "experiments/e2_pool.py",
+        "--phase",
+        "main",
+        "--repeat",
+        "3",
+        "--out",
+        "results/week14/windows/e2"
+      ],
+      "started_at": "2026-12-03T08:20:51.005638+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T08:21:07.037600+00:00"
+    },
+    {
+      "experiment": "e3",
+      "command": [
+        "py",
+        "experiments/e3_latency.py",
+        "--phase",
+        "main",
+        "--warmup",
+        "3",
+        "--n",
+        "30",
+        "--out",
+        "results/week14/windows/e3"
+      ],
+      "started_at": "2026-12-03T08:21:07.038476+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T08:23:35.755731+00:00"
+    },
+    {
+      "experiment": "e4",
+      "command": [
+        "py",
+        "experiments/e4_recycle.py",
+        "--phase",
+        "main",
+        "--warmup",
+        "3",
+        "--n",
+        "30",
+        "--out",
+        "results/week14/windows/e4"
+      ],
+      "started_at": "2026-12-03T08:23:35.756536+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-03T08:24:42.834945+00:00"
+    }
+  ],
+  "execution": "Codex command execution",
+  "human_review": "not_recorded"
+}
