@@ -2,6 +2,8 @@
   "mode": "honeypatched",
   "redact": "on",
   "attempts_per_pool": 3,
+  "input": {"case": "cases/fixed/attack.json", "request": 2},
+  "leaked_per_request": 0,
   "proxy_observations": {
     "assigned": {"status": 200, "handled_by": "decoy", "fork_result": "ok"},
     "no_slot": {"status": 400, "handled_by": "target", "fork_result": "pool_exhausted"}

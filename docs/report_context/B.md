@@ -56,3 +56,12 @@ python experiments/e4_recycle.py --warmup 3 --n 30 --out results/week14/pilot/B/
 - 후속 pilot은 테스트 백엔드의 정상 GET으로 세션을 넘겼다. 명세 12절의 하트비트 과다 읽기 입력과 운영 백엔드의 거부 판단은 확인 범위 밖이다.
 - Windows·macOS 공식 본측정과 원논문 수치 검증은 이 작업에서 수행하지 않았다.
 - 기존 `tests/test_pool.py`의 pytest 실행은 시험에 사용한 Python 환경에 pytest가 없어 미실행이다.
+
+## C의 도구 수정 (B 동의 후, 2026-12-03)
+
+- B의 동의를 받아 C가 [E2](../../experiments/e2_pool.py), [E4](../../experiments/e4_recycle.py), [공용 드라이버](../../experiments/_pool_fixture.py), [E2 기대값](../../experiments/expected/e2.json)을 본측정용으로 고쳤다. 브랜치 `week14-c-b-tools-main`.
+- 변경 1: `--phase`가 `pilot`만 받던 것을 `pilot`/`main`으로 바꿨다. 생략하면 E1·E3와 같이 출력 경로로 판단한다. `main`은 `_common.prepare`의 FREEZE 검사를 그대로 받는다.
+- 변경 2: 테스트 백엔드의 정상 GET 대신 실제 `hpsim.proxy`를 자식 프로세스로 띄우고 `cases/fixed/attack.json`의 ② 공격(`hi`, len=64)을 보낸다. PROTOCOL.md의 E2 조건 "honeypatched, redact=on, 공격 연결 3개 유지"와 E4의 "점유 후 연결 종료부터"에 맞추기 위함이다.
+- 변경 3: E2 기대값에 입력(`input`)과 요청별 실제 비밀 노출 0(`leaked_per_request`)을 추가했다. 배정·400 건수와 프록시 관측 기대값은 B의 사전 기대값 그대로다.
+- 변경 4: E4는 프록시가 별도 프로세스라 기존 미끼 프로세스의 종료를 직접 볼 수 없다. 대신 시간 측정 뒤 새 연결의 공격이 같은 슬롯으로 포크되는지(`replacement_serves`)를 검증한다.
+- 위 「실제 결과」의 pilot 수치는 수정 전 테스트 백엔드 방식이며 수정 후 도구의 결과가 아니다. 수정 후 확인은 PR 설명에 적은 macOS 시험 실행뿐이고 저장소에는 넣지 않았다.

@@ -1,4 +1,4 @@
-"""E4 pilot: time a local decoy slot from client close to proxy availability."""
+"""E4: time a decoy slot from attacker disconnect to /pool availability (pool=1)."""
 import argparse
 from contextlib import closing
 import json
@@ -16,27 +16,28 @@ CONDITION = "pool=1"
 
 
 def observe(observations):
-    # 실제 연결의 순서: 미끼 사전 기동 → 배정 → 기존 미끼에 세션 상태 복원 →
-    # 연결 사용 → 연결 종료·슬롯 반납 → 미끼 재생성 → 다시 배정 가능.
-    # 이 pilot에서는 테스트 백엔드가 정상 GET을 미끼에 넘겨 슬롯을 점유한다.
-    # 사전 예상: running 슬롯을 반납하면 기존 미끼가 종료되고,
-    # 같은 이름의 슬롯이 새 미끼의 READY 이후 available로 돌아온다.
+    # 실행 순서: 새 hpsim 프록시(honeypatched, redact=on, pool=1) → c1에서 attack.json ② 공격으로
+    # 포크(acquire → checkpoint·redaction → restore → 재전송) → 유일한 슬롯이 running인지 확인 →
+    # c1 close → 같은 슬롯이 available로 돌아올 때까지 /pool 폴링.
+    # 사전 예상: 반납된 슬롯은 기존 미끼 종료와 새 미끼 READY 뒤 같은 이름으로 available이 된다.
     # 복귀 시간의 고정 기대값은 두지 않으며 READY_TIMEOUT을 관측 한도로 둔다.
-    with _pool_fixture.running_proxy(1) as state, closing(_pool_fixture.client(state)) as connection:
-        control = state.control.server_port
-        request = observations["request"] = {}
-        _pool_fixture.request(state, connection, "c1", request)
-        event = request["event"]
-        if not event or event["fork_result"] != "ok" or request["status"] != 200 or not request["kept_open"]:
-            raise ValueError("test connection did not stay open on a decoy")
-        decoy = state.decoy_of("c1")
-        observations["before"] = runner.fetch_pool(control)
-        if decoy is None or observations["before"] != [{"name": decoy.name, "state": "running"}]:
-            raise ValueError("expected the only slot to be running before release")
-        # 시간 구간: 클라이언트 close 직전부터 /pool에서 같은 슬롯의 available 첫 관측까지.
-        # 앞서 완료한 상태 복원은 제외하고, 소켓 종료 전달과 HTTP 조회 지연은 포함한다.
-        start = time.perf_counter()
-        connection.close()
+    observations["input"] = {"case": _pool_fixture.ATTACK_CASE, "request": _pool_fixture.ATTACK_STEP}
+    with _pool_fixture.running_proxy(1) as state:
+        control = state.control_port
+        with closing(_pool_fixture.client(state)) as connection:
+            request = observations["request"] = _pool_fixture.attack(state, connection, {})
+            event = request["event"]
+            if (not event or event["fork_result"] != "ok" or event["handled_by"] != "decoy"
+                    or request["status"] != 200 or not request["kept_open"] or request["leaked"]):
+                raise ValueError("attack connection did not stay open on a decoy")
+            decoy = event["backend"]
+            observations["before"] = runner.fetch_pool(control)
+            if observations["before"] != [{"name": decoy, "state": "running"}]:
+                raise ValueError("expected the only slot to be running before release")
+            # 시간 구간: 클라이언트 close 직전부터 /pool에서 같은 슬롯의 available 첫 관측까지.
+            # 앞서 완료한 포크·복원은 제외하고, 소켓 종료 전달·반납·종료·기동·READY·폴링 지연은 포함한다.
+            start = time.perf_counter()
+            connection.close()
         deadline = start + config.READY_TIMEOUT
         while True:
             remaining = deadline - time.perf_counter()
@@ -51,38 +52,43 @@ def observe(observations):
             observations["last_status"] = slots
             if now > deadline:
                 raise TimeoutError("released slot did not become available within READY_TIMEOUT")
-            if slots == [{"name": decoy.name, "state": "available"}]:
+            if slots == [{"name": decoy, "state": "available"}]:
                 break
             time.sleep(min(POLL_INTERVAL, deadline - now))
 
-        # 타이머 종료 후 기존 미끼의 종료와 후속 배정 가능 여부를 검증한다.
-        runner._wait_close_event(control, "c1", config.UPSTREAM_TIMEOUT)
+        # 타이머 종료 후 검증: 프록시 close 기록, 그리고 새 연결의 공격이 같은 슬롯으로 포크되는지.
+        runner._wait_close_event(control, request["conn_id"], config.READY_TIMEOUT)
         observations["proxy_close_event"] = True
-        replacement = state.pool.acquire("verification")
-        observations["old_process_exited"] = decoy.proc.poll() is not None
-        observations["replacement_running"] = (
-            replacement is not None and replacement.name == decoy.name
-            and replacement.proc is not decoy.proc and replacement.proc.poll() is None
+        with closing(_pool_fixture.client(state)) as connection:
+            again = observations["verification"] = _pool_fixture.attack(state, connection, {})
+        event = again["event"]
+        observations["replacement_serves"] = bool(
+            event and event["fork_result"] == "ok" and event["backend"] == decoy and again["status"] == 200
         )
-        if not observations["old_process_exited"] or not observations["replacement_running"]:
-            raise ValueError("available slot did not have a live replacement process")
+        if not observations["replacement_serves"]:
+            raise ValueError("available slot did not accept the next attack")
         return (now - start) * 1000
 
 
 def run(args):
     output, metadata = _common.prepare("E4", args)
-    metadata.update(measurement="synthetic_proxy_integration", poll_interval_seconds=POLL_INTERVAL,
+    metadata.update(measurement="hpsim_proxy_heartbeat_attack", poll_interval_seconds=POLL_INTERVAL,
                     timeout_seconds=config.READY_TIMEOUT)
     samples = []
     lines = []
     notes = (
-        "# E4 synthetic proxy pilot\n\n"
-        "A test backend hands off an ordinary GET before timing begins. "
+        "# E4 decoy slot recycle time\n\n"
+        "Phase: {}\n\nCode commit: `{}`\n\n"
+        "Each attempt starts a fresh hpsim proxy (honeypatched, redact=on, pool=1) and forks c1 "
+        "onto the only decoy with request 2 of cases/fixed/attack.json before timing begins. "
         "The interval starts immediately before closing the client connection and ends "
-        "when GET /pool reports the same slot available. It includes disconnect delivery, "
-        "release, child exit and startup, READY and polling delay. "
+        "when GET /pool reports the same slot available (0.01 s polling, READY_TIMEOUT limit). "
+        "It includes disconnect delivery, release, child exit and startup, READY and polling "
+        "delay, so it is not a pure process start time or the paper's container recycle time. "
+        "After timing, a new connection's attack must fork onto the same slot. "
         "Raw data include warmups and failed attempts. Warmups are excluded "
         "from the summary, and failed timings are null. See raw.json and summary.csv.\n"
+        .format(metadata["phase"], metadata["commit"])
     )
 
     def checkpoint():
@@ -126,7 +132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--n", type=int, default=30)
-    parser.add_argument("--phase", choices=("pilot",), default="pilot")
+    parser.add_argument("--phase", choices=("pilot", "main"))
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.n < 1 or args.warmup < 0:

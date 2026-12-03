@@ -1,4 +1,4 @@
-"""E2 pilot: verify proxy routing and exhaustion across pool sizes 0, 1 and 2."""
+"""E2: decoy pool capacity (pool 0/1/2) under three held attack connections."""
 import argparse
 from contextlib import ExitStack, closing
 import json
@@ -15,23 +15,25 @@ SIZES = (0, 1, 2)
 
 
 def observe(size, expected, observations):
-    # 사전 예상: 요청 세 건이 먼저 받은 슬롯을 계속 점유하면,
-    # 풀 크기 0/1/2에서 배정 건수는 0/1/2, 배정 불가 건수는 3/2/1이다.
-    # 실행 순서: 새 프록시와 풀 → A/B/C 순서로 정상 GET →
-    # 연결 세 개를 열어 둔 채 HTTP 상태, fork_result, 슬롯 상태를 대조 → 정리.
-    # 테스트 백엔드가 모의 세션을 넘기며, 배정 실패 때는 HTTP 400을 응답한다.
+    # 사전 예상: 공격 연결 세 개가 먼저 받은 슬롯을 계속 점유하면,
+    # 풀 크기 0/1/2에서 decoy 배정 건수는 0/1/2, 400 건수는 3/2/1이다.
+    # 실행 순서: 새 hpsim 프록시(honeypatched, redact=on, pool=size) →
+    # A/B/C 연결에서 차례로 attack.json ② 공격 → 연결 세 개를 열어 둔 채
+    # HTTP 상태, 프록시 이벤트, 노출 수, /pool 상태를 대조 → 모두 닫고 close 기록 확인.
     labels = observations["assignments"] = []
+    observations["input"] = {"case": _pool_fixture.ATTACK_CASE, "request": _pool_fixture.ATTACK_STEP}
     with _pool_fixture.running_proxy(size, expected["mode"], expected["redact"]) as state, ExitStack() as clients:
-        for number in range(1, expected["attempts_per_pool"] + 1):
+        for _ in range(expected["attempts_per_pool"]):
             connection = clients.enter_context(closing(_pool_fixture.client(state)))
-            row = {}
-            labels.append(row)
-            _pool_fixture.request(state, connection, "c{}".format(number), row)
+            labels.append(_pool_fixture.attack(state, connection, {}))
         names = [row["event"]["backend"] for row in labels
                  if row["event"] and row["event"]["handled_by"] == "decoy"]
         totals = {"decoy_count": len(names), "reject_count": len(labels) - len(names)}
-        slots = runner.fetch_pool(state.control.server_port)
-        observations.update(pool=slots, totals=totals)
+        slots = runner.fetch_pool(state.control_port)
+        observations.update(pool=slots, totals=totals,
+                            fork_results=[row["event"]["fork_result"] if row["event"] else None
+                                          for row in labels],
+                            leaked=sum(row["leaked"] for row in labels))
         if totals != observations["expected"] or len(set(names)) != len(names):
             raise ValueError("pool assignment did not match the preregistered capacity")
         if {slot["name"] for slot in slots if slot["state"] == "running"} != set(names):
@@ -44,28 +46,29 @@ def observe(size, expected, observations):
                 raise ValueError("{}: unexpected HTTP status or connection state".format(row["conn_id"]))
             if any(event[key] != value for key, value in want.items()):
                 raise ValueError("{}: unexpected proxy event".format(row["conn_id"]))
+            if row["leaked"] != expected["leaked_per_request"]:
+                raise ValueError("{}: leaked {} real secrets".format(row["conn_id"], row["leaked"]))
         clients.close()
         for row in labels:
-            runner._wait_close_event(state.control.server_port, row["conn_id"], config.UPSTREAM_TIMEOUT)
-        with state.synthetic_target.lock:
-            observations["target_sessions_remaining"] = len(state.synthetic_target.sessions)
-        if observations["target_sessions_remaining"]:
-            raise ValueError("test target retained sessions after client disconnect")
+            runner._wait_close_event(state.control_port, row["conn_id"], config.READY_TIMEOUT)
+        observations["close_events"] = len(labels)
 
 
 def run(args):
     expected = json.loads(EXPECTED.read_text(encoding="utf-8"))
     output, metadata = _common.prepare("E2", args)
-    metadata["measurement"] = "synthetic_proxy_integration"
+    metadata["measurement"] = "hpsim_proxy_heartbeat_attack"
     samples = []
     lines = []
     notes = (
-        "# E2 synthetic proxy pilot\n\n"
-        "A fresh loopback proxy receives three ordinary GET requests on separate connections. "
-        "A test backend requests a handoff for each and supplies HTTP 400 when a handoff fails. "
-        "All connections remain open until their responses, proxy events and pool state are checked. "
-        "The production heartbeat trigger is outside this pilot. See experiments/expected/e2.json "
-        "and raw.json for expectations and individual observations.\n"
+        "# E2 decoy pool capacity\n\n"
+        "Phase: {}\n\nCode commit: `{}`\n\n"
+        "Each trial starts a fresh hpsim proxy (honeypatched, redact=on) with pool 0, 1 or 2. "
+        "Three connections send request 2 of cases/fixed/attack.json in turn and stay open, "
+        "so earlier decoys stay held. Each response is checked for HTTP status, proxy event "
+        "(handled_by, fork_result), real-secret leaks and the /pool state. "
+        "Expectations are in experiments/expected/e2.json; per-connection fork_result values "
+        "are in raw.json.\n".format(metadata["phase"], metadata["commit"])
     )
 
     def checkpoint():
@@ -78,6 +81,7 @@ def run(args):
                        succeeded=succeeded, failed=len(rows) - succeeded)
             if len(rows) == args.repeat and succeeded == len(rows):
                 row.update(rows[0]["observations"]["totals"])
+                row["leaked"] = rows[0]["observations"]["leaked"]
             summary.append(row)
         metadata["status"] = (
             "complete" if len(samples) == len(SIZES) * args.repeat
@@ -117,7 +121,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", type=int, default=3)
-    parser.add_argument("--phase", choices=("pilot",), default="pilot")
+    parser.add_argument("--phase", choices=("pilot", "main"))
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.repeat < 1:
