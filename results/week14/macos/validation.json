@@ -1,0 +1,165 @@
+{
+  "commit": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+  "checks": {
+    "e1": {
+      "trials": 27,
+      "ok": 27,
+      "requests": 54,
+      "mismatches_vs_expected_json": 0,
+      "metadata": {
+        "phase": "main",
+        "commit_ok": true,
+        "protocol_ok": true,
+        "dirty": false,
+        "errors": 0,
+        "status": "complete",
+        "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+        "python": "3.13.13"
+      }
+    },
+    "e2": {
+      "trials": 9,
+      "ok": 9,
+      "per_trial_decoy_reject": {
+        "pool=0": [
+          [
+            0,
+            3
+          ]
+        ],
+        "pool=1": [
+          [
+            1,
+            2
+          ]
+        ],
+        "pool=2": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "leaked_total": 0,
+      "metadata": {
+        "phase": "main",
+        "commit_ok": true,
+        "protocol_ok": true,
+        "dirty": false,
+        "errors": 0,
+        "status": "complete",
+        "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+        "python": "3.13.13"
+      }
+    },
+    "e3": {
+      "unpatched": {
+        "raw": 33,
+        "warmup": 3,
+        "main": 30,
+        "main_ok": 30,
+        "warmup_failed": 0,
+        "recomputed_matches_csv": true,
+        "median_ms": 0.496
+      },
+      "patched": {
+        "raw": 33,
+        "warmup": 3,
+        "main": 30,
+        "main_ok": 30,
+        "warmup_failed": 0,
+        "recomputed_matches_csv": true,
+        "median_ms": 0.504
+      },
+      "honeypatched": {
+        "raw": 33,
+        "warmup": 3,
+        "main": 30,
+        "main_ok": 30,
+        "warmup_failed": 0,
+        "recomputed_matches_csv": true,
+        "median_ms": 2.057
+      },
+      "metadata": {
+        "phase": "main",
+        "commit_ok": true,
+        "protocol_ok": true,
+        "dirty": false,
+        "errors": 0,
+        "status": "complete",
+        "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+        "python": "3.13.13"
+      }
+    },
+    "e4": {
+      "pool=1": {
+        "raw": 33,
+        "warmup": 3,
+        "main": 30,
+        "main_ok": 30,
+        "warmup_failed": 0,
+        "recomputed_matches_csv": true,
+        "median_ms": 51.329
+      },
+      "metadata": {
+        "phase": "main",
+        "commit_ok": true,
+        "protocol_ok": true,
+        "dirty": false,
+        "errors": 0,
+        "status": "complete",
+        "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+        "python": "3.13.13"
+      }
+    },
+    "regression_suite": {
+      "result": "ALL PASS",
+      "scenarios": 22,
+      "passed": 156,
+      "total": 156
+    },
+    "regression_demo": {
+      "scenarios": 5,
+      "passed": 27,
+      "total": 27,
+      "result": "ALL PASS"
+    },
+    "regression_pytest": "114 passed in 28.19s",
+    "windows_comparison": {
+      "e1_summary_csv_identical": true,
+      "e2_summary_csv_identical": true,
+      "windows_ref": "origin/main b4a3223 results/week14/windows (CRLF stripped before diff)"
+    }
+  },
+  "sha256": {
+    "e1/console.txt": "bbbfaf9e89b5b0727fea758697635e6809aaf86202916d455cdb85790d99cae1",
+    "e1/metadata.json": "0d2aada9538d2d27ac6da1b5da85240d119b1dc2427a2570b30c8cf2695ce87e",
+    "e1/notes.md": "1a74d180ab6b6d67afe16cc2cb7425d3e915549658e2785f9cbc39cf442e0f9d",
+    "e1/raw.json": "53f1534a5ac540bd4bca909dcfdecfa5320931d65bd0cd0147713ca0c1c1d69f",
+    "e1/summary.csv": "ae1b07bbf269ccf71ccaeb3b17ceac00bfd1f245027258f2f8fd0bbd63ebc27b",
+    "e2/console.txt": "20993c480474c623a800d200f77cf12fa83298b705b8a56db671147c4f8f4ba6",
+    "e2/metadata.json": "bda2d7beddb6358f01c80415186ff3224d540527d6ba49f0999b90d0faf77a47",
+    "e2/notes.md": "063d43d2bb20f095eb4346fe2205b0511e302a2a19ad682f2ade90bc6f623e63",
+    "e2/raw.json": "14d3277a489e81a5c8658a85e2f8e9a5f664b5fa56639cbf1523b242881940a9",
+    "e2/summary.csv": "7b0a1f2f2b65ccd14e1ac4c3acd9893ea83172e2f5213a2cc9c4f0a62577d571",
+    "e3/console.txt": "7b6947e24e264e1136092a30904a5862948d1f70492fc224dc2fed89f92d50c2",
+    "e3/metadata.json": "6ac859c698e505bc6dcb18b6aaf6deafd4f1c5aa624a92a1d1790a71fe37fd0a",
+    "e3/notes.md": "a234bc15ace8f55d80fb6a410b5ba7073e5cc0a7f32d0c5ad66d53fa40e36b1d",
+    "e3/raw.json": "64911e56cf958585d042d08b0b6008e1984c487c737e837cf35672553c8cc92f",
+    "e3/summary.csv": "8dbbb6e0b7526abb564f16dda26be4632db8e87a126438734001ef9e79e34089",
+    "e4/console.txt": "980050978647a5024c51d289aae4d38df857c749fc9b68967a8133690875df99",
+    "e4/metadata.json": "7a232ad47285e8f6268b00cdb67c72acc8ec6c2242c3a42d9949cf20403741ea",
+    "e4/notes.md": "6f39caedbc7f7d0fc68b5575dc87869aeecf189438f046c85e1df76900801dac",
+    "e4/raw.json": "e07fadd79c161ec7760862d43603c0b3d926468e5d6448040b6c19433c7c8dbc",
+    "e4/summary.csv": "5f23725aae03949270ff0b64ea5ac3ded1dd2dab7c927f3ef90d4668510e3f3f",
+    "execution/execution.json": "9c7e172fabee0a0d9560706265fec589446cf03d44e6122b52513317240e4372",
+    "regression/demo-console.txt": "f6e5157c3f484a203855d44f1c98391a5224402d16ebe5c028fe85f79f7d0e8c",
+    "regression/demo.json": "9ad44cdaf68ef7ef9d0f6854955865ad40ebe3f5d24157df7df969b8196ae162",
+    "regression/demo.txt": "f6e5157c3f484a203855d44f1c98391a5224402d16ebe5c028fe85f79f7d0e8c",
+    "regression/extra-console.txt": "1760445caa77eda8b882480a84c19c16e6de9fde2ef7682092f85e10520a38d9",
+    "regression/pytest.txt": "c8924ce65e22691d10f21d874527f6df83b61bd7b4145728701960dc92cfca9f",
+    "regression/suite.json": "614d45ab2b3a35c3c25a6f2d61a8084b98bc3024b1b76a9ac4389d4db3d6ac76",
+    "regression/suite.txt": "1760445caa77eda8b882480a84c19c16e6de9fde2ef7682092f85e10520a38d9"
+  },
+  "validator": "scratch script outside the repo: independent E1 comparison against experiments/expected/e1.json, E2 fork_result/status counts, E3/E4 statistics recomputed from raw.json vs summary.csv, metadata hashes"
+}

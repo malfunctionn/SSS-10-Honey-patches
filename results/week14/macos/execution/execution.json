@@ -1,0 +1,30 @@
+{
+  "note": "Times are KST wall clock captured by `date` in the operator shell; experiment UTC start times are in each metadata.json. Commands ran sequentially from a fresh full clone, detached at COMMIT.",
+  "checkout": {
+    "clone": "fresh full clone of origin, then git fetch origin main",
+    "head": "300f0fb2f2049d4fcd64ecdeb57b732cb55171f5",
+    "freeze_manifest_commit": "b4a3223c6db469cc3e20a828883e2fd8ce0f1263",
+    "git_status_before_run": "clean"
+  },
+  "environment": {
+    "os": "macOS 26.6.2 (25G83)",
+    "architecture": "arm64",
+    "cpu": "Apple M4 Pro, 12 logical CPUs (sysctl hw.ncpu)",
+    "memory_bytes": 25769803776,
+    "python": "3.13.13"
+  },
+  "hpsim_processes_before": 0,
+  "steps": [
+    {"kst": "17:59:42", "command": "python3 demo.py", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "after demo", "command": "python3 -m pytest -q -p no:cacheprovider", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "after pytest", "command": "python3 -m hpsim.cli suite cases/extra --out results/week14/macos/regression", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "18:01:22", "command": "(operator shell quoting error) python3 was given the whole E1/E2 argument string as one file name", "exit": 2, "hpsim_processes_after": 0, "effect": "python3 could not open the file; no experiment code ran and no output directory was created (ls showed only regression/ before the next step). Not a measurement attempt."},
+    {"kst": "18:01:26", "command": "python3 experiments/e1_redaction.py --phase main --repeat 3 --out results/week14/macos/e1", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "18:01:46", "command": "python3 experiments/e2_pool.py --phase main --repeat 3 --out results/week14/macos/e2", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "18:01:56", "command": "python3 experiments/e3_latency.py --phase main --warmup 3 --n 30 --out results/week14/macos/e3", "exit": 0, "hpsim_processes_after": 0},
+    {"kst": "18:03:01", "command": "python3 experiments/e4_recycle.py --phase main --warmup 3 --n 30 --out results/week14/macos/e4", "exit": 0, "hpsim_processes_after": 0}
+  ],
+  "finished_kst": "18:03:25",
+  "reruns": 0,
+  "results_demo_files": "demo.py rewrote tracked results/demo.json and results/demo.txt in the measurement clone (outside the experiments' dirty check paths). Copies are in regression/demo.json and regression/demo.txt; the clone's tracked files were not committed."
+}

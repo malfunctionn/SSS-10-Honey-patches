@@ -1,0 +1,2510 @@
+[
+  {
+    "condition": "pool=1",
+    "attempt": 1,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 4.364417007309385,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.6,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.181874995585531,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.18462500104215,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 2,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.963250008178875,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1888329938519746,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 49.28020900115371,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 3,
+    "is_warmup": true,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.214917000150308,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.6,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.215666012489237,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.90662499808241,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 1,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.417875006562099,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.332124990061857,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.73366700182669,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 2,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.8345830069156364,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.3,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2989589924691245,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.513375001377426,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 3,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.145708004012704,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.6,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.4040420103119686,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.1,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.92416699335445,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 4,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.9683340108022094,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2579999931622297,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 49.801957997260615,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 5,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.988082997035235,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2991250007180497,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.45570799848065,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 6,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.0018749966984615,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2627910075243562,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.449875001912005,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 7,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.814167004544288,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.3,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1577920124400407,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.18954100564588,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 8,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.1823750032344833,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.6,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2617500071646646,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.065041003515944,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 9,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.92941699444782,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.304333000211045,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.077500004088506,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 10,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.9102080006850883,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.3720000026514754,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.1,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.935625011334196,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 11,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.0064169986872002,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1879169944440946,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.13695800921414,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 12,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.9230420041130856,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.324749992112629,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.07904199778568,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 13,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.954707990284078,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.3592920042574406,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.1,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.67708299611695,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 14,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.916708996053785,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.316749989404343,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.23791701043956,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 15,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.970083005493507,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.189708990044892,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.05204200663138,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 16,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.0724999960511923,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.5,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2181669919518754,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.183874991489574,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 17,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.965209001558833,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.340499995625578,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.69066600501537,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 18,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.063334006583318,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.5,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.310416995896958,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.1,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.27374999958556,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 19,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.2332080008927733,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.7,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.3480410018237308,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.1,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.13854199973866,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 20,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.9073750047245994,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2603750112466514,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.15195901109837,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 21,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.8952919965377077,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1289580035954714,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 47.6614169892855,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 22,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.8727500030072406,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.308124996488914,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.810000000637956,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 23,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.933791998657398,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.3,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.3312499979510903,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.95866700867191,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 24,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.8697079978883266,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.3,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2367089986801147,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 49.03683299198747,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 25,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.99091701162979,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1754579938715324,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 49.663666999549605,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 26,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.97054200200364,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.2657499939668924,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.753959007328376,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 27,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.0544579931301996,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.5,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.1949590009171516,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 49.4979590002913,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 28,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.8959159972146153,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.273250007419847,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 52.50937500386499,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 29,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.947333996417001,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.4,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.197499998146668,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 1.9,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 50.63745799998287,
+    "error": null
+  },
+  {
+    "condition": "pool=1",
+    "attempt": 30,
+    "is_warmup": false,
+    "ok": true,
+    "observations": {
+      "input": {
+        "case": "cases/fixed/attack.json",
+        "request": 2
+      },
+      "request": {
+        "conn_id": "c1",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 3.119500004686415,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c1",
+          "elapsed_ms": 2.5,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 4,
+          "seq": 1,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "before": [
+        {
+          "name": "decoy-1",
+          "state": "running"
+        }
+      ],
+      "last_status": [
+        {
+          "name": "decoy-1",
+          "state": "available"
+        }
+      ],
+      "proxy_close_event": true,
+      "verification": {
+        "conn_id": "c2",
+        "status": 200,
+        "body_len": 64,
+        "closed": false,
+        "ms": 2.3684170009801164,
+        "event": {
+          "backend": "decoy-1",
+          "body_len": 64,
+          "conn_id": "c2",
+          "elapsed_ms": 2.0,
+          "fork_result": "ok",
+          "forked": true,
+          "handled_by": "decoy",
+          "method": "POST",
+          "path": "/heartbeat",
+          "redacted": 5,
+          "seq": 3,
+          "status": 200,
+          "type": "request"
+        },
+        "leaked": 0,
+        "kept_open": true
+      },
+      "replacement_serves": true
+    },
+    "elapsed_ms": 51.42074999457691,
+    "error": null
+  }
+]
