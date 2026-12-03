@@ -125,7 +125,7 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 
 - AI 작성: Claude Code (Claude Opus 5.5)가 원논문 PDF 텍스트를 추출해 해당 절을 찾고 이 문서 전체 초안을 작성했다. 작업 지시는 `docs/week14/prompts/C.md`.
 - 에이전트 실행: `git fetch`, FREEZE.md 상태 확인, 원논문 PDF 텍스트 추출, `src/hpsim/honeypatch.py`의 `hp_fork` 확인, 로컬 Python 버전 확인. PR #14의 E2·E4 pilot 시험 실행과 pytest(109 passed)는 저장소에 결과를 넣지 않았다. 본측정(2026-12-03 17:59~18:03 KST): GitHub 전체 clone, 동결 커밋 checkout, 회귀검증·E1~E4 명령 실행, 프로세스 수 확인, 결과 독립 검증(validation.json), Windows와 E1·E2 비교, `results/week14/macos/NOTES.md`와 이 문서의 결과 절 작성.
-- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 그 외 항목(E4 등 도구 실행 결과, 본측정 결과)은 사람 확인 미기록
+- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 같은 날 18:10 C 담당자가 macOS 본측정의 `results/week14/macos/NOTES.md` 수치를 각 실험의 raw 원자료와 직접 대조했다. 그 외 항목(PR #14의 E4 pilot 등)은 사람 확인 미기록
 - 채택·수정: 13주차 C19의 `[확인 필요]`를 원논문 2.2절·7절로 대체 제안. C18 근거 절을 3절·4.2절로 구체화.
 
 ### 작업·검증 타임테이블 (KST)
@@ -142,6 +142,7 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 | 12-03 16:58 | 사람 직접 확인 | E2 pilot 직접 실행, 0/3·1/2·2/1 모두 OK | 출력은 저장소 밖 |
 | 12-03 17:59~18:03 | 에이전트 실행 | macOS 회귀검증·E1~E4 본측정 (동결 커밋 `300f0fb`, 재실행 없음) | `results/week14/macos/execution/execution.json` |
 | 12-03 18:01:22 | 에이전트 실행 오류 | 셸 인용 오류로 E1·E2 명령이 파일을 찾지 못하고 종료(코드 2). 실험 코드 미실행, 출력 없음. 측정 시도 아님 | 같은 파일 |
+| 12-03 18:10 | 사람 직접 확인 | 본측정 NOTES.md 수치를 raw 원자료와 대조 | `results/week14/macos/NOTES.md` |
 
 ## 작성자가 보고서에 쓸 수 있는 문장
 
@@ -154,8 +155,7 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 
 ## 누락과 다음 확인
 
-- macOS 본측정 결과의 사람 직접 검토: 미기록. C 담당자가 NOTES.md 수치를 raw와 대조하면 시각과 함께 기록
 - 실행 환경 부하 격리는 하지 않았다(다른 앱 실행 여부 미확인)
 - 원논문 7절이 인용한 참고문헌 [24], [25], [49], [58]은 읽지 않았다. 완화 논거를 보고서에 쓰려면 원문 확인 필요
 - C19의 지연 원인 분해(재전송, 제어 호출, 스냅샷, 로그)는 측정 계획에 없다. 원인은 추정으로 남는다
-- 사람 검토: 원논문 근거는 C 담당자 확인 완료(2026-12-03). 본측정 결과는 확인 필요
+- 사람 검토: 원논문 근거(16:54)와 본측정 NOTES.md 수치의 raw 대조(18:10)는 C 담당자 확인 완료(2026-12-03). 실험 metadata의 `human_review: not_recorded`는 실험기가 실행 시점에 쓴 값이라 원자료를 고치지 않았고, 사람 확인은 이 문서와 NOTES.md에 기록한다

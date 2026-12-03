@@ -72,4 +72,4 @@ E4 구간은 running 슬롯 확인 뒤 클라이언트 close 직전부터 같은
 
 [validation.json](validation.json)에 검증 결과와 이 폴더 파일들의 SHA-256 목록이 있다. 검증 스크립트는 저장소 밖 임시 스크립트이며, 확인 항목은 E1 기대값 직접 대조, E2 fork_result·status 집계, E3·E4 통계 재계산, metadata의 phase·COMMIT·PROTOCOL·dirty·errors·status다. JSON·CSV 관측값은 수정하지 않았다.
 
-Claude Code(Claude Opus 5.5)가 C 담당자의 요청으로 clone, 명령 실행, 출력 검증, 이 문서 작성을 했다. 사람의 직접 실행과 결과 검토는 이 문서에서 주장하지 않는다.
+Claude Code(Claude Opus 5.5)가 C 담당자의 요청으로 clone, 명령 실행, 출력 검증, 이 문서 작성을 했다. 본측정 명령은 사람이 직접 실행하지 않았다. 2026-12-03 18:10 KST에 C 담당자가 이 문서의 수치를 각 실험의 raw 원자료와 직접 대조했다. 각 metadata.json의 `human_review: not_recorded`는 실행 시점에 실험기가 쓴 값이며 원자료라서 고치지 않았다.
