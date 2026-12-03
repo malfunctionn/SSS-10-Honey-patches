@@ -1,80 +1,62 @@
-"""Loopback integration fixture for the E2 and E4 pilots."""
-from contextlib import ExitStack, contextmanager
+"""Real-proxy driver shared by E2 and E4.
+
+Starts `hpsim.proxy` as a child process (same as runner.run_mode) and sends the
+over-read heartbeat from cases/fixed/attack.json (request 2), so the fork goes
+through the production target, /fork/acquire, /fork/restore and replay path.
+"""
+from contextlib import contextmanager
 import http.client
-import json
-from threading import Thread
+from pathlib import Path
 
-from hpsim import config, honeypatch, proxy, runner
-from hpsim.memory import Heap
-from hpsim.pool import Pool
+from hpsim import config, proc, runner
 
-
-class SyntheticTarget(proxy.QuietHandler):
-    """Hand off an ordinary test connection with an initially empty heap."""
-
-    def do_GET(self):
-        if self.path != "/index.html":
-            self.send_plain(404, b"", "text/plain")
-            return
-        state = self.server.target_state
-        session = honeypatch.hp_init(state, self.headers["X-HP-Conn"])
-        try:
-            honeypatch.hp_fork(state, session)
-        except honeypatch.SessionForked:
-            self.send_response(204)
-            self.send_header("X-HP-Forked", "1")
-            self.end_headers()
-            return
-        self.send_plain(400, config.REJECT_BODY, "text/plain")
-
-    def do_POST(self):
-        if self.path != "/_hp/close":
-            self.close_connection = True
-            self.send_plain(404, b"", "text/plain")
-            return
-        body = self.rfile.read(int(self.headers["Content-Length"]))
-        conn_id = json.loads(body)["conn_id"]
-        honeypatch.terminate(self.server.target_state, conn_id)
-        self.send_plain(200, b"", "text/plain")
+ROOT = Path(__file__).resolve().parents[1]
+ATTACK_CASE = "cases/fixed/attack.json"
+ATTACK_STEP = 2  # 1-based request index: {"payload": "hi", "len": 64}
 
 
-def serve(stack, server):
-    stack.callback(server.server_close)
-    thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True)
-    thread.start()
-    stack.callback(server.shutdown)
+def attack_step():
+    steps = runner.request_steps(runner.load_scenario(ROOT / ATTACK_CASE)["steps"])
+    step = steps[ATTACK_STEP - 1]
+    return {"method": step["method"], "path": step["path"], "body": step["body"]}
+
+
+class RunningProxy:
+    def __init__(self, child, info):
+        self.child = child
+        self.public_port = int(info["public_port"])
+        self.control_port = int(info["control_port"])
+        self.seen = set()
+        self.conn_ids = []
 
 
 @contextmanager
 def running_proxy(size, mode="honeypatched", redact="on"):
-    state = proxy.ProxyState(mode, redact, config.IDLE_TIMEOUT, config.SESSION_TIMEOUT)
-    with ExitStack() as stack:
-        state.control = proxy.make_server(proxy.ControlHandler, state)
-        serve(stack, state.control)
-        target = proxy.make_server(SyntheticTarget, state)
-        target.target_state = honeypatch.ServerState(
-            "target", mode, redact, "fixture", state.control.server_port, Heap()
-        )
-        state.synthetic_target = target.target_state
-        serve(stack, target)
-        state.target_port = target.server_port
-        state.pool = Pool(size, ["--mode", mode, "--redact", redact])
-        stack.callback(state.pool.close)
-        state.public = proxy.make_server(proxy.PublicHandler, state)
-        serve(stack, state.public)
+    options = {"pool": size, "redact": redact}
+    child, info = proc.spawn("hpsim.proxy", runner.proxy_args(mode, options))
+    state = RunningProxy(child, info)
+    try:
         yield state
+    finally:
+        proc.stop(child, shutdown=lambda: runner.control_call(state.control_port, "POST", "/shutdown"))
 
 
 def client(state):
-    return http.client.HTTPConnection(proxy.HOST, state.public.server_port,
-                                      timeout=config.UPSTREAM_TIMEOUT)
+    return http.client.HTTPConnection(runner.HOST, state.public_port, timeout=config.READY_TIMEOUT)
 
 
-def request(state, connection, conn_id, observation):
-    response = runner.send_request(connection, {"method": "GET", "path": "/index.html"})
-    observation.update(conn_id=conn_id, status=response["status"])
-    # The proxy publishes the event just after sending the response.
+def attack(state, connection, observation):
+    """Send the attack on `connection`; the proxy numbers connections c1, c2, ... in open order."""
+    conn_id = "c{}".format(len(state.conn_ids) + 1)
+    state.conn_ids.append(conn_id)
+    response = runner.send_request(connection, attack_step())
+    observation.update(conn_id=conn_id, status=response["status"], body_len=response["body_len"],
+                       closed=response["closed"], ms=response["ms"])
     observation["event"] = runner._new_request_event(
-        state.control.server_port, conn_id, set(), runner.EVENT_WAIT
+        state.control_port, conn_id, state.seen, 0.5 if response["closed"] else runner.EVENT_WAIT
     )
-    observation["kept_open"] = connection.sock is not None
+    # Count real secrets other than the attacker's own session token (spec 10.2).
+    secrets = runner.secrets_for(conn_id, list(state.conn_ids), runner.static_secrets())
+    observation["leaked"] = runner.count_leaked(response["body"], secrets)
+    observation["kept_open"] = not response["closed"] and connection.sock is not None
+    return observation
