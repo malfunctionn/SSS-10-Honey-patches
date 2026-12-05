@@ -4,6 +4,17 @@ Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프
 
 구현 명세: [docs/SPEC.md](docs/SPEC.md)
 
+## 최종보고서 작성 안내 (2026-12-05)
+
+Windows·Mac 본측정과 양 OS 대조를 완료했다. 보고서 PDF는 아직 작성 전이다.
+
+- [Antigravity에서 neon에 전달할 전체 지시문](docs/report_context/ANTIGRAVITY_PROMPT.md)
+- [보고서용 내용·출처 취합](docs/report_context/REPORT_BRIEF.md)
+- [양 OS 실험 표와 독립 검증](results/week14/cross_os/README.md)
+- [강의 최종보고서·제출 조건](docs/week14/FINAL_REPORT_REQUIREMENTS.md)
+- 최종 PDF 위치: `report/final_report.pdf`
+
+
 ## 실행
 
 준비: Python 3.9 이상. 추가 설치는 없습니다.
@@ -160,7 +171,7 @@ report/                 사용자가 작성할 final_report.pdf
 업무 분장은 [docs/week14/PLAN.md](docs/week14/PLAN.md), 실험 규칙은 [PROTOCOL.md](docs/week14/PROTOCOL.md)에 있다.
 각 역할의 [LLM 지시문](docs/week14/prompts/)으로 실험 도구와 보고서 근거를 준비한다.
 팀원은 [docs/report_context/](docs/report_context/)에 자기 역할의 근거를 올리고, 사용자가 마지막에 최종보고서를 작성한다.
-본측정은 [FREEZE.md](docs/week14/FREEZE.md)가 READY가 된 뒤 시작한다. 현재 계획 파일은 본측정 완료 기록이 아니다.
+양 OS 본측정은 [FREEZE.md](docs/week14/FREEZE.md)의 같은 동결 커밋에서 완료했다. 최종 수치와 대조는 [양 OS 취합](results/week14/cross_os/README.md)에 있다.
 
 ## 14주차 구조 전환 안내
 
@@ -178,7 +189,7 @@ Mac에서는 py 대신 python3를 쓴다. 13주차 20개 추가 시나리오 144
 
 ## 팀원 시작 안내
 
-D의 구조 변경과 E3 준비가 main에 반영됐다. A·B는 최신 main을 받아 새 작업 브랜치에서 시작한다. C는 원논문 근거를 검토한 뒤 도구 동결을 기다려 Mac 본측정을 한다.
+구조 변경과 E1~E4 도구 통합, 코드 동결, 양 OS 본측정을 완료했다. 현재 작업은 취합 자료를 이용한 최종보고서 작성이다.
 
 - A: [새 경로 기준 E1 지시문](docs/week14/prompts/A.md)
 - B: [새 경로 기준 E2·E4 지시문](docs/week14/prompts/B.md)
@@ -186,16 +197,16 @@ D의 구조 변경과 E3 준비가 main에 반영됐다. A·B는 최신 main을 
 - 공통 도구: [experiments/README.md](experiments/README.md)
 - 현재 근거: [docs/report_context/INDEX.md](docs/report_context/INDEX.md)
 
-E3 pilot 9회는 실행기 확인용이다. A·B 도구가 모이기 전 FREEZE.md를 READY로 바꾸지 않는다. 최종보고서는 사용자가 마지막에 작성한다.
+E3 pilot 9회는 실행기 확인용으로 보존한다. 본측정 대표값은 양 OS의 phase=main 결과를 사용한다.
 
 ## 2026-12-03 본측정 시작 준비 완료
 
 E1~E4 도구가 모두 통합됐고 D 회귀검증 후 [FREEZE.md](docs/week14/FREEZE.md)를 READY로 확정했다. 정확한 코드·프로토콜 전체 해시와 실행 순서는 해당 문서를 따른다. 로컬 FREEZE가 WAITING인 지정 코드 체크아웃도 origin/main의 커밋된 선언을 읽도록 지원한다.
 
-[실험기 안내](experiments/README.md)의 예정 문구를 갱신했고, [근거 색인](docs/report_context/INDEX.md)에 A·B·C 자료와 C18·C19 원문 근거를 연결했다. 과거 결과는 날짜별 보완을 덧붙여 보존했다. 이번 준비 검증은 본측정이 아니며 C의 Mac, D의 Windows 전체 본측정은 다음 단계다.
+[실험기 안내](experiments/README.md)의 예정 문구를 갱신했고, [근거 색인](docs/report_context/INDEX.md)에 A·B·C 자료와 C18·C19 원문 근거를 연결했다. 과거 결과는 날짜별 보완을 덧붙여 보존했다. 이 준비 검증 이후 C Mac과 D Windows 전체 본측정을 완료했다. 준비 검증 자체를 본측정 수치로 사용하지 않는다.
 
 ## 2026-12-03 Windows 본측정 완료
 
 동결 코드 `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5`에서 Windows 11·Python 3.14.3으로 회귀검증과 E1~E4 본측정을 순차 실행했다. pytest 114 passed, demo 27/27, extra 156/156이다. E1은 27/27, E2는 9/9, E3는 각 모드 30/30, E4는 30/30 성공했다. E3·E4의 예열 원자료도 보존했다.
 
-환경·명령·관측값·해석은 [Windows 본측정 기록](results/week14/windows/NOTES.md), 원자료와 CSV는 [결과 폴더](results/week14/windows/), 보고서 근거는 [INDEX](docs/report_context/INDEX.md)에 있다. Mac 본측정과 최종보고서는 별도 작업이다.
+환경·명령·관측값·해석은 [Windows 본측정 기록](results/week14/windows/NOTES.md), 원자료와 CSV는 [결과 폴더](results/week14/windows/), 보고서 근거는 [INDEX](docs/report_context/INDEX.md)에 있다. Mac 본측정도 PR #17로 완료됐다. 양 OS 취합을 바탕으로 최종보고서를 작성한다.
