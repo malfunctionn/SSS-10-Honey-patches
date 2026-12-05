@@ -1,5 +1,7 @@
 # C 역할 LLM 작업 지시문
 
+> 초기 구현·실험 준비 당시 지시문이다. 현재는 양 OS 본측정·근거 취합 완료이며 최종보고서 작업은 [Antigravity 인계 지시문](../../report_context/ANTIGRAVITY_PROMPT.md)을 사용한다.
+
 아래 전체를 복사해 해당 역할의 LLM에 전달한다.
 
 ```text

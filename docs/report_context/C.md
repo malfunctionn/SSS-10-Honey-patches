@@ -6,7 +6,7 @@
 
 - 역할: C (macOS E1~E4 본측정, 회귀검증·종료 프로세스 확인, C18·C19 원논문 근거 검토)
 - 소유 파일: `results/week14/macos/`, `docs/report_context/C.md`
-- 브랜치: `week14-c-macos`. PR #13(원논문 검토와 대기 사유), 이후 같은 브랜치로 본측정 결과 PR.
+- 브랜치: `week14-c-macos`. PR #13(원논문 검토와 당시 대기 사유), PR #17(macOS 본측정 및 사람 대조 기록) 모두 main 반영 완료.
 - B 소유 E2·E4 도구의 본측정 준비 수정: B 동의를 받아 C가 수행 (브랜치 `week14-c-b-tools-main`, PR #14). `--phase main` 허용, 실제 `hpsim.proxy`와 `cases/fixed/attack.json` ② 공격 사용. 상세는 [B.md](B.md)의 「C의 도구 수정」.
 - 다른 역할과 구분: E1 도구는 A, E2·E4 도구는 B, E3 도구와 FREEZE는 D가 소유한다. C는 그 도구를 수정하지 않고 실행만 한다. `src/hpsim/proxy.py`는 수정하지 않았다.
 

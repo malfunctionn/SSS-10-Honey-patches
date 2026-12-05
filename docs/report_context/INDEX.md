@@ -1,50 +1,51 @@
 # 최종보고서 근거 색인
 
-2026-12-03 기준 A·B 도구와 C 원논문 검토가 들어왔다. D의 회귀검증을 거쳐 본측정 시작을 허용했다. D의 Windows E1~E4 본측정이 완료됐으며, 이 갱신 시점 origin/main에는 C의 Mac 본측정 결과가 없다.
+2026-12-05 기준 실험 도구 통합·코드 동결·Windows·Mac E1~E4 본측정과 양 OS 근거 취합을 완료했다. 최종보고서 PDF는 아직 작성하지 않았다.
 
-| 항목 | 기준 |
+| 항목 | 근거 |
 |---|---|
-| 통합 확인 시작점 | 230f487 (PR #12·#13·#14 반영) |
-| 본측정 코드 COMMIT | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` |
-| 프로토콜 COMMIT | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` |
-| 선언과 실행 순서 | [FREEZE.md](../week14/FREEZE.md), READY |
-| D Windows 본측정 | [Windows NOTES](../../results/week14/windows/NOTES.md), [검증·파일 해시](../../results/week14/windows/validation.json) |
-| D 준비 검증 | [readiness NOTES](../../results/week14/readiness/20261203/NOTES.md) |
+| 실제 측정 코드·프로토콜 | `300f0fb2f2049d4fcd64ecdeb57b732cb55171f5` |
+| 취합 시 원자료 기준 main | `42e916f59fba00c1bfc4759037148abada5a494e` (Mac PR #17 포함) |
+| 동결과 재현 절차 | [FREEZE](../week14/FREEZE.md), [PROTOCOL](../week14/PROTOCOL.md) |
+| Windows 본측정 | [NOTES](../../results/week14/windows/NOTES.md), [validation](../../results/week14/windows/validation.json), PR #16 |
+| Mac 본측정 | [NOTES](../../results/week14/macos/NOTES.md), [validation](../../results/week14/macos/validation.json), PR #17 |
+| 양 OS 대조 | [cross_os](../../results/week14/cross_os/README.md), [독립 검증 JSON](../../results/week14/cross_os/verification.json) |
+| 보고서 내용과 출처 지도 | [REPORT_BRIEF](REPORT_BRIEF.md) |
+| Antigravity neon 인계 | [복사할 전체 지시문](ANTIGRAVITY_PROMPT.md) |
+| 강의 최종 요구사항 | [FINAL_REPORT_REQUIREMENTS](../week14/FINAL_REPORT_REQUIREMENTS.md) |
 
-## 역할별 근거
+## 역할별 기록
 
-| 역할 | 문서 | 현재 사용할 근거와 남은 일 |
+| 역할 | 문서 | 사용할 근거 |
 |---|---|---|
-| A | [A.md](A.md) | E1 사전 기대값·WSL pilot. 공식 양 OS 본측정과 구분 |
-| B | [B.md](B.md) | E2·E4 설계와 pilot 이력. PR #14의 C 보완 이후 실제 프록시 기반 결과를 사용 |
-| C | [C.md](C.md) | C18·C19 원문 근거 검토와 사람 확인 기록. Mac 본측정은 이번 READY 뒤 진행 |
-| D | [D.md](D.md) | 구조·E3 pilot·동결 준비와 Windows E1~E4 본측정 완료. Mac 결과 도착 후 결정적 관측값 대조 |
+| A | [A.md](A.md) | E1 기대값·실험기, WSL pilot 및 양 OS 본측정 취합 |
+| B | [B.md](B.md) | E2·E4 도구·pilot 이력, 실제 프록시 본측정과 측정 구간 |
+| C | [C.md](C.md) | Mac 전체 본측정, C18·C19 원문 근거, 사람의 원자료 대조 기록 |
+| D | [D.md](D.md) | 구조 전환·E3·동결·Windows 본측정, 양 OS 원자료 대조·색인 |
 
-## C18과 C19의 최종보고서 반영
+## 핵심 검증
 
-C가 2026-12-03 원문을 직접 읽고 판단에 동의했다고 C.md에 기록했다. 이번 취합에서 원문을 다시 읽었다고 주장하지 않는다.
+양 OS 모두 pytest 114 passed, demo 27/27, extra 22종 156/156이다. E1 각 27/27, E2 각 9/9, E3 mode별 30/30, E4 각 30/30 성공했다. E3 원자료 99개와 E4 원자료 33개에 예열을 보존했다. 실패 0회다. E1·E2 CSV는 동일하며 demo·suite는 ms를 제외하면 SAME이다.
 
-- C18: 3절의 연결별 hp_init·반납 조건·프록시 무상태와 4.2절 라우팅을 근거로 PAPER를 유지한다. 새 연결 이탈을 원논문이 명시적인 한계로 선언한 것은 아니며 설계에서 도출한 판단이다.
-- C19: 타이밍 탐지 채널의 범주는 원논문 2.2절 요구사항 2와 7절 Deception에 근거가 있다. 해당 범주의 PAPER 분류를 사용할 수 있다.
-- 우리 로컬 구현에서 측정한 지연의 크기와 원인은 구현상 관찰로 분리한다. 재전송·제어 호출·로그·복원의 기여를 따로 측정하지 않았으며 실제 공격자의 판별 성공률도 측정하지 않았다.
-- 로컬 루프백에서도 스케줄링 등의 잡음은 있을 수 있다. C.md의 네트워크 잡음 설명을 모든 측정 잡음이 없다는 뜻으로 확대하지 않는다.
-- 과거 [counterexamples.md](../../results/counterexamples.md) 표는 13주차 기록으로 보존하고, 아래쪽 2026-12-03 보완 절을 최신 근거로 읽는다.
+| OS | 실험·조건 | 성공/시도 | 중앙값(ms) | 표본 표준편차(ms) | 최소~최대(ms) | IQR(ms) |
+|---|---|---:|---:|---:|---:|---:|
+| Windows | E3 unpatched | 30/30 | 13.307 | 8.562 | 2.171~26.953 | 14.301 |
+| Windows | E3 patched | 30/30 | 13.190 | 7.887 | 1.998~26.910 | 13.469 |
+| Windows | E3 honeypatched | 30/30 | 34.290 | 17.648 | 9.600~74.383 | 23.376 |
+| Windows | E4 pool=1 | 30/30 | 375.837 | 20.217 | 333.094~446.262 | 20.598 |
+| macOS | E3 unpatched | 30/30 | 0.496 | 0.051 | 0.417~0.648 | 0.067 |
+| macOS | E3 patched | 30/30 | 0.504 | 0.068 | 0.441~0.835 | 0.044 |
+| macOS | E3 honeypatched | 30/30 | 2.057 | 0.073 | 1.870~2.168 | 0.106 |
+| macOS | E4 pool=1 | 30/30 | 51.329 | 1.147 | 47.661~52.509 | 1.442 |
 
-## 자료 구분
+시간 표는 OS별 관찰이며 OS 성능 우열을 뜻하지 않는다. E3는 공격 요청 시작부터 본문 수신까지, E4는 연결 종료 직전부터 같은 슬롯 available 관측까지다. E4를 순수 기동 시간으로 쓰지 않는다.
 
-13주차 결과는 results/after와 그 아래 macos, 14주차 준비 검증은 results/week14/readiness, 예비측정은 results/week14/pilot이다. Windows 본측정은 results/week14/windows의 E1~E4 폴더에 있다. Mac 본측정은 C가 results/week14/macos에 별도로 추가한다. 준비 검증이나 pilot을 본측정으로 사용하지 않는다.
+## 반례·원논문 근거·확인 범위
 
-공식 결과가 모이면 D가 이 색인을 갱신하고 사용자가 최종보고서를 작성한다. 현재 최종보고서와 개인 회고는 작성하지 않았다.
+C18은 원논문 3절·4.2절의 연결 단위 설계에서 도출한 PAPER 판단이다. 원논문이 새 연결 이탈을 한계로 명시했다고 쓰지 않는다. C19의 타이밍 탐지 채널 범주는 원논문 2.2절 요구사항 2·7절 Deception에 근거가 있으며, 로컬 지연의 크기와 원인은 별도 구현상 관찰이다. 기여 분해·공격자 판별 성공률은 미측정이다. C의 원문 직접 확인 기록을 출처로 사용하며 이번 취합이 새 원문 검토는 아니다.
 
-## Windows 본측정 요약
+13주차 [반례 기록](../../results/counterexamples.md)의 표와 수치는 보존하고 아래 2026-12-03 보완 절을 함께 읽는다. C14는 수정 전 증거가 없어 전후 실측 비교로 쓰지 않는다. 작은 풀의 용량 부족(SCOPE)과 조회·재생성 미구현(BUG)을 구분한다.
 
-회귀검증은 pytest 114 passed, demo 27/27, extra 156/156이다. E1은 27/27, E2는 9/9 성공했다. E3는 mode별 본측정 30/30, E4는 30/30 성공했고 예열을 원자료에 보존했다.
+13주차 results/bench와 14주차 pilot, readiness는 본측정 대표값에 섞지 않는다. 13주차 extra 20종·144판정과 현재 extra 22종·156판정의 차이는 freed_session 두 파일을 extra로 옮긴 데서 왔다. [MIGRATION](../week14/MIGRATION.json)에 25개 JSON의 바이트 보존 기록이 있다.
 
-| 실험·조건 | 본측정 성공/시도 | 중앙값(ms) | 표본 표준편차(ms) | 최소~최대(ms) | IQR(ms) |
-|---|---:|---:|---:|---:|---:|
-| E3 unpatched | 30/30 | 13.307 | 8.562 | 2.171~26.953 | 14.301 |
-| E3 patched | 30/30 | 13.190 | 7.887 | 1.998~26.910 | 13.469 |
-| E3 honeypatched | 30/30 | 34.290 | 17.648 | 9.600~74.383 | 23.376 |
-| E4 pool=1 | 30/30 | 375.837 | 20.217 | 333.094~446.262 | 20.598 |
-
-위 값은 Windows 로컬 구현의 관측값이다. Mac과 시간 우열을 비교하거나 공격자의 미끼 탐지 성공률을 추론하지 않는다. E4는 연결 종료부터 같은 슬롯 available 관측까지의 전체 구간이다. 최종보고서는 사용자가 작성한다.
+AI 작성·에이전트 실행·사람 직접 확인을 구분한다. C의 Mac 원자료 대조는 2026-12-03 18:10 KST 기록이 있고 Windows 사람 직접 확인은 미기록이다. 최종보고서 작성과 GitHub 업로드 뒤 팀장은 저장소 링크와 본인 회고, 팀원은 본인 회고를 사이버캠퍼스에 제출한다. 개인 회고는 저장소에 넣지 않는다.
