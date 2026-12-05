@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="146" viewBox="0 0 760 146">
+<rect x="0" y="0" width="760" height="146" fill="#ffffff"/>
+<rect x="2" y="2" width="372" height="142" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="14" y="20" font-family="Malgun Gothic, sans-serif" font-size="10.6" font-weight="bold" fill="#0f172a">(a) Windows 11 · Python 3.14.3 (E4 본측정)</text>
+<text x="14" y="33" font-family="Malgun Gothic, sans-serif" font-size="8.1" fill="#475569">pool=1, n=30 (예열 3회 제외·보존, 실패 0, 10ms 폴링 포함)</text>
+<line x1="84.0" y1="44" x2="84.0" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="84.0" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">320</text>
+<line x1="123.1" y1="44" x2="123.1" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="123.1" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">340</text>
+<line x1="162.3" y1="44" x2="162.3" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="162.3" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">360</text>
+<line x1="201.4" y1="44" x2="201.4" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="201.4" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">380</text>
+<line x1="240.6" y1="44" x2="240.6" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="240.6" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">400</text>
+<line x1="279.7" y1="44" x2="279.7" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="279.7" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">420</text>
+<line x1="318.9" y1="44" x2="318.9" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="318.9" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">440</text>
+<line x1="358.0" y1="44" x2="358.0" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="358.0" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">460</text>
+<line x1="84" y1="112" x2="358" y2="112" stroke="#334155" stroke-width="1"/>
+<text x="221.0" y="138" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="8.2" fill="#334155">close 직전 ~ available 관측 (ms, OS별 독립 축)</text>
+<text x="76" y="75.0" text-anchor="end" font-family="Consolas, monospace" font-size="8.8" font-weight="bold" fill="#0f172a">pool=1</text>
+<text x="76" y="87.0" text-anchor="end" font-family="Consolas, monospace" font-size="7.6" fill="#475569">med 375.837</text>
+<line x1="109.6" y1="78.0" x2="331.1" y2="78.0" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="109.6" y1="71.0" x2="109.6" y2="85.0" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="331.1" y1="71.0" x2="331.1" y2="85.0" stroke="#0f766e" stroke-width="1.4"/>
+<rect x="175.9" y="66.0" width="40.3" height="24" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="193.3" y1="65.0" x2="193.3" y2="91.0" stroke="#0f172a" stroke-width="2.2"/>
+<circle cx="109.6" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="110.7" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="156.0" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="156.8" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="157.1" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="170.8" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="171.2" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="175.9" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="177.9" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="179.2" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="186.8" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="186.9" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="187.9" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="190.7" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="190.9" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="195.7" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="195.9" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="207.8" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="209.6" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="212.0" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="213.3" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="216.2" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="216.3" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="216.5" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="217.4" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="219.2" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="221.9" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="222.5" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="224.4" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="331.1" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<text x="109.6" y="62.0" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#475569">333.1</text>
+<text x="331.1" y="62.0" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#475569">446.3</text>
+<rect x="386" y="2" width="372" height="142" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="398" y="20" font-family="Malgun Gothic, sans-serif" font-size="10.6" font-weight="bold" fill="#0f172a">(b) macOS 26.6.2 · Python 3.13.13 (E4 본측정)</text>
+<text x="398" y="33" font-family="Malgun Gothic, sans-serif" font-size="8.1" fill="#475569">pool=1, n=30 (예열 3회 제외·보존, 실패 0, 10ms 폴링 포함)</text>
+<line x1="468.0" y1="44" x2="468.0" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="468.0" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">46</text>
+<line x1="536.5" y1="44" x2="536.5" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="536.5" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">48</text>
+<line x1="605.0" y1="44" x2="605.0" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="605.0" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">50</text>
+<line x1="673.5" y1="44" x2="673.5" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="673.5" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">52</text>
+<line x1="742.0" y1="44" x2="742.0" y2="112" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="742.0" y="124" text-anchor="middle" font-family="Consolas, monospace" font-size="8.1" fill="#475569">54</text>
+<line x1="468" y1="112" x2="742" y2="112" stroke="#334155" stroke-width="1"/>
+<text x="605.0" y="138" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="8.2" fill="#334155">close 직전 ~ available 관측 (ms, OS별 독립 축)</text>
+<text x="460" y="75.0" text-anchor="end" font-family="Consolas, monospace" font-size="8.8" font-weight="bold" fill="#0f172a">pool=1</text>
+<text x="460" y="87.0" text-anchor="end" font-family="Consolas, monospace" font-size="7.6" fill="#475569">med 51.329</text>
+<line x1="524.9" y1="78.0" x2="690.9" y2="78.0" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="524.9" y1="71.0" x2="524.9" y2="85.0" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="690.9" y1="71.0" x2="690.9" y2="85.0" stroke="#0f766e" stroke-width="1.4"/>
+<rect x="626.8" y="66.0" width="49.4" height="24" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>
+<line x1="650.5" y1="65.0" x2="650.5" y2="91.0" stroke="#0f172a" stroke-width="2.2"/>
+<circle cx="524.9" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="572.0" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="587.8" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="593.5" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="598.2" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="611.3" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="620.6" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="626.8" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="628.2" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="632.7" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="636.7" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="637.0" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="637.8" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="641.0" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="647.4" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="653.7" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="656.8" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="662.9" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="664.4" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="665.1" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="675.7" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="676.2" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="676.2" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="678.2" cy="75.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="678.2" cy="78.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="678.7" cy="81.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="680.0" cy="84.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="682.9" cy="87.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="688.9" cy="69.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<circle cx="690.9" cy="72.0" r="2.2" fill="#0f766e" fill-opacity="0.72"/>
+<text x="524.9" y="62.0" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#475569">47.7</text>
+<text x="690.9" y="62.0" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" fill="#475569">52.5</text>
+</svg>

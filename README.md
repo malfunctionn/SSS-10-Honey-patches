@@ -4,15 +4,14 @@ Honey-Patches(Araujo et al., ACM CCS 2014)의 세션 포크 절차를 로컬 프
 
 구현 명세: [docs/SPEC.md](docs/SPEC.md)
 
-## 최종보고서 작성 안내 (2026-12-05)
+## 최종보고서 안내 (2026-12-05)
 
-Windows·Mac 본측정과 양 OS 대조를 완료했다. 보고서 PDF는 아직 작성 전이다.
+Windows·macOS 본측정, 양 OS 독립 대조, 최종보고서 PDF 작성·시각 검증을 완료했다.
 
-- [Antigravity에서 neon에 전달할 전체 지시문](docs/report_context/ANTIGRAVITY_PROMPT.md)
-- [보고서용 내용·출처 취합](docs/report_context/REPORT_BRIEF.md)
-- [양 OS 실험 표와 독립 검증](results/week14/cross_os/README.md)
-- [강의 최종보고서·제출 조건](docs/week14/FINAL_REPORT_REQUIREMENTS.md)
-- 최종 PDF 위치: `report/final_report.pdf`
+- **최종보고서 PDF**: [report/final_report.pdf](report/final_report.pdf) (9쪽)
+- 편집 원본·재생성·검증 기록: [report/final_report.md](report/final_report.md), [report/BUILD.md](report/BUILD.md), [report/REVIEW.md](report/REVIEW.md), [report/README.md](report/README.md)
+- 근거 취합 및 양 OS 실험 표: [docs/report_context/REPORT_BRIEF.md](docs/report_context/REPORT_BRIEF.md), [results/week14/cross_os/README.md](results/week14/cross_os/README.md), [results/week14/cross_os/verification.json](results/week14/cross_os/verification.json)
+- 강의 최종보고서·제출 조건: [docs/week14/FINAL_REPORT_REQUIREMENTS.md](docs/week14/FINAL_REPORT_REQUIREMENTS.md) (개인 회고 PDF는 공개 저장소 제외, 사이버캠퍼스 별도 제출)
 
 
 ## 실행
@@ -148,7 +147,7 @@ tests/                  단위·통합 테스트
 results/                과거 기록과 새 실험 결과
 docs/week14/            계획·프로토콜·역할별 지시문
 docs/report_context/    역할별 보고서 근거
-report/                 사용자가 작성할 final_report.pdf
+report/                 최종보고서 PDF(final_report.pdf), 편집 원본, 그림·빌드·검증 기록
 ```
 
 ## 알려진 한계
