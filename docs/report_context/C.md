@@ -100,6 +100,27 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 
 검증: raw.json을 `experiments/expected/e1.json`과 직접 대조(E1), fork_result·status 집계(E2), raw에서 통계 재계산 후 summary.csv와 대조(E3·E4). 결과와 SHA-256은 `results/week14/macos/validation.json`.
 
+### 제출 전 macOS 새 clone 재현 (2026-12-06)
+
+FINAL_REPORT_REQUIREMENTS.md 12쪽의 권장 절차(새 폴더에 clone한 뒤 README대로 실행)를 macOS에서 수행했다. `report/REVIEW.md`의 새 clone 재현은 Windows 한정이었다. 이 실행은 본측정이 아니며 본측정 수치를 대체하지 않는다.
+
+| 항목 | 값 |
+|---|---|
+| 일시 | 2026-12-06 13:34 KST부터 |
+| 실행 커밋 | 최신 main `c3efac04e0a3e6969439dd6528cccdc1eff1d3d6`. GitHub에서 새로 clone했고 실행 전 `git status --short`는 비어 있었다. `git diff --stat 300f0fb c3efac0 -- src hpsim cases experiments tests demo.py`의 차이는 `experiments/README.md` 문서 1개뿐이라 실행 코드·입력·테스트는 동결 커밋과 같다 |
+| 환경 | macOS 26.6.2 (25G83), Apple M4 Pro, Python 3.13.13(`python3`)과 3.9.6(`/usr/bin/python3`) |
+| 실행 전·각 명령 후 hpsim 프로세스 | 0개 |
+
+| 명령 | Python 3.13.13 | Python 3.9.6 |
+|---|---|---|
+| `python3 demo.py` | ALL PASS, 종료 코드 0, 약 10초. clone에 커밋된 `results/demo.txt`와 `compare` SAME | 같음 |
+| `python3 -m pytest -q -p no:cacheprovider` | 114 passed in 28.16s | 미실행 (시스템 Python에 pytest 미설치) |
+| `python3 -m hpsim.cli suite cases/fixed --out <clone 밖>` | ALL PASS, 3종 15/15 | 같음 |
+| `python3 -m hpsim.cli suite cases/extra --out <clone 밖>` | ALL PASS, 22종 156/156 | 같음 |
+| extra `suite.txt` 비교 | `results/week14/macos/regression/suite.txt`, `results/week14/windows/regression/extra/suite.txt`와 모두 SAME | 같음 |
+
+suite 출력은 clone 밖 임시 경로에 썼다. README 예시의 `--out results/week14/windows/regression/extra`를 새 clone에서 그대로 쓰면 커밋된 Windows 본측정 원자료를 덮어쓰기 때문이다(아래 「누락과 다음 확인」). demo는 README 설명대로 clone의 `results/demo.*`를 덮어썼고, 이 변경은 커밋하지 않았다. 실행 로그는 저장소에 넣지 않았다.
+
 ## 결과 해석과 대안 설명
 
 - E3: 이 Mac에서 honeypatched 중앙값이 unpatched보다 약 1.56ms(약 4.1배) 컸고 honeypatched 최솟값 1.870ms가 다른 두 모드의 최댓값(0.648, 0.835ms)보다 크다. C19의 "honeypatched가 느리다"는 관찰이 macOS 본측정에서도 나타났다. 원인 분해는 하지 않았다.
@@ -124,8 +145,8 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 ## AI 활용과 확인 범위
 
 - AI 작성: Claude Code (Claude Opus 5.5)가 원논문 PDF 텍스트를 추출해 해당 절을 찾고 이 문서 전체 초안을 작성했다. 작업 지시는 `docs/week14/prompts/C.md`.
-- 에이전트 실행: `git fetch`, FREEZE.md 상태 확인, 원논문 PDF 텍스트 추출, `src/hpsim/honeypatch.py`의 `hp_fork` 확인, 로컬 Python 버전 확인. PR #14의 E2·E4 pilot 시험 실행과 pytest(109 passed)는 저장소에 결과를 넣지 않았다. 본측정(2026-12-03 17:59~18:03 KST): GitHub 전체 clone, 동결 커밋 checkout, 회귀검증·E1~E4 명령 실행, 프로세스 수 확인, 결과 독립 검증(validation.json), Windows와 E1·E2 비교, `results/week14/macos/NOTES.md`와 이 문서의 결과 절 작성.
-- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 같은 날 18:10 C 담당자가 macOS 본측정의 `results/week14/macos/NOTES.md` 수치를 각 실험의 raw 원자료와 직접 대조했다. 그 외 항목(PR #14의 E4 pilot 등)은 사람 확인 미기록
+- 에이전트 실행: `git fetch`, FREEZE.md 상태 확인, 원논문 PDF 텍스트 추출, `src/hpsim/honeypatch.py`의 `hp_fork` 확인, 로컬 Python 버전 확인. PR #14의 E2·E4 pilot 시험 실행과 pytest(109 passed)는 저장소에 결과를 넣지 않았다. 본측정(2026-12-03 17:59~18:03 KST): GitHub 전체 clone, 동결 커밋 checkout, 회귀검증·E1~E4 명령 실행, 프로세스 수 확인, 결과 독립 검증(validation.json), Windows와 E1·E2 비교, `results/week14/macos/NOTES.md`와 이 문서의 결과 절 작성. 제출 전 재현(2026-12-06): 최신 main 새 clone, README 명령 실행과 compare, 이 문서의 재현 절 작성.
+- 사람 직접 확인: 2026-12-03 C 담당자가 원논문의 C18 근거(3절 4~5쪽, 4.2절 6쪽)와 C19 근거(2.2절 3쪽, 6.2절 8쪽, 7절 9~10쪽)를 직접 읽고 위 판단에 동의했다. 이 문서에 인용한 7개 문장(3절 hp_init·반납 조건·no session caching, 4.2절 라우팅, 2.2절 timing channels, 6.2절 0.25초, 7절 Response times)을 원문 쪽수와 하나씩 대조했고 오류는 없었다. 같은 날 C 담당자가 Mac에서 `python3 experiments/e2_pool.py --phase pilot --repeat 1`을 직접 실행해 pool 0/1/2의 decoy·400 건수가 0/3, 1/2, 2/1이고 세 조건 모두 OK임을 확인했다(pilot, 출력은 저장소 밖). 같은 날 18:10 C 담당자가 macOS 본측정의 `results/week14/macos/NOTES.md` 수치를 각 실험의 raw 원자료와 직접 대조했다. 그 외 항목(PR #14의 E4 pilot, 2026-12-06 새 clone 재현 등)은 사람 확인 미기록
 - 채택·수정: 13주차 C19의 `[확인 필요]`를 원논문 2.2절·7절로 대체 제안. C18 근거 절을 3절·4.2절로 구체화.
 
 ### 작업·검증 타임테이블 (KST)
@@ -143,6 +164,7 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 | 12-03 17:59~18:03 | 에이전트 실행 | macOS 회귀검증·E1~E4 본측정 (동결 커밋 `300f0fb`, 재실행 없음) | `results/week14/macos/execution/execution.json` |
 | 12-03 18:01:22 | 에이전트 실행 오류 | 셸 인용 오류로 E1·E2 명령이 파일을 찾지 못하고 종료(코드 2). 실험 코드 미실행, 출력 없음. 측정 시도 아님 | 같은 파일 |
 | 12-03 18:10 | 사람 직접 확인 | 본측정 NOTES.md 수치를 raw 원자료와 대조 | `results/week14/macos/NOTES.md` |
+| 12-06 13:34~ | 에이전트 실행 | 최신 main `c3efac0` macOS 새 clone 재현 (demo·pytest·suite, Python 3.13.13·3.9.6), 모두 통과 | 이 문서 「제출 전 macOS 새 clone 재현」, 로그는 저장소 밖 |
 
 ## 작성자가 보고서에 쓸 수 있는 문장
 
@@ -156,6 +178,7 @@ Windows(D, 같은 COMMIT)와 결정적 출력 비교: E1·E2 `summary.csv`가 �
 ## 누락과 다음 확인
 
 - 실행 환경 부하 격리는 하지 않았다(다른 앱 실행 여부 미확인)
+- README(D 소유) 확인 사항, 수정하지 않음: 「추가 사례와 반례」·「14주차 구조 전환 안내」의 suite 예시가 `--out results/week14/windows/regression/extra`를 써서 새 clone에서 그대로 실행하면 커밋된 Windows 본측정 원자료를 덮어쓴다. 「확인한 환경」 줄은 12주차 값(macOS Python 3.9.6, 3.15.2)이다
 - 원논문 7절이 인용한 참고문헌 [24], [25], [49], [58]은 읽지 않았다. 완화 논거를 보고서에 쓰려면 원문 확인 필요
 - C19의 지연 원인 분해(재전송, 제어 호출, 스냅샷, 로그)는 측정 계획에 없다. 원인은 추정으로 남는다
 - 사람 검토: 원논문 근거(16:54)와 본측정 NOTES.md 수치의 raw 대조(18:10)는 C 담당자 확인 완료(2026-12-03). 실험 metadata의 `human_review: not_recorded`는 실험기가 실행 시점에 쓴 값이라 원자료를 고치지 않았고, 사람 확인은 이 문서와 NOTES.md에 기록한다
